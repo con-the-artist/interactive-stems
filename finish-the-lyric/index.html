@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finish the Lyric</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<script>if(/[?&]embed=1\b/.test(location.search))document.documentElement.classList.add("emb")</script>
+<style>
+/* VOICE: playful, nostalgic, a little heartbroken — but calm and uncluttered
+   IDEA: one 90s desktop window, the game lives inside it (Con's reference UI)
+   PICTURE: the lyric with its blank, the cyan timer slider, pixel hearts and coins
+   COLOUR and TYPE: steel-blue desktop, red title bar, electric-blue slider, coin yellow, heart red; Press Start 2P + VT323
+   LAYOUT: a single centred window; start → play → game over all inside it */
+:root{color-scheme:light dark;--bg:light-dark(#cfdcf0,#0d1630);--win:light-dark(#a8c0e6,#1a2b52);--bar:light-dark(#e0443e,#c23630);--ink:light-dark(#121a2e,#eef3ff);--soft:light-dark(#3b4a6b,#b9c6e4);--paper:light-dark(#eef3fc,#14213f);--cyan:#4b8df0;--yel:#f6d23a;--red:#e0443e;--org:#f4ac2b;--pink:#ff8a7a;--line:light-dark(#121a2e,#05080f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:22px/1.25 "VT323",ui-monospace,monospace;overflow-x:clip;display:grid;place-items:center;padding:clamp(16px,4vw,48px) 14px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px dashed var(--red);outline-offset:3px}
+.px{font-family:"Press Start 2P",ui-monospace,monospace}
+html.emb body{min-height:0;background:transparent;padding:16px 10px 24px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.win{width:min(100%,720px);background:var(--win);border:3px solid var(--line);border-radius:12px;box-shadow:8px 8px 0 var(--line);overflow:hidden}
+.tb{display:flex;align-items:center;gap:8px;background:var(--bar);border-bottom:3px solid var(--line);padding:8px 12px;font-size:10px}
+.tb b{flex:1;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
+.dots{display:flex;gap:6px}.dots i{width:13px;height:13px;border-radius:50%;border:2px solid var(--line);background:#7fe08b}.dots i:nth-child(2){background:var(--yel)}.dots i:nth-child(3){background:var(--red)}
+.body{padding:clamp(18px,4vw,32px)}
+.hud{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.hearts,.coins{display:flex;align-items:center;gap:4px}
+.hud svg{width:26px;height:26px}
+.coins b{font-family:"Press Start 2P",monospace;font-size:12px;font-weight:400}
+.streak{margin-left:auto;font-family:"Press Start 2P",monospace;font-size:10px;color:var(--soft);white-space:nowrap}
+.streak.hot{color:var(--red)}
+.prog{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin-bottom:16px}
+.prog i{height:16px;border:3px solid var(--line);border-radius:3px;background:var(--paper)}
+.prog i.ok{background:#4b8df0}.prog i.no{background:var(--red)}.prog i.cur{background:var(--yel);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{background:var(--paper)}}
+.snd{background:var(--paper);border:2px solid var(--line);border-radius:4px;font-family:"Press Start 2P",monospace;font-size:8px;padding:6px 8px;min-height:30px;color:var(--ink)}
+</style>
+<main class="win" aria-label="Finish the Lyric game">
+ <div class="tb px"><b id="tt">FINISH_THE_LYRIC.exe</b><button class="snd" id="snd" aria-pressed="true">SOUND ON</button><span class="dots"><i></i><i></i><i></i></span></div>
+ <div class="body" id="stage"></div>
+</main>
+
+<style>
+.start{display:grid;justify-items:center;text-align:center;gap:18px;padding:10px 0 6px}
+.start h1{margin:0;font-family:"Press Start 2P",monospace;font-weight:400;font-size:clamp(20px,4.4vw,32px);line-height:1.35;background:linear-gradient(90deg,#2f6fe0,#4b8df0 45%,#e0443e);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:.6px var(--line)}
+.start p{margin:0;color:var(--soft);max-width:36ch}
+.sub{font-size:10px;color:var(--soft);line-height:1.7}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(100%,320px)}
+.seg button{border:3px solid var(--line);border-radius:6px;background:var(--paper);padding:10px 6px;font-family:"Press Start 2P",monospace;font-size:10px;min-height:48px}
+.seg button[aria-pressed=true]{background:var(--cyan);color:#fff}
+.go{background:var(--yel);color:#18182a;border:3px solid var(--line);border-radius:6px;box-shadow:4px 4px 0 var(--line);padding:14px 26px;font-family:"Press Start 2P",monospace;font-size:13px;min-height:56px}
+.go:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--line)}
+.best{font-size:20px;color:var(--soft)}
+</style>
+
+<style>
+.track{position:relative;height:22px;background:var(--cyan);border:3px solid var(--line);border-radius:6px;margin-bottom:22px;overflow:hidden}
+.track .fill{position:absolute;inset:0 auto 0 0;background:light-dark(#dbe7fb,#223a6e);border-right:3px solid var(--line)}
+.track.low{background:var(--red)}
+.lyric{background:var(--paper);border:3px solid var(--line);border-radius:8px;padding:clamp(18px,4vw,30px);font-size:clamp(28px,4.6vw,40px);line-height:1.15;text-wrap:balance;min-height:130px;display:flex;align-items:center}
+.lyric>span{display:block}
+.blank{display:inline-block;min-width:3em;border-bottom:4px solid var(--ink)}
+.blank.ok{color:#2f6fe0;border-color:#2f6fe0}.blank.no{color:var(--red);border-color:var(--red)}
+.opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:18px}
+@media(max-width:520px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opt{background:var(--paper);border:3px solid var(--line);border-radius:6px;padding:12px 14px;text-align:left;font-size:25px;min-height:56px}
+.opt:hover:not(:disabled){background:#d6e4fb;color:#121a2e}
+.opt.right{background:#7fb2ff;color:#121a2e}.opt.wrong{background:#ff8a7a;color:#121a2e}
+.type{display:flex;gap:10px;margin-top:18px}
+.type input{flex:1;font:inherit;font-size:26px;padding:10px 14px;border:3px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);min-height:56px}
+.reveal{margin-top:18px;border:3px solid var(--line);border-radius:8px;background:#9fc2fb;color:#121a2e;padding:14px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;animation:pop .25s steps(3)}
+.reveal.no{background:#ffb0a6}
+.reveal .px{font-size:11px;line-height:1.6;flex:1 1 220px}
+.reveal .song{font-size:24px;display:block;font-family:"VT323",monospace}
+@keyframes pop{from{transform:scale(.92)}to{transform:scale(1)}}
+</style>
+
+<style>
+.over{display:grid;justify-items:center;text-align:center;gap:16px}.over .prog{width:min(100%,360px);margin:0}
+.badge{padding:20px 28px;background:var(--red);color:#fff;font-family:"Press Start 2P",monospace;font-size:clamp(20px,4vw,28px);line-height:1.3;border:4px solid var(--line);box-shadow:0 0 0 8px var(--cyan),0 0 0 11px var(--line);margin:14px 0 8px;animation:pop .4s steps(4)}
+.card{width:min(100%,360px);background:linear-gradient(160deg,#4b8df0,#8fb6f6 50%,#ff8a7a);color:#18182a;border:3px solid var(--line);border-radius:10px;box-shadow:6px 6px 0 var(--line);padding:18px;text-align:left}
+.card .px{font-size:9px;line-height:1.7}
+.card .score{font-family:"Press Start 2P",monospace;font-size:28px;margin:12px 0 4px}
+.hint{color:var(--soft);font-size:19px}
+</style>
+
+<script>
+{
+/* [song, [[line start, missing words, [3 sound-alike decoys], clip start sec], …]] */
+const DATA=[["Something Beautiful", [["Lately I’ve been losing", "sleep", ["sheep", "steep", "speed"], 8.49], ["I still think a lot about you, the company you", "keep", ["reap", "creep", "leap"], 13.99], ["I close my eyes and all I", "see is you", ["seize the view", "see it through", "sea of blue"], 23.32], ["Something beautiful can still be", "broken", ["spoken", "woken", "token"], 61.77]]], ["SORRWHY", [["How did this", "happen", ["have been", "nappin’", "matter"], 21.26], ["Oh why did it", "end", ["bend", "mend", "send"], 25.85], ["A fatal", "attraction", ["reaction", "distraction", "abstraction"], 30.72], ["We’re better off", "friends", ["again", "pretend", "trends"], 35.52], ["Am I too late to", "apologize", ["analyze", "say goodbyes", "realize"], 39.81], ["Let you go without a", "fight", ["light", "bite", "flight"], 45.76], ["Wipe those tears out from your", "eyes", ["lies", "ties", "skies"], 50.56], ["Did I let our love", "die", ["dry", "lie", "fly"], 64.04], ["There’s no", "redemption", ["attention", "exemption", "resemblance"], 88.43], ["So why go", "again", ["and then", "with them", "in vain"], 92.18], ["We had good", "intentions", ["inventions", "attention", "intuitions"], 97.89], ["But let it slip away in the", "end", ["wind", "bend", "band"], 102.06]]], ["Delete You.", [["If I’m being completely", "honest", ["on it", "promised", "modest"], 5.54], ["I haven’t been doing my", "best", ["rest", "test", "chest"], 9.96], ["She cut the cord and broke a", "promise", ["polish", "comet", "problem"], 14.62], ["The kinda sting you don’t", "forget", ["regret", "forgive", "for yet"], 19.75], ["I’ve been trying, head down,", "dive in", ["dine in", "chime in", "drive in"], 24.33], ["I’m done crying, memories I’m", "wiping", ["writing", "typing", "wiring"], 34.08], ["It’s not easy for me to", "delete you", ["repeat you", "defeat you", "believe you"], 42.04], ["Like a song getting stuck in my", "mind", ["rhyme", "time", "lines"], 45.62], ["You’re the chip on my shoulder that", "bleeds through", ["breathes through", "sees through", "leads you"], 51.83], ["Every part of my every day", "life", ["light", "lie", "line"], 56.33], ["Maybe next year will be", "different", ["distant", "difficult", "brilliant"], 64.87], ["And you won’t live inside my", "head", ["bed", "heart", "bad"], 69.42], ["I’ll overwrite you in my system", "honey", ["money", "funny", "only"], 74.12], ["Or at least I might", "pretend", ["repent", "be friends", "depend"], 79.16]]], ["Where’s Your Girlfriend", [["Don’t know how to tell", "you", ["true", "through", "who"], 32.61], ["I think of you so damn", "much", ["touch", "rough", "mush"], 36.29], ["Alone in a crowded", "room", ["rule", "moon", "tomb"], 39.79], ["Hoping to call your", "bluff", ["blood", "bluffs", "love"], 43.38], ["You’re the only thing they’re asking", "about", ["aloud", "around", "without"], 53.38], ["Where’s your girlfriend", "now", ["out", "now now", "how"], 59.29], ["But I don’t have a", "clue", ["cue", "crew", "glue"], 64.12], ["There’s no me without", "you", ["view", "cue", "through"], 67.94], ["And it’s hard to", "explain", ["complain", "explain it", "exchange"], 77.79], ["My whole world in your", "name", ["game", "frame", "flame"], 82.0], ["I’m so scared of", "everyone", ["everything", "anyone", "every song"], 91.92], ["Fighting to bite my", "tongue", ["lung", "tone", "thumb"], 98.96], ["It leaves a bitter taste in my", "mouth", ["mouth now", "south", "mind"], 109.0], ["See your shadow in the back of my", "car", ["heart", "scar", "card"], 171.0], ["Your reflection in the crack on my", "window", ["pillow", "willow", "widow"], 175.0], ["Hear you calling from a wandering", "star", ["scar", "car", "far"], 178.25], ["So I’ll keep searching for", "you", ["true", "two", "new"], 182.75], ["Try to call you but your number don’t", "answer", ["answer me", "dancer", "cancel"], 189.0]]], ["Read Your Mind", [["Baby what’s the", "problem", ["program", "problems", "prom"], 5.34], ["You’ve got a lot of complex thoughts you’re", "thinking", ["sinking", "drinking", "blinking"], 9.76], ["Don’t know if I can", "solve them", ["solve it", "call them", "hold them"], 14.55], ["Well I’m just so", "happy", ["sappy", "snappy", "hazy"], 22.22], ["That I can’t read your, read your", "mind", ["mine", "line", "time"], 26.76], ["Cause if I go digging too", "deep", ["steep", "cheap", "keep"], 31.55], ["I’m afraid at what I’ll", "find", ["fine", "mind", "fight"], 36.3], ["I think I’ll take my", "chances", ["glances", "dances", "changes"], 53.84], ["Cause it could do some", "damage", ["baggage", "danger", "damages"], 63.42], ["So I’ll go play dumb", "instead", ["in bed", "unsaid", "ahead"], 66.76], ["Don’t wanna know if someone’s", "home", ["alone", "gone", "known"], 105.26], ["Don’t wanna read through all the", "chapters", ["captions", "captors", "answers"], 109.66]]], ["So Cold", [["Watching old movies like strangers lost in your", "bed", ["head", "bread", "bend"], 8.79], ["Wish we could figure it out like they did back", "then", ["when", "again", "there"], 17.02], ["I’m an actor with no", "action", ["traction", "fashion", "caption"], 25.49], ["You’re the romance that I can’t", "win", ["end", "wind", "win back"], 29.82], ["I remember we were dancing in your", "driveway", ["hallway", "my way", "doorway"], 43.93], ["You said forever as you pulled me in", "closer", ["colder", "slower", "close up"], 48.41], ["Then by December your love hit me like an", "ice age", ["iceberg", "ice cage", "icy rage"], 52.82], ["Cut to the", "bone", ["stone", "phone", "home"], 57.77], ["Drinking my feelings to feel something warm", "again", ["and then", "again and again", "within"], 72.03], ["Cause you gave me fire then you took out the", "oxygen", ["oxen", "options", "octagon"], 80.58], ["I’m a sailor with no", "captain", ["caption", "cabin", "capture"], 88.83], ["You’re the iceberg that I", "crash in", ["crash into", "cash in", "clash in"], 93.12], ["I remember how you loved me in the right", "ways", ["days", "place", "weighs"], 168.67]]], ["This Is The Sound", [["This is all for", "you", ["two", "view", "true"], 35.09], ["This is the sound of a", "heartbreaking", ["heart breaking down", "heartache", "heart waking"], 88.21]]], ["Dirty Laundry", [["Found a picture in our old", "apartment", ["department", "compartment", "apart now"], 1.09], ["Of you and me and all the ways we’d laugh when it", "started", ["parted", "starred in", "stuttered"], 7.93], ["You wore your sweater with the scuff marks", "on it", ["upon it", "on them", "honest"], 14.84], ["The one with the coffee", "stain", ["stains", "chain", "rain"], 20.72], ["I threw it in a pile to keep my", "promise", ["promised", "problems", "polish"], 28.55], ["Of taking care of all the mess you made when you", "departed", ["parted", "deported", "started"], 35.26], ["Now all that’s left lives in a laundry", "basket", ["bracket", "casket", "blanket"], 41.59], ["But I’ll wash it", "anyway", ["any day", "anyhow", "anyways"], 48.01], ["Well I hate that you’re", "leaving", ["grieving", "leading", "believing"], 54.39], ["Just know that you’ll always be on my", "mind", ["line", "side", "mine"], 61.63], ["I miss doing your dirty", "laundry", ["lonely", "landing", "laundromat"], 85.08], ["And I miss feeling the way you’d", "hold me", ["told me", "fold me", "own me"], 95.97], ["You’ve got me", "overthinking", ["overdrinking", "overflowing", "over thinking it"], 141.43], ["Why wash the thought of you", "away", ["astray", "a day", "always"], 148.34], ["I know these stains will fade over", "time", ["tide", "rhyme", "night"], 163.8], ["Wish we could go back to how it was when we", "started", ["parted", "stalled", "started out"], 254.93]]], ["Dog Catcher", [["On my heels you’re", "racing", ["chasing", "pacing", "raging"], 29.37], ["Got me high speed", "chasing", ["racing", "tracing", "facing"], 33.41], ["And slowly losing", "steam", ["stream", "sleep", "seam"], 37.93], ["And I saw you on the", "interstate", ["interstates", "in a state", "intimate"], 45.28], ["Going faster than your legs could", "take", ["break", "shake", "make"], 49.53], ["Running circles round to cage and", "feed", ["free", "keep", "feel"], 53.52], ["The feral dog in", "me", ["need", "me now", "three"], 59.33], ["Then go cut me loose just like a dog without a", "leash", ["lease", "leach", "lead"], 73.2], ["Why’d you catch me then", "release", ["relief", "release me", "repeat"], 81.12], ["You’re telling me to slow", "down", ["now", "town", "downtown"], 103.53], ["You’re changing up your tune", "now", ["down", "now now", "loud"], 107.56], ["And lying through your", "teeth", ["teach", "tea", "sheets"], 112.28], ["Like a stray dog cut", "loose", ["lose", "use", "loose now"], 183.99]]], ["Only You", [["I can see the disappointment in your", "eyes", ["lies", "ties", "skies"], 28.66], ["We don’t normally", "fight", ["fly", "fright", "right"], 37.57], ["Leaving me tongue", "tied", ["tired", "tide", "time"], 40.03], ["Call me crazy, love", "debating", ["dedicating", "deflating", "berating"], 44.82], ["Called you to", "apologize", ["analyze", "sympathize", "realize"], 49.66], ["Why you so", "surprised", ["surprising", "surmised", "sized"], 52.45], ["Rather be in trenches with you, and only", "you", ["two", "through", "me"], 60.39], ["If I break I’m breaking for", "you", ["two", "true", "who"], 70.45], ["When you hold me it’s not", "suffocating", ["separating", "celebrating", "suffering"], 101.11], ["I can be the man you needed in your", "life", ["light", "line", "night"], 106.28]]], ["Hand Me Down", [["Work ends on a lonely", "Monday", ["Sunday", "Someday", "one day"], 12.11], ["Walked home so I took the long", "way", ["day", "way home", "lane"], 15.02], ["Just to pass by your old house", "again", ["and then", "again and again", "in vain"], 17.94], ["Think back to the way you", "kissed me", ["missed me", "kept me", "hit me"], 23.61], ["On the front porch getting", "tipsy", ["dizzy", "tipping", "tricky"], 25.9], ["Just a couple of kids playing", "pretend", ["for pretend", "parade", "friends"], 29.44], ["Pre drinks in the", "basement", ["basements", "pavement", "apartment"], 44.86], ["We were young and dumb and your folks were never", "around", ["around now", "aloud", "a round"], 51.69], ["Thought I was your favourite sweater that you", "laid in", ["stayed in", "played in", "lay in"], 56.31], ["Now I’m just a hand me", "down", ["round", "town", "now"], 67.9], ["Slow dancing in your", "kitchen", ["kitchens", "kitten", "kissing"], 86.86], ["Sipping on some cheap suburban", "wine", ["wind", "line", "whine"], 89.69], ["Tossed me like a pair of ripped", "jeans", ["genes", "dreams", "teens"], 98.44], ["You never looked at me", "again", ["and then", "again again", "in vain"], 108.77]]], ["Crazy", [["Tell me that I’m not your", "favourite", ["favourites", "flavour", "favour"], 38.53], ["Pull me close then keep me", "waiting", ["wading", "wanting", "weighting"], 43.36], ["Lay me down upon your shelf cause you’re in love with someone", "else", ["elf", "else now", "self"], 48.2], ["Now I don’t know if I can", "take it", ["make it", "fake it", "shake it"], 81.57], ["Kiss me while", "intoxicated", ["intoxicating", "in a state", "educated"], 67.36], ["Then wake up and", "manipulate it", ["manipulated", "imitate it", "complicate it"], 71.91], ["Blame it on your sense of self as if it calms my mental", "health", ["wealth", "help", "self"], 76.6], ["Do you think I’m", "crazy", ["lazy", "hazy", "crazy too"], 85.7], ["Cause I still wanna call you", "mine", ["mind", "fine", "line"], 91.07], ["Cause I just wanna hold you", "tight", ["right", "tonight", "light"], 100.7]]], ["The Last Song", [["Call you on the", "weekend", ["week end", "weak end", "weekends"], 14.08], ["Tell you that I’m doing just", "fine", ["fine now", "mine", "find"], 17.16], ["You must’ve heard my voice a thousand", "times", ["tides", "lines", "nights"], 20.08], ["Darlin’ it’s no", "secret", ["secrets", "sequel", "sacred"], 26.49], ["That you’re in every song I", "write", ["right", "ride", "rate"], 29.37], ["But I’m losing you with every", "line", ["time", "rhyme", "lie"], 32.33], ["The better half of", "me", ["mine", "we", "me now"], 39.49], ["The heart beat in my", "chest", ["chess", "vest", "chest now"], 41.62], ["Now you’re a memory I’m starting to", "forget", ["regret", "forgive", "for yet"], 45.83], ["And I’m lost between the", "lines", ["line", "lives", "times"], 52.04], ["When the words are hard to", "find", ["fight", "fine", "mind"], 55.49], ["This is the last song that I write about", "you", ["two", "true", "who"], 57.91], ["Now you’re just a face", "online", ["on line", "in line", "on time"], 79.04], ["You’re the greatest story of my", "life", ["light", "lie", "line"], 93.08]]], ["Spider Song", [["Like a spider crawling in your living", "room", ["rooms", "moon", "ruin"], 30.02], ["I wanna live under your shoe, and dance my", "love", ["life", "lover", "luck"], 35.85], ["But I bite my tongue and start to think it", "through", ["true", "thru me", "through you"], 49.88], ["If I tried to call you", "up", ["out", "up now", "cup"], 56.69], ["Would I give in to your", "touch", ["trust", "torch", "clutch"], 59.23], ["Well I’ve got you tangled", "up", ["up now", "out", "cup"], 66.38], ["I hope you’re happy on your", "own", ["phone", "home", "zone"], 78.27], ["I hope you’re happy all", "alone", ["along", "a loan", "alone now"], 83.27], ["I wanna howl at the", "moon", ["room", "noon", "June"], 98.96], ["Cause I finally had the guts to cut you", "loose", ["lose", "use", "loose now"], 103.27], ["I only want the best for you one day my", "love", ["life", "luck", "lover"], 109.11]]], ["Rest Of Your Life", [["Sally worked in a", "cafe", ["safe", "cave", "ballet"], 27.45], ["She had a dream to be an actress in", "LA", ["the bay", "a play", "Bombay"], 31.62], ["Hooked up with a preacher", "man", ["band", "plan", "van"], 39.24], ["Settled down with a family", "plan", ["van", "man", "land"], 42.2], ["And never made it past the welcome", "sign", ["line", "time", "signs"], 44.66], ["Charlie went to boarding", "school", ["pool", "rule", "schools"], 51.53], ["He graduated wearing someone else’s", "shoes", ["news", "blues", "clues"], 55.66], ["And played it safe like his old", "man", ["band", "plan", "van"], 66.12], ["Don’t be a flower too eager to", "grow", ["glow", "go", "know"], 79.37], ["And acting your age is so", "overrated", ["overstated", "overdated", "overrated now"], 84.99], ["Cause you’ve still got the rest of your", "life", ["light", "line", "nights"], 94.7], ["Make out with someone not your", "type", ["tribe", "time", "type now"], 98.41], ["And take a picture even though you’re camera", "shy", ["sly", "sky", "side"], 115.74], ["Play drums in a rock and roll", "band", ["bend", "bang", "brand"], 126.24]]]];
+const SONGS=DATA.map(s=>[s[0]]);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>s.toLowerCase().replace(/[’']/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k,d){try{const v=localStorage.getItem("ftl_"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("ftl_"+k,JSON.stringify(v))}catch(e){}}};
+
+/* pixel sprites */
+const sprite=(rows,pal)=>{let r="";rows.forEach((row,y)=>[...row].forEach((c,x)=>{if(pal[c])r+=`<rect x="${x}" y="${y}" width="1.05" height="1.05" fill="${pal[c]}"/>`}));return `<svg viewBox="0 0 ${rows[0].length} ${rows.length}" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`};
+const HEART=["..kk...kk..",".krrk.krrk.","krwrrkrrrrk","krrrrrrrrrk","krrrrrrrrrk",".krrrrrrrk.","..krrrrrk..","...krrrk...","....krk....",".....k....."];
+const COIN=["...kkkk...","..kyyyyk..",".kyywyyok.","kyywyyyook","kyywyyyook","kyywyyyook","kyyyyyyook",".kyyyyyok.","..kooook..","...kkkk..."];
+const pal={k:"#18182a",r:"#e8394b",w:"#fff",y:"#f6d23a",o:"#f4ac2b"},grey={k:"#18182a",r:"#9a9cc0",w:"#c8cae6",y:"#c8cae6",o:"#9a9cc0"};
+const heart=on=>sprite(HEART,on?pal:grey),coin=sprite(COIN,pal);
+
+/* song clips: start time (seconds) of each line, by song index then line index — filled from Lyric Sync */
+
+const CLIP=9,clip=new Audio();clip.preload="none";let clipT=null;
+function stopClip(){clearInterval(clipT);clip.pause()}
+function playClip(si,li){
+  const t=DATA[si][1][li][3];if(t==null||!sfxOn)return false;stopClip();
+  const src=`audio/${String(si+1).padStart(2,"0")}.mp3`;
+  const go=()=>{try{clip.currentTime=Math.max(0,t-1)}catch(e){}clip.volume=0;clip.play().catch(()=>{});const t0=performance.now();
+    clipT=setInterval(()=>{const el=(performance.now()-t0)/1000;clip.volume=Math.max(0,Math.min(1,el,CLIP-el));if(el>=CLIP)stopClip()},60)};
+  if(!clip.src.endsWith(src)){clip.src=src;clip.addEventListener("loadedmetadata",go,{once:true});clip.load()}else go();
+  return true;
+}
+
+/* sound effects (8-bit, made in the browser) */
+let ac=null,sfxOn=store.get("sfx",true);
+const ctx=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume()}catch(e){}return ac};
+function tone(f,start,dur,type="square",vol=.12,slide){const a=ctx();if(!a||!sfxOn)return;const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+start;o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+dur);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(a.destination);o.start(t);o.stop(t+dur+.02)}
+const sfx={
+ right:()=>{[659,784,1047].forEach((f,i)=>tone(f,i*.07,.12))},
+ wrong:()=>{tone(220,0,.18,"sawtooth",.1,150);tone(150,.16,.3,"sawtooth",.1,90)},
+ win:()=>{[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,i*.11,i===5?.4:.12))},
+ lose:()=>{[392,330,262,196].forEach((f,i)=>tone(f,i*.16,.2,"triangle",.14))},
+ tick:()=>tone(1400,0,.03,"square",.04)
+};
+const sndBtn=()=>{$("snd").textContent=sfxOn?"SOUND ON":"SOUND OFF";$("snd").setAttribute("aria-pressed",sfxOn)};
+$("snd").onclick=()=>{sfxOn=!sfxOn;if(!sfxOn)stopClip();store.set("sfx",sfxOn);sndBtn();if(sfxOn){ctx();sfx.right()}};sndBtn();
+
+/* state */
+const ALL=DATA.flatMap((s,si)=>s[1].map((_,li)=>[si,li]));
+let mode="easy",best=store.get("best",0),deck=[],G=null,timer=null;
+
+function makeQ([si,li]){
+  const [pre,ans,dec]=DATA[si][1][li];
+  return{si,li,line:pre+" "+ans,pre,ans,opts:shuf([ans,...dec])};
+}
+const nextQ=()=>{if(!deck.length)deck=shuf(ALL);return makeQ(deck.pop())};
+
+const prog=()=>`<div class="prog" aria-label="Line ${Math.min(G.total+1,20)} of 20">${Array.from({length:20},(_,i)=>`<i class="${i<G.res.length?(G.res[i]?"ok":"no"):i===G.res.length&&!G.done?"cur":""}"></i>`).join("")}</div>`;
+const hud=()=>`<div class="hud"><span class="hearts" aria-label="${G.hearts} hearts left">${[0,1,2].map(i=>heart(i<G.hearts)).join("")}</span><span class="coins" aria-label="${G.score} coins">${coin}<b>${G.score.toLocaleString()}</b></span><span class="streak${G.streak>=3?" hot":""}">${G.streak>=6?"x3 COMBO":G.streak>=3?"x2 COMBO":"STREAK "+G.streak}</span></div>`;
+
+function home(){
+  clearInterval(timer);G=null;$("tt").textContent="FINISH_THE_LYRIC.exe";
+  $("stage").innerHTML=`<div class="start">
+   <h1>Finish the<br>Lyric</h1>
+   <div class="sub px">THIS IS A BREAKUP ALBUM<br>CON THE ARTIST</div>
+   <p>20 lines from the album, each with the end missing. Every choice sounds right — only one is. Finish them before time runs out. Get to 20 with your hearts still standing to win.</p>
+   <div class="best">4 tricky choices · 10 seconds each</div>
+   <button class="go" id="go">START</button>
+   ${best?`<div class="best">Best score: ${best.toLocaleString()}</div>`:""}</div>`;
+  $("go").onclick=()=>{ctx();G={hearts:3,score:0,streak:0,right:0,total:0,res:[]};ask()};
+}
+
+function ask(){stopClip();
+  const q=G.q=nextQ(),t=10;G.locked=false;
+  $("tt").textContent=`FINISH_THE_LYRIC.exe — line ${G.total+1} of 20`;
+  $("stage").innerHTML=`${hud()}${prog()}<div class="track" id="track"><div class="fill" id="fill"></div></div>
+  <div class="lyric"><span>${esc(q.pre)} <span class="blank" id="blank">&nbsp;</span></span></div>
+  ${mode==="easy"?`<div class="opts">${q.opts.map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>`
+  :`<form class="type" id="tf"><input id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type the missing words" aria-label="Missing words"><button class="go">GO</button></form>`}
+  <div id="rv" aria-live="polite"></div>`;
+  if(mode==="easy")$("stage").querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(b.dataset.o,b));
+  else{$("tf").onsubmit=e=>{e.preventDefault();answer($("ti").value)};setTimeout(()=>$("ti")?.focus(),30)}
+  const t0=performance.now();clearInterval(timer);
+  timer=setInterval(()=>{const left=Math.max(0,t-(performance.now()-t0)/1000);G.left=left;const f=$("fill");if(!f){clearInterval(timer);return}
+    f.style.width=(left/t*100)+"%";$("track").classList.toggle("low",left<3);const sec=Math.ceil(left);if(left<3&&sec!==G.lastSec){G.lastSec=sec;sfx.tick()}if(left<=0){clearInterval(timer);answer(null)}},50);
+}
+const lev=(a,b)=>{const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]};
+
+function answer(val,btn){
+  if(!G||G.locked)return;G.locked=true;clearInterval(timer);
+  const q=G.q;let ok=false;G.total++;G.lastSec=null;
+  if(val!==null){const a=norm(val),b=norm(q.ans);ok=mode==="easy"?a===b:(a===b||(a.length>3&&lev(a,b)<=Math.floor(b.length/6)))}
+  const bl=$("blank");bl.textContent=q.ans;bl.classList.add(ok?"ok":"no");
+  $("stage").querySelectorAll(".opt").forEach(b=>{if(norm(b.dataset.o)===norm(q.ans))b.classList.add("right");else if(b===btn)b.classList.add("wrong");b.disabled=true});
+  const tf=$("tf");if(tf)tf.remove();
+  let head;
+  if(ok){G.streak++;G.right++;const m=G.streak>=6?3:G.streak>=3?2:1,pts=(100+Math.round(G.left*10))*m;G.score+=pts;head=`NICE! +${pts}${m>1?" (x"+m+")":""}`}
+  else{G.streak=0;G.hearts--;head=val===null?"TIME’S UP!":"NOT QUITE!"}
+  G.res.push(ok);(ok?sfx.right:sfx.wrong)();let heard=false;setTimeout(()=>{if(G&&G.q===q)playClip(q.si,q.li)},450),heard=DATA[q.si][1][q.li][3]!=null&&sfxOn;const more=G.hearts>0&&G.total<20;
+  $("stage").querySelector(".hud").outerHTML=hud();$("stage").querySelector(".prog").outerHTML=prog();
+  $("rv").innerHTML=`<div class="reveal${ok?"":" no"}"><div class="px">${head}<span class="song">“${esc(q.line)}” — from ${esc(SONGS[q.si][0])}${heard?" ♪":""}</span></div><button class="go" id="nx">${more?"NEXT":"RESULTS"}</button></div>`;
+  $("nx").onclick=()=>more?ask():over();$("nx").focus();
+}
+
+function over(){stopClip();
+  const s=G.score,isBest=s>best,won=G.hearts>0;G.done=true;(won?sfx.win:sfx.lose)();if(isBest){best=s;store.set("best",best)}
+  $("tt").textContent=won?"YOU_DID_IT.exe":"GAME_OVER.exe";
+  $("stage").innerHTML=`<div class="over">
+   <div class="badge">${won?"YOU<br>DID IT":"GAME<br>OVER"}</div>${prog()}
+   <div class="card"><div class="px">FINISH THE LYRIC${isBest?" · NEW BEST":""}</div><div class="score">${s.toLocaleString()}</div><div>${G.right} / 20 lyrics right · Medium</div><div class="px" style="margin-top:12px">THIS IS A BREAKUP ALBUM<br>CON THE ARTIST</div></div>
+   <p class="hint">Screenshot your card and tag @contheartist</p>
+   <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"><button class="go" id="ag">PLAY AGAIN</button><button class="go" id="hm" style="background:var(--paper);color:var(--ink)">MENU</button></div></div>`;
+  $("ag").onclick=()=>{ctx();G={hearts:3,score:0,streak:0,right:0,total:0,res:[]};ask()};$("hm").onclick=home;
+}
+document.addEventListener("keydown",e=>{if(!G)return;if(e.key==="Enter"&&$("nx")&&document.activeElement!==$("nx")){$("nx").click();return}
+  if(mode==="easy"&&!G.locked){const k=+e.key;if(k>=1&&k<=4){const b=$("stage").querySelectorAll(".opt")[k-1];if(b)b.click()}}});
+/* embedded on contheartist.com: report height, accept forwarded keys */
+if(document.documentElement.classList.contains("emb")){let lastH=0;const postH=()=>{const h=Math.ceil(document.documentElement.scrollHeight);if(Math.abs(h-lastH)>1){lastH=h;parent.postMessage({type:'cta-height',h},'*')}};new ResizeObserver(postH).observe(document.body);addEventListener('load',postH);setInterval(postH,1000)}
+addEventListener('message',e=>{if(!/^https:\/\/([a-z0-9-]+\.)*contheartist\.com$/.test(e.origin))return;const d=e.data;if(!d||d.type!=='cta-key'||!d.down||d.rep)return;dispatchEvent(new KeyboardEvent('keydown',{key:String(d.key||''),cancelable:true}))});
+home();
+}
+</script>
+</body>
+</html>
