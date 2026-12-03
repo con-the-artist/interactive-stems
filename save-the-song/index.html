@@ -348,6 +348,7 @@ const BOOT=[["C:\\> RUN SAVE_THE_SONG.EXE",0],["OPENING SESSION: THIS IS A BREAK
 parse();
 setLevel(0);
 requestAnimationFrame(loop);
+addEventListener('message',e=>{if(!/^https:\/\/([a-z0-9-]+\.)*contheartist\.com$/.test(e.origin))return;const d=e.data;if(!d||d.type!=='cta-key')return;const k=String(d.key||'').toLowerCase(),playing=G&&G.state==='play'&&!G.paused;if(KM[k]){if(KM[k]==='up'&&d.down&&!d.rep)upPress=true;K[KM[k]]=!!d.down}else if(d.down&&!d.rep){if(k===' '&&playing)G.P.jb=.14;else if(k==='p'||k==='escape'){if(G&&G.state==='play')pause(!G.paused)}else if(k==='m')setMute(!muted)}});
 if(window.parent!==window){let lastH=0;const postH=()=>{const hh=Math.ceil(document.body.getBoundingClientRect().height);if(Math.abs(hh-lastH)>1){lastH=hh;parent.postMessage({type:'cta-height',h:hh},'*')}};const hro=new ResizeObserver(postH);hro.observe(document.body);addEventListener('load',postH);setInterval(postH,1000)}
 }
 </script>
