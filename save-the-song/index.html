@@ -127,6 +127,29 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
  <p class="foot">Each level is a song from the album, and all six parts play from the start. Carry each one to the safe zone (it goes quiet while you carry it) before the Angry Sound Mixers mute it. Lock all six away before the song ends. · <a href="https://contheartist.com" target="_blank" rel="noopener">contheartist.com</a></p>
 </main>
 
+<style>
+/* PHONE: whole game fits one screen, controls always visible under the level */
+@media (max-width:700px), (pointer:coarse) and (max-width:950px){
+ html,body{height:100%}
+ body{min-height:0;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+ .head,.foot{display:none}
+ .wrap{flex:1;display:flex;flex-direction:column;min-height:0;width:100%;padding:6px 6px calc(8px + env(safe-area-inset-bottom))}
+ .win{flex:1;display:flex;flex-direction:column;min-height:0}
+ .tb{height:24px;font-size:9px}
+ .hud{font-size:17px;gap:2px 10px;padding:3px 6px}
+ .hud .sp{gap:4px}.b95{min-height:32px;padding:0 8px;font-size:16px}.pb{width:56px}
+ .screen{flex:1;height:auto;min-height:150px}
+ .ov{touch-action:pan-y;-webkit-overflow-scrolling:touch}
+ .term{font-size:17px}.keys{display:none!important}
+ .tray{gap:3px;padding:4px 1px 1px}.slot{padding:3px 1px}.slot span{font-size:11px!important}.slot canvas{width:18px!important;height:18px!important}
+ .pad{display:grid;flex:none;width:100%;grid-template-columns:repeat(3,minmax(46px,1fr)) 6px minmax(86px,1.4fr);grid-template-rows:54px 54px;gap:6px;margin-top:8px}
+ .pad .z{grid-column:5;font-size:13px}
+ .pad button{font-size:18px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+}
+@media (max-height:520px) and (orientation:landscape) and (pointer:coarse){
+ .tray{display:none}.tb{display:none}.pad{grid-template-rows:44px 44px;margin-top:4px}
+}
+</style>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -349,6 +372,8 @@ parse();
 setLevel(0);
 requestAnimationFrame(loop);
 addEventListener('message',e=>{if(!/^https:\/\/([a-z0-9-]+\.)*contheartist\.com$/.test(e.origin))return;const d=e.data;if(!d||d.type!=='cta-key')return;const k=String(d.key||'').toLowerCase(),playing=G&&G.state==='play'&&!G.paused;if(KM[k]){if(KM[k]==='up'&&d.down&&!d.rep)upPress=true;K[KM[k]]=!!d.down}else if(d.down&&!d.rep){if(k===' '&&playing)G.P.jb=.14;else if(k==='p'||k==='escape'){if(G&&G.state==='play')pause(!G.paused)}else if(k==='m')setMute(!muted)}});
+/* phone: when a run starts inside the website, ask the page to bring the whole game into view */
+if(window.parent!==window){const PHQ='(max-width:700px), (pointer:coarse) and (max-width:950px)';document.addEventListener('click',e=>{if(matchMedia(PHQ).matches&&e.target.closest&&e.target.closest('#start,#again,#next,#resume'))parent.postMessage({type:'cta-focus'},'*')},true)}
 if(window.parent!==window){let lastH=0;const postH=()=>{const hh=Math.ceil(document.body.getBoundingClientRect().height);if(Math.abs(hh-lastH)>1){lastH=hh;parent.postMessage({type:'cta-height',h:hh},'*')}};const hro=new ResizeObserver(postH);hro.observe(document.body);addEventListener('load',postH);setInterval(postH,1000)}
 }
 </script>

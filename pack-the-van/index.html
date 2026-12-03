@@ -132,6 +132,27 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;bac
 .pad button.wide{font-size:9px}
 @media (pointer:coarse){.pad{display:flex}}
 </style>
+
+<style>
+/* PHONE: van fills the width, HOLD / NEXT / SCORE in a strip on top, pad always on screen */
+html.ph,html.ph body,html.emb.ph,html.emb.ph body{height:100%;overflow:hidden}
+html.ph body{display:flex;flex-direction:column;padding-bottom:0}
+html.ph .top{height:48px;padding:6px 8px}
+html.ph .stage{flex:1;min-height:0;padding:6px 6px 0;align-items:flex-start}
+html.ph .game{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"l r" "b b";gap:6px;width:100%;max-width:520px}
+html.ph .game>.col:first-child{grid-area:l}html.ph .game>.col:last-child{grid-area:r}html.ph .game>div:nth-child(2){grid-area:b;display:flex;flex-direction:column;align-items:center}
+html.ph .col{flex-direction:row;gap:6px}
+html.ph .col .box{flex:1;padding:4px}
+html.ph .col .push{margin-top:0}
+html.ph #n1,html.ph #n2,html.ph #n3,html.ph .game>.col:last-child .box:last-child,html.ph .stats div:nth-of-type(3),html.ph #best{display:none}
+html.ph .lbl{font-size:8px;margin-bottom:3px}
+html.ph .stats{font-size:8px}html.ph .stats b{font-size:9px}
+html.ph .well{margin:0 auto}
+html.ph .junk,html.ph .packing{width:100%}
+html.ph .pad{display:flex;flex:none}
+html.ph .pad button{width:min(17vw,70px);height:58px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+html.ph .over .keys{display:none}
+</style>
 <nav class="pad" id="pad" aria-label="Touch controls">
   <button data-k="hold" class="wide">HOLD</button>
   <button data-k="left" aria-label="Move left">◀</button>
@@ -554,12 +575,21 @@ function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;if(glitchT>0)glitch
   if(board)draw();requestAnimationFrame(loop)}
 
 /* ---------- sizing ---------- */
-function fit(){const pad=matchMedia('(pointer:coarse)').matches?86:0;const availH=(EMB?Math.min(940,Math.max(560,innerWidth*1.05)):innerHeight)-56-30-pad-82,availW=innerWidth-36;
+const PHQ='(max-width:700px), (pointer:coarse) and (max-width:950px)';
+function fit(){const ph=matchMedia(PHQ).matches;document.documentElement.classList.toggle('ph',ph);
+  if(ph){const padH=(document.getElementById('pad').offsetHeight||84)+4;const byH=(innerHeight-48-padH-112)/(ROWS-HID+2.9),byW=(Math.min(innerWidth,520)-12-26)/COLS;
+    cs=Math.max(12,Math.floor(Math.min(byH,byW)));document.documentElement.style.setProperty('--cs',cs+'px');dpr=devicePixelRatio||1;
+    cv.width=COLS*cs*dpr;cv.height=(ROWS-HID)*cs*dpr;cv.style.width=COLS*cs+'px';cv.style.height=(ROWS-HID)*cs+'px';
+    [holdC,...nextC].forEach(c=>{const w=Math.max(40,Math.round(cs*3.4)),h=Math.max(28,Math.round(cs*2.1));c.width=w*dpr;c.height=h*dpr;c.style.width=w+'px';c.style.height=h+'px'});
+    if(queue)side();if(board)draw();return}
+  [holdC,...nextC].forEach(c=>{c.style.width=''});
+  const pad=matchMedia('(pointer:coarse)').matches?86:0;const availH=(EMB?Math.min(940,Math.max(560,innerWidth*1.05)):innerHeight)-56-30-pad-82,availW=innerWidth-36;
   cs=Math.max(14,Math.floor(Math.min(availH/(ROWS-HID),(availW-40)/19.4)));document.documentElement.style.setProperty('--cs',cs+'px');dpr=devicePixelRatio||1;
   cv.width=COLS*cs*dpr;cv.height=(ROWS-HID)*cs*dpr;cv.style.width=COLS*cs+'px';cv.style.height=(ROWS-HID)*cs+'px';
   [holdC,...nextC].forEach((c,i)=>{const w=Math.round(cs*4.3-22),h=Math.round(cs*(i<2?2.3:1.7));c.width=w*dpr;c.height=h*dpr;c.style.height=h+'px'});
   if(queue)side();if(board)draw()}
 addEventListener('resize',fit);
+if(EMB)document.addEventListener('click',e=>{if(matchMedia(PHQ).matches&&e.target.closest&&e.target.closest('#go'))parent.postMessage({type:'cta-focus'},'*')},true);
 buildSprites();
 board=Array.from({length:ROWS},()=>Array(COLS).fill(null));
 // attract-mode: a few gear pieces already sitting in the van
