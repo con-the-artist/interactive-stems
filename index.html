@@ -320,6 +320,7 @@ $('#reset').onclick=()=>{st.forEach(s=>{s.m=false;s.s=false;s.vol=1});$('#mvol')
 const isSpace=e=>e.code==='Space'||e.key===' ';
 addEventListener('keydown',e=>{if(!isSpace(e))return;e.preventDefault();e.stopPropagation();if(document.activeElement&&document.activeElement!==document.body)document.activeElement.blur();if(e.repeat||!ready)return;if(playing||busy)pause();else play(pos)},true);
 addEventListener('keyup',e=>{if(isSpace(e)){e.preventDefault();e.stopPropagation()}},true);
+if(window.parent!==window){let lastH=0;const postH=()=>{const hh=Math.ceil(document.body.getBoundingClientRect().height);if(Math.abs(hh-lastH)>1){lastH=hh;parent.postMessage({type:'cta-height',h:hh},'*')}};const hro=new ResizeObserver(postH);hro.observe(document.body);addEventListener('load',postH);setInterval(postH,1000)}
 addEventListener('message',e=>{if(!/^https:\/\/([a-z0-9-]+\.)*contheartist\.com$/.test(e.origin))return;if(e.data==='cta-toggle'&&ready){if(playing||busy)pause();else play(pos)}});
 addEventListener('keypress',e=>{if(isSpace(e)){e.preventDefault();e.stopPropagation()}},true);
 addEventListener('keydown',e=>{const t=e.target.tagName;if(!ready||e.metaKey||e.ctrlKey)return;
