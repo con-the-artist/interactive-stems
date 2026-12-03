@@ -139,8 +139,12 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
  .hud{font-size:17px;gap:2px 10px;padding:3px 6px}
  .hud .sp{gap:4px}.b95{min-height:32px;padding:0 8px;font-size:16px}.pb{width:56px}
  .screen{flex:1;height:auto;min-height:150px}
- .ov{touch-action:pan-y;-webkit-overflow-scrolling:touch}
- .term{font-size:17px}.keys{display:none!important}
+ html,body,.wrap,.win,.screen,.screen canvas,.tray,.hud,.tb{touch-action:pan-y}
+ .ov{overflow:hidden;touch-action:pan-y;place-items:start center;padding:10px 10px 12px}
+ .term{font-size:13px;line-height:1.12}.keys{display:none!important}
+ .lvls{display:flex;gap:4px;margin-top:8px;overflow-x:auto;touch-action:pan-x pan-y;scrollbar-width:none}.lvls::-webkit-scrollbar{display:none}.lv{flex:none;min-height:36px;font-size:15px;padding:2px 10px;white-space:nowrap}
+ .go{margin-top:10px}.bigb{min-height:44px;font-size:12px}
+ .endt{font-size:20px}.stats{margin:8px 0}.stats b{font-size:22px}
  .tray{gap:3px;padding:4px 1px 1px}.slot{padding:3px 1px}.slot span{font-size:11px!important}.slot canvas{width:18px!important;height:18px!important}
  .pad{display:grid;flex:none;width:100%;grid-template-columns:repeat(3,minmax(46px,1fr)) 6px minmax(86px,1.4fr);grid-template-rows:54px 54px;gap:6px;margin-top:8px}
  .pad .z{grid-column:5;font-size:13px}
