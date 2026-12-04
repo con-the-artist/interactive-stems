@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CON OS Fun Facts</title>
+<style>
+/* VOICE: cheeky, scrappy, a skater kid's PC from 2003 — fun facts as files he forgot to clean up
+   IDEA: a cluttered early-2000s Windows-style desktop belonging to CON THE ARTIST
+   PICTURE: plain classic teal desktop, scattered icons, stray pop-ups, folders stuffed with junk files
+   COLOUR and TYPE: classic teal ground, glossy blue title bars, grey window chrome, green start button; Tahoma/Verdana
+   LAYOUT: full-screen desktop, icons scattered on the left half, windows float, taskbar pinned bottom */
+:root{color-scheme:light dark;--ink:#111;--chrome:#ece9d8;--chrome2:#d4d0c8;--edge:#0831d9;--bar1:#0a54e8;--bar2:#3b8cf5;--go:#3c9a2c;--go2:#5fc443;--tag:#ff6a1a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color:var(--ink);font:13px/1.45 Tahoma,Verdana,"Segoe UI",sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;background:#008080}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px dotted #fff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#desk{position:fixed;inset:0 0 40px 0;overflow:hidden}
+#desk{background:#008080}
+#icons{position:absolute;inset:0}
+.icon{position:absolute;width:84px;padding:4px 2px;border:1px solid transparent;background:none;text-align:center;font-size:12px;line-height:1.2;color:#fff;text-shadow:1px 1px 0 #000}
+.icon svg{width:40px;height:40px;display:block;margin:0 auto 4px;}
+.icon span{display:inline-block;padding:0 2px;overflow-wrap:anywhere}
+.icon.sel span{background:#316ac5}
+.icon.sel{border:1px dotted #fff}
+@media (max-width:600px){
+  #icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));align-content:start;gap:4px;padding:10px;overflow:auto}
+  .icon{position:static;width:auto}
+}
+</style>
+<main id="desk" aria-label="CON's desktop">
+  <div id="icons" role="list"></div>
+</main>
+
+<style>
+.win{position:absolute;width:min(460px,94vw);background:var(--chrome);border:3px solid var(--edge);border-top:0;border-radius:8px 8px 0 0;box-shadow:3px 4px 12px rgba(0,0,0,.55);display:flex;flex-direction:column;animation:pop .14s ease-out}
+.win.small{width:min(340px,94vw)}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+.bar{display:flex;align-items:center;gap:3px;height:30px;padding:0 4px 0 8px;border-radius:7px 7px 0 0;margin:0 -3px;background:linear-gradient(180deg,#3d95ff 0,var(--bar1) 12%,#0548d4 50%,var(--bar2) 92%,#0a3fc4 100%);color:#fff;cursor:grab;touch-action:none}
+.win.off .bar{filter:saturate(.35) brightness(1.15)}
+.bar b{flex:1;font:700 13px Trebuchet MS,Tahoma,sans-serif;text-shadow:1px 1px #0f1f5c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar svg{width:16px;height:16px;flex:none}
+.ctl{width:23px;height:23px;border:1px solid #fff;border-radius:3px;background:linear-gradient(180deg,#5a96ff,#1d5be8);color:#fff;display:grid;place-items:center;padding:0;font:700 12px/1 Tahoma,sans-serif}
+.ctl.x{background:linear-gradient(180deg,#ef8c6c,#d63b16)}
+.ctl:hover{filter:brightness(1.15)}
+.menu{display:flex;gap:14px;padding:3px 8px;border-bottom:1px solid #b9b5a6;font-size:12px;color:#333}
+.menu span::first-letter{text-decoration:underline}
+.body{padding:12px;max-height:min(58vh,460px);overflow:auto;background:var(--chrome)}
+.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:4px;background:#fff;border:1px solid #7f9db9;padding:8px}
+.mess{position:relative;background:#fff;border:1px solid #7f9db9;height:300px;overflow:auto}
+.mess .file{position:absolute;width:96px}
+.file.junk{opacity:.92}
+.file{border:1px solid transparent;background:none;padding:6px 2px;font-size:12px;line-height:1.2;text-align:center;overflow-wrap:anywhere}
+.file:hover,.file:focus-visible{background:#e8f0fc;border-color:#9ebcef}
+.file svg{width:32px;height:38px;display:block;margin:0 auto 4px}
+.status{margin-top:8px;font-size:11px;color:#555}
+.paper{background:#fff;border:1px solid #7f9db9;padding:12px 14px;font:14px/1.6 "Lucida Console",Consolas,monospace;user-select:text;-webkit-user-select:text}
+.paper h2{margin:0 0 8px;font:700 16px/1.2 Tahoma,sans-serif}
+.paper p{margin:0 0 8px}
+.src{font:11px Tahoma,sans-serif;color:#666;margin:6px 0 0}
+.row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:12px}
+.btn{min-width:84px;min-height:28px;padding:3px 12px;border:1px solid #003c74;border-radius:3px;background:linear-gradient(180deg,#fff,#ece9d8 85%,#d6d0c0);font-size:12px}
+.btn:hover{box-shadow:inset 0 0 0 2px #f8b636}
+.btn.def{box-shadow:inset 0 0 0 1px #3c7fb1}
+.err{display:flex;gap:12px;align-items:flex-start;font-size:13px}
+.err svg{width:36px;height:36px;flex:none}
+.load{height:18px;border:1px solid #888;background:#fff;padding:2px;margin-top:10px}
+.load i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,#3fb52e 0 9px,transparent 9px 11px);animation:ld 1.2s steps(14) forwards}
+@keyframes ld{to{width:100%}}
+.win.min{display:none}
+.win.classic{border:2px solid;border-color:#dfdfdf #000 #000 #dfdfdf;border-radius:0;box-shadow:inset 1px 1px #fff,inset -1px -1px #808080,2px 2px 0 rgba(0,0,0,.35);background:#c0c0c0;width:min(330px,94vw)}
+.win.classic .bar{margin:2px;height:20px;border-radius:0;padding:0 2px 0 4px;background:linear-gradient(90deg,#000080,#1084d0)}
+.win.classic.off .bar{background:linear-gradient(90deg,#808080,#b5b5b5);filter:none}
+.win.classic .bar b{font:700 12px "MS Sans Serif",Tahoma,sans-serif;text-shadow:none}
+.win.classic .ctl{width:18px;height:16px;border-radius:0;background:#c0c0c0;color:#000;border:1px solid;border-color:#fff #000 #000 #fff;box-shadow:inset -1px -1px #808080;font:700 10px/1 Tahoma,sans-serif}
+.win.classic .body{background:#c0c0c0;padding:6px 8px 8px}
+.win.classic .menu{border:0;padding:1px 6px;font:12px "MS Sans Serif",Tahoma,sans-serif;color:#000}
+.mp{font:11px "MS Sans Serif",Tahoma,sans-serif;color:#000}
+.mp-screen{background:#000;border:2px solid;border-color:#808080 #fff #fff #808080;padding:6px 8px;font:12px/1.3 "Lucida Console",Consolas,monospace;color:#00ff00}
+.mp-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp-viz{display:flex;gap:2px;align-items:flex-end;height:26px;margin:6px 0 4px}
+.mp-viz i{flex:1;height:10%;background:#00c000}
+.mp-viz.on i{animation:eq .5s steps(5) infinite alternate}
+.mp-viz.on i:nth-child(3n){animation-duration:.37s}.mp-viz.on i:nth-child(4n+1){animation-duration:.61s}.mp-viz.on i:nth-child(5n+2){animation-duration:.44s}
+@keyframes eq{from{height:12%}to{height:100%}}
+.mp-time{text-align:right}
+.mp-seek{width:100%;margin:8px 0 2px;accent-color:#000080}
+.mp-ticks{height:6px;margin:0 6px 8px;background:repeating-linear-gradient(90deg,#000 0 1px,transparent 1px 10%)}
+.mp-ctl{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.mp-ctl .btn{min-width:0;width:38px;height:26px;padding:0;border-radius:0;background:#c0c0c0;border:1px solid;border-color:#fff #000 #000 #fff;box-shadow:inset -1px -1px #808080,inset 1px 1px #dfdfdf;font:13px/1 Tahoma,sans-serif;color:#000}
+.mp-ctl .btn:active{border-color:#000 #fff #fff #000;box-shadow:inset 1px 1px #808080}
+.mp-vol{margin-left:auto;display:flex;gap:4px;align-items:center}
+.mp-vol input{width:74px;accent-color:#000080}
+.mp-status{margin-top:8px;border:1px solid;border-color:#808080 #fff #fff #808080;padding:1px 4px}
+@media (max-width:640px){.win{left:3vw!important;width:94vw}}
+</style>
+<div id="wins"></div>
+
+<style>
+#task{position:fixed;left:0;right:0;bottom:0;height:40px;display:flex;align-items:center;gap:6px;padding-right:0;background:linear-gradient(180deg,#3a81f3 0,#245edb 8%,#2257d5 90%,#1941a5 100%);color:#fff}
+#start{height:40px;padding:0 18px 0 12px;border:0;border-radius:0 12px 12px 0;background:linear-gradient(180deg,var(--go2),var(--go) 60%,#2f7f22);font:italic 700 18px Trebuchet MS,Tahoma,sans-serif;color:#fff;text-shadow:1px 1px 2px #1a4012;box-shadow:inset -2px 0 3px rgba(0,0,0,.3);white-space:nowrap}
+#start:hover{filter:brightness(1.08)}
+#tabs{flex:1;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:0 4px}
+.tab{flex:none;width:150px;height:30px;padding:0 10px;border:1px solid #1b3fa0;border-radius:3px;background:linear-gradient(180deg,#5c9cf7,#3a7ee8);color:#fff;font-size:12px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tab.on{background:linear-gradient(180deg,#1e4fc2,#2a64d8);box-shadow:inset 1px 1px 3px rgba(0,0,0,.5)}
+#tray{height:40px;display:flex;align-items:center;gap:10px;padding:0 14px;background:linear-gradient(180deg,#1690f0,#0f7ad6);border-left:1px solid #0b3a8a;font-size:12px;white-space:nowrap}
+#tray svg{width:16px;height:16px}
+@media (max-width:480px){#tray .ex{display:none}.tab{width:110px}}
+</style>
+<footer id="task">
+  <button id="start" type="button" aria-label="Random fact">start</button>
+  <div id="tabs"></div>
+  <div id="tray"><svg class="ex" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z" fill="#fff"/><path d="M11 5q2 3 0 6" stroke="#fff" fill="none"/></svg><span id="clock">--:--</span></div>
+</footer>
+
+<script>
+{
+/* ====== FACTS LIVE HERE ======
+   One entry per folder. Each fact: t = file name, h = headline, f = the fact, s = where it came from. */
+const FOLDERS=[
+ {id:'origin',name:'Origin Story',x:6,y:8,facts:[
+  {t:'durban.txt',h:'Made in South Africa',f:'Con was born in South Africa (his hometown is listed as Durban). Before landing in Toronto he bounced through London, Portugal and Vancouver. That makes three moves between countries, all before the solo project even started.',s:'Canadian Beats interview, Apple Music, Canvas Rebel'},
+  {t:'school_of_rock.avi',h:'Drums came first',f:'After watching Jack Black in School of Rock, Con started drum lessons the very next day. Drums were his first instrument.',s:'Con, Canvas Rebel'},
+  {t:'car_rides.mp3',h:'Soundtracks with Mum',f:'Long car rides with his mum, playing the Lord of the Rings, Star Wars and Finding Nemo soundtracks, are what first pulled him toward film scoring.',s:'Canvas Rebel'},
+  {t:'first_cds.cd',h:'The first CDs',f:'His first CDs: Coldplay’s A Rush of Blood to the Head, Avril Lavigne’s Let Go and Gorillaz’ Demon Days.',s:'Con, Apple Music artist Q&A'},
+  {t:'grade9.txt',h:'Skipping parties since grade 9',f:'From the 9th grade on, Con skipped parties to stay home and make music. The first party he actually went to was after high school.',s:'Con, Black Is The New Apstyle'},
+  {t:'biltong.txt',h:'Missing home',f:'The thing he misses most about South Africa: biltong.',s:'Con'},
+  {t:'plan_b.txt',h:'Plan B: space',f:'If music hadn\'t happened, Con would have been an astronomer, maybe even at NASA. "If I was smart enough."',s:'Con'}]},
+ {id:'band',name:'Band Days',x:31,y:62,facts:[
+  {t:'soul_push.txt',h:'Frontman of Soul Push',f:'Before going solo, Con fronted a rock band called Soul Push. They toured and opened for Kodaline and Cold War Kids.',s:'ShoutoutLA'},
+  {t:'first_dance.wav',h:'A wedding first-dance song',f:'As frontman of Soul Push, Con wrote "Like Vineyards", now a popular first-dance song at weddings. Somewhere right now, a couple is slow dancing to Con.',s:'Canvas Rebel'},
+  {t:'syncs.txt',h:'On your TV already',f:'The band’s songs got sync placements on Netflix and Disney+. Con’s own music has since been placed in shows and films on Netflix, HBO, MTV and Apple TV.',s:'ShoutoutLA, NXNE'},
+  {t:'lesson.txt',h:'The band-days lesson',f:'Taking himself too seriously "would always bite" him back then. The mantra now: don’t take yourself seriously, but take your art seriously.',s:'ShoutoutLA'}]},
+ {id:'studio',name:'Studio Secrets',x:58,y:14,facts:[
+  {t:'strokes_guitar.wav',h:'The Strokes’ guitar',f:'"MONEY (on my mind)" started as a demo at Red Bull Studios in LA. Albert Hammond Jr.’s guitar was on the wall, signed, so Con played it. Badly, out of tune and probably out of time. He kept it anyway so The Strokes would be part of his story.',s:'Canadian Beats interview'},
+  {t:'8bit_loop.exe',h:'Why MONEY sounds like an arcade',f:'The 8-bit arcade loop at the start is "the start of the game": chasing coins and power-ups. The high-pitched voices are the anxieties in your head.',s:'Canadian Beats interview'},
+  {t:'jack_steadman.txt',h:'Gear from a hero',f:'When Con lived in London, Jack Steadman of Bombay Bicycle Club (a band he grew up loving) handed over his full recording setup. That gear became Con’s first studio.',s:'ShoutoutLA'},
+  {t:'remix_to_beats.txt',h:'A remix that got him flown out',f:'Transit22 heard Con’s remix of Bombay Bicycle Club’s "Feel" and flew him out to make beats. It was his first time producing someone else’s record, and it kicked off his whole producing journey.',s:'ShoutoutLA'},
+  {t:'daily_rule.txt',h:'The daily rule',f:'He sits down to write every day, inspired or not.',s:'Black Is The New Apstyle'},
+  {t:'gear.txt',h:'The setup',f:'Everything is produced in Ableton Live. Drums start in Tempo before his drummer Frank plays them for real, and his Jaguar guitar is on every song.',s:'Con'},
+  {t:'studio_ritual.txt',h:'Studio ritual',f:'Nothing fancy: water, and maybe some tea.',s:'Con'}]},
+ {id:'film',name:'Film + Orchestra',x:12,y:46,facts:[
+  {t:'leo_award.png',h:'Award-winning score',f:'With Andrew Dixon, Con co-composed the score for the Indigenous film Portraits from a Fire. It won a Leo Award for Best Musical Score in a Motion Picture.',s:'ShoutoutLA'},
+  {t:'first_film.txt',h:'How film started',f:'Director Trevor Mack was a Soul Push fan and asked Con to score a feature film. He said yes and figured it out.',s:'ShoutoutLA'},
+  {t:'greece_34piece.wav',h:'34 players in Greece',f:'Con wrote for and recorded with a 34-piece orchestra in Greece.',s:'NXNE, V13'},
+  {t:'cfc_2023.txt',h:'Class of 2023',f:'He spent 2023 in the CFC Slaight Music Residency and the Screen Composer Academy.',s:'NXNE, Canadian Film Centre'}]},
+ {id:'yes',name:'Say Yes First',x:77,y:68,facts:[
+  {t:'dads_rule.txt',h:'Dad’s rule',f:'"Say yes to the job and figure out how to do it later." His father’s advice, and the thing he credits for his whole career.',s:'Black Is The New Apstyle'},
+  {t:'bass_crash_course.txt',h:'Learned bass in two weeks',f:'Two weeks before Jon Bryant’s 2019 European tour, a friend asked Con to fill in on bass. He had never played bass. He taught himself, then played the tour.',s:'Black Is The New Apstyle'},
+  {t:'first_show.txt',h:'First show, zero prep',f:'His first live show was booked a month out with nothing ready. He learned the songs and programmed the lights and visuals in a few weeks.',s:'Black Is The New Apstyle'}]},
+ {id:'video',name:'Video Shoots',x:45,y:36,facts:[
+  {t:'living_room.mov',h:'$200 music video',f:'The MONEY (on my mind) video was shot in his living room. Total budget: $200, all of it spent on pizza and beer for the crew. He directed, edited and coloured it himself.',s:'Canadian Beats interview'},
+  {t:'ski_masks.jpg',h:'Why the red ski masks',f:'The red ski-masked figures are his brain cells, bouncing around trying to work out the next paycheck.',s:'Canadian Beats interview'}]},
+ {id:'radio',name:'On Air + Stages',x:86,y:24,facts:[
+  {t:'girlfriend_chart.xls',h:'#21 on Canadian Top 40 radio',f:'"where’s your girlfriend" climbed to #21 on Canada’s Top 40 radio spins chart (Mediabase) and #25 on Billboard Canada’s CHR/Top 40. It played on Virgin stations coast to coast, passed 21 million total airplay audience, and even got spins in South Korea.',s:'Radio reports, Sept–Oct 2026'},
+  {t:'future_star.txt',h:'Virgin Radio Future Star',f:'Con was a Virgin Radio Future Star in Canada in 2026.',s:'Con'},
+  {t:'stages.txt',h:'Stages so far',f:'Opening for Down With Webster at the Drill Hall, a Canadian tour with LØLØ, a UK and Ireland run opening for Jamie Fine, NXNE 2024, the side stage at All Your Friends Fest 2025, and shows alongside Alyssa Reid, Shawn Desman and Preston Pablo.',s:'Base31, NXNE, SWOMP, tour listings'},
+  {t:'tour_2026.txt',h:'2026 on the road',f:'Fall 2026: across Canada with LØLØ, then overseas with Jamie Fine in Glasgow, Dublin and London (The Lower Third). Next up: more Jamie Fine dates in Toronto and Ottawa, then a run opening for Hotel Mira.',s:'Tour listings, Con'},
+  {t:'preshow.txt',h:'Pre-show ritual',f:'A sauna before the show, a few ginger shots, then the boys huddle up right before walking on stage.',s:'Con'}]},
+ {id:'album',name:'BREAKUP ALBUM',x:22,y:26,facts:[
+  {t:'15_tracks.txt',h:'15 songs',f:'THIS IS A BREAKUP ALBUM is Con’s debut album: 15 songs, released October 30, 2026.',s:'Billboard Canada release calendar'},
+  {t:'not_angry.txt',h:'Sad, not angry',f:'It’s a breakup record that doesn’t trash the ex. It’s about missing someone and still being glad it’s over. On "Dirty Laundry", he even misses cleaning up their mess.',s:'Con'},
+  {t:'so_cold.mp3',h:'Critic’s pick',f:'The LA Note put the album in its On Our Radar roundup and singled out "So Cold".',s:'The LA Note, Nov 2026'},
+  {t:'hardest_song.txt',h:'The hardest one to finish',f:'"So Cold" took the longest. The lyrics took him ages to get right.',s:'Con'},
+  {t:'uber_ride.txt',h:'Written in an Uber',f:'"where\u2019s your girlfriend" came together fastest. He wrote it on an Uber ride home one evening, and it was finished the next day.',s:'Con'},
+  {t:'glitch_to_strings.wav',h:'Hidden in plain sight',f:'The album starts glitchy and uncertain, just like the days after a breakup. It ends with pure strings on "Rest of Your Life": moving on, and everything finally feels clear.',s:'Con'},
+  {t:'bedroom_to_world.txt',h:'Made in a bedroom, finished everywhere',f:'Every vocal was recorded in his bedroom in Toronto. The production happened all over the world: South Africa, London, the UAE, the US, anywhere his laptop went.',s:'Con'},
+  {t:'underrated.mp3',h:'Don\u2019t sleep on these',f:'The two songs Con wishes more people knew: "This Is the Sound" and "Dirty Laundry".',s:'Con'},
+  {t:'most_personal.txt',h:'The most personal one',f:'"Dirty Laundry" is the most personal song on the album.',s:'Con'},
+  {t:'why_the_title.txt',h:'Why that title',f:'It\u2019s called THIS IS A BREAKUP ALBUM because it\u2019s made for people getting over a breakup. Simple as that.',s:'Con'}]},
+ {id:'off',name:'Off the Clock',x:66,y:47,facts:[
+  {t:'skateboards.bmp',h:'Can\u2019t kickflip, can build',f:'Con only skates vert. No kickflips, no flip tricks. So he builds skateboards from scratch instead, and plenty of his friends ride one. If you can\u2019t join them, build them.',s:'Con, Black Is The New Apstyle'},
+  {t:'snoop.txt',h:'The one bucket-list item',f:'Con jokes that he’ll only feel successful once he meets Snoop Dogg.',s:'Shazam artist Q&A'},
+  {t:'icon.exe',h:'Meet iCON',f:'His live show features iCON, a virtual assistant "programmed from the future".',s:'V13'},
+  {t:'the_name.txt',h:'Why "Con The Artist"',f:'It’s a play on "con artist" and a nod to his birth name, Conan. It’s also him finally saying "I’m an artist" out loud after years of imposter syndrome.',s:'ShoutoutLA'},
+  {t:'rubiks.txt',h:'Hidden talent',f:'Con is really good at the Rubik\u2019s Cube.',s:'Con'},
+  {t:'top3_movies.avi',h:'Top 3 movies of all time',f:'Nacho Libre, Drive and Big Fish.',s:'Con'}]}
+  ,{id:'junk',name:'junk',x:61,y:66,facts:[]}
+];
+/* ====== PHOTOS ======
+   where: 'desk' (shows on the desktop at x,y) or a folder id (hidden inside that folder). */
+const PHOTOS=[
+ {id:'p-frank',file:'photos/frank_pub_london.jpg',name:'frank_thinking.JPG',cap:'Con’s drummer Frank, deep in thought in a pub in London.',where:'junk'},
+ {id:'p-roof',file:'photos/rooftop_session.jpg',name:'rooftop_session.JPG',cap:'Working on the music no matter where I am. Ableton open on a rooftop at sunset.',where:'studio'},
+ {id:'p-blonde',file:'photos/blonde_era.jpg',name:'blonde_era.JPG',cap:'The blonde era.',where:'junk'},
+ {id:'p-tod',file:'photos/toddler_con.jpg',name:'toddler_con.JPG',cap:'Toddler Con.',where:'desk',x:40,y:52},
+ {id:'p-book',file:'photos/songwriting_homework.jpg',name:'songwriting_homework.JPG',cap:'Doing the homework. Everyone starts with the basics.',where:'junk'},
+ {id:'p-studio',file:'photos/home_studio.jpg',name:'home_studio.JPG',cap:'The home studio, with every guitar.',where:'junk'},
+ {id:'p-booth',file:'photos/glasgow_photobooth.jpg',name:'glasgow_photobooth.JPG',cap:'Photobooth chaos with the team at Glasgow’s Christmas market.',where:'desk',x:94,y:58},
+ {id:'p-roast',file:'photos/uk_nov22.jpg',name:'sunday_roast.JPG',cap:'Sunday roast with Frank on the UK run.',where:'desk',x:16,y:62},
+ {id:'p-sch1',file:'photos/school_photo_1.jpg',name:'school_photo_day.JPG',cap:'School photo day. Peak haircut.',where:'origin'},
+ {id:'p-sch2',file:'photos/school_photo_2.jpg',name:'school_photo_again.JPG',cap:'Another school photo. Same smirk.',where:'origin'},
+ {id:'p-bday',file:'photos/birthday_party.jpg',name:'birthday.JPG',cap:'Birthday boy, front row for the cake.',where:'origin'},
+ {id:'p-mumdad',file:'photos/mum_and_dad.jpg',name:'mum_and_dad.JPG',cap:'Little Con with Mum and Dad.',where:'origin'},
+ {id:'p-parents',file:'photos/parents_young.jpg',name:'mum_and_dad_back_then.JPG',cap:'Mum and Dad, back in the day.',where:'origin'},
+ {id:'p-back',file:'photos/many_years_back.jpg',name:'many_years_back.JPG',cap:'Somewhere, many years back.',where:'origin'},
+ {id:'p-desk',file:'photos/desk_setup.jpg',name:'desk_setup.JPG',cap:'Where the magic (and the mess) happens.',where:'studio'},
+ {id:'p-disco',file:'photos/disco_ball_desk.jpg',name:'disco_ball.JPG',cap:'Every session needs a disco ball.',where:'studio'},
+ {id:'p-start',file:'photos/gotta_start_somewhere.jpg',name:'gotta_start_somewhere.JPG',cap:'Everyone’s gotta start somewhere.',where:'yes'},
+ {id:'p-bts',file:'photos/photoshoot_bts.jpg',name:'photoshoot_bts.JPG',cap:'Behind the scenes at a photoshoot.',where:'video'},
+ {id:'p-mon',file:'photos/video_shoot_monitor.jpg',name:'on_set.JPG',cap:'Behind the scenes on a video shoot.',where:'video'},
+ {id:'p-robe',file:'photos/robe_phone_shoot.jpg',name:'robe_phone.JPG',cap:'Taking calls in the robe. Photoshoot energy.',where:'video'},
+ {id:'p-stage',file:'photos/london_stage.jpg',name:'london_soundcheck.JPG',cap:'Soundcheck in London, November 2026. Frank on drums.',where:'radio'},
+ {id:'p-bereal',file:'photos/team_bereal.jpg',name:'bereal_team.JPG',cap:'Manager and team, BeReal style, on the UK run.',where:'radio'},
+ {id:'p-tim',file:'photos/with_tim.jpg',name:'mugs_with_tim.JPG',cap:'With my friend Tim.',where:'off'}
+];
+/* ====== AUDIO ======
+   where: 'desk' (x,y) or a folder id. */
+const TRACKS=[
+ {id:'a-skype',file:'audio/skype_call.mp3',name:'skype_call.wav',title:'skype call',where:'desk',x:26,y:80},
+ {id:'a-delete',file:'audio/delete_you_acoustic.mp3',name:'delete_you_acoustic.wav',title:'delete you (acoustic version)',where:'album'},
+ {id:'a-band',file:'audio/i_was_in_a_band_demo.mp3',name:'i_was_in_a_band_OLD.wav',title:'i was in a band (old demo)',where:'junk'},
+ {id:'a-head',file:'audio/never_gonna_lose_my_head_demo.mp3',name:'never_gonna_lose_my_head_demo.wav',title:'never gonna lose my head (demo)',where:'junk'},
+ {id:'a-allineed',file:'audio/all_i_need_cover.mp3',name:'all_i_need_cover.wav',title:'all i need (radiohead cover)',where:'origin'},
+ {id:'a-daisies',file:'audio/daisies_jam.mp3',name:'daisies_jam.wav',title:'daisies (jam)',where:'film'},
+ {id:'a-goodtime',file:'audio/good_time_jam.mp3',name:'good_time_jam.wav',title:'good time (jam)',where:'radio'},
+ {id:'a-ohbaby',file:'audio/oh_baby_jam.mp3',name:'oh_baby_jam.wav',title:'oh baby (jam)',where:'off'},
+ {id:'a-punk',file:'audio/punkrocker_jam.mp3',name:'punkrocker_jam.wav',title:'punkrocker (jam)',where:'yes'}
+];
+const JUNK=[
+ {id:'my-pc',name:'My Computer',x:3,y:76,kind:'pc'},
+ {id:'tdl',name:'todo.txt',x:37,y:9,kind:'txt'}
+];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]).replace(/CON THE ARTIST/g,'CON\u00a0THE\u00a0ARTIST');
+const desk=$('#desk'),wins=$('#wins'),tabs=$('#tabs'),iconsEl=$('#icons');
+const ico={
+ fold:`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M2 8h13l3 4h20v22H2z" fill="#e8b84a" stroke="#8a6414"/><path d="M2 14h36v20H2z" fill="#f7d36b" stroke="#8a6414"/><path d="M4 16h32" stroke="#fff6c8"/></svg>`,
+ txt:`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 2h18l8 8v28H7z" fill="#fff" stroke="#555"/><path d="M25 2v8h8" fill="#ddd" stroke="#555"/><path d="M11 16h18M11 21h18M11 26h18M11 31h12" stroke="#4a6fb5"/></svg>`,
+ wav:`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 2h18l8 8v28H7z" fill="#fff" stroke="#555"/><path d="M25 2v8h8" fill="#ddd" stroke="#555"/><path d="M11 24h3v-6h3v12h3v-16h3v10h3v-4h3" stroke="#e0562a" fill="none" stroke-width="2"/></svg>`,
+ pc:`<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="5" width="32" height="22" rx="2" fill="#d8d8d8" stroke="#555"/><rect x="7" y="8" width="26" height="16" fill="#2d6fe0"/><path d="M7 20l8-6 6 4 12-8v14H7z" fill="#4aa83a"/><rect x="14" y="28" width="12" height="4" fill="#bbb"/><rect x="8" y="32" width="24" height="4" rx="1" fill="#ccc" stroke="#555"/></svg>`,
+ bin:`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 10h22l-3 26H12z" fill="#cfe3f2" stroke="#3a6a8a"/><rect x="7" y="7" width="26" height="4" rx="1" fill="#a9c9e0" stroke="#3a6a8a"/><path d="M15 15l1 17M20 15v17M25 15l-1 17" stroke="#3a6a8a"/><path d="M13 9l5-3 4 2" stroke="#c33" fill="none" stroke-width="2"/></svg>`,
+ warn:`<svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 3l16 29H2z" fill="#ffd23a" stroke="#7a5a00"/><rect x="16.5" y="12" width="3" height="11" fill="#111"/><rect x="16.5" y="26" width="3" height="3" fill="#111"/></svg>`,
+ info:`<svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" fill="#2f6fe0" stroke="#123c8a"/><rect x="16" y="15" width="4" height="12" fill="#fff"/><circle cx="18" cy="10" r="2.4" fill="#fff"/></svg>`
+};
+ico.img=`<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="6" width="32" height="28" fill="#fff" stroke="#555"/><rect x="7" y="9" width="26" height="19" fill="#7ec3f2"/><circle cx="26" cy="14" r="3" fill="#ffe066"/><path d="M7 28l8-9 6 6 4-4 8 7z" fill="#3c9a2c"/></svg>`;
+const extIcon=t=>/\.(wav|mp3)$/.test(t)?ico.wav:ico.txt;
+
+/* desktop icons */
+const items=[...FOLDERS.map(f=>({...f,kind:'fold',folder:true})),...JUNK,...PHOTOS.filter(p=>p.where==='desk').map(p=>({...p,kind:'img'})),...TRACKS.filter(a=>a.where==='desk').map(a=>({...a,kind:'wav'}))];
+iconsEl.innerHTML=items.map(it=>`<button class="icon" role="listitem" type="button" data-id="${it.id}" style="left:min(${it.x}%,calc(100% - 92px));top:min(${it.y}%,calc(100% - 84px))">${ico[it.kind]}<span>${esc(it.name)}</span></button>`).join('');
+const touch=matchMedia('(hover:none)').matches;
+/* drag icons anywhere on the desktop (remembered in this browser) */
+const wide=()=>!matchMedia('(max-width:600px)').matches;
+let saved={};try{saved=JSON.parse(localStorage.getItem('conpc-icons')||'{}')}catch(e){}
+const savePos=()=>{try{localStorage.setItem('conpc-icons',JSON.stringify(saved))}catch(e){}};
+iconsEl.querySelectorAll('.icon').forEach(b=>{
+  const p=saved[b.dataset.id];if(p){b.style.left=p[0]+'%';b.style.top=p[1]+'%'}
+  let sx,sy,ox,oy,down=false,moved=false;
+  b.style.touchAction=wide()?'none':'';
+  b.addEventListener('pointerdown',e=>{if(!wide())return;down=true;moved=false;sx=e.clientX;sy=e.clientY;ox=b.offsetLeft;oy=b.offsetTop;b.setPointerCapture(e.pointerId)});
+  b.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(!moved&&Math.hypot(dx,dy)<5)return;moved=true;b.style.zIndex=5;
+    const W=desk.clientWidth,H=desk.clientHeight;b.style.left=Math.max(0,Math.min(W-b.offsetWidth,ox+dx))+'px';b.style.top=Math.max(0,Math.min(H-b.offsetHeight,oy+dy))+'px'});
+  b.addEventListener('pointerup',()=>{if(!down)return;down=false;if(moved){const W=desk.clientWidth,H=desk.clientHeight;saved[b.dataset.id]=[b.offsetLeft/W*100,b.offsetTop/H*100];b.style.left=saved[b.dataset.id][0]+'%';b.style.top=saved[b.dataset.id][1]+'%';b.style.zIndex='';savePos()}});
+  b.addEventListener('click',e=>{if(moved){e.stopImmediatePropagation();moved=false}},true);
+  const go=()=>openItem(b.dataset.id);
+  b.addEventListener('click',()=>{iconsEl.querySelectorAll('.icon').forEach(x=>x.classList.toggle('sel',x===b));if(touch)go()});
+  b.addEventListener('dblclick',go);
+  b.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go()}});
+});
+
+/* window manager */
+let z=10,n=0;const open={};
+function place(w){
+  const W=desk.clientWidth,H=desk.clientHeight,ww=w.offsetWidth,wh=w.offsetHeight,k=n++%7;
+  w.style.left=Math.max(6,Math.min(W-ww-6,W*0.42+(k-3)*30-ww/4))+'px';
+  w.style.top=Math.max(6,Math.min(H-wh-6,H*0.12+k*24))+'px';
+}
+function focusWin(w){w.style.zIndex=++z;w.classList.remove('min');Object.values(open).forEach(o=>o.classList.toggle('off',o!==w));tabs.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.w===w.id))}
+function closeWin(key){const w=open[key];if(!w)return;tabs.querySelector(`[data-w="${w.id}"]`)?.remove();w.remove();delete open[key]}
+function makeWin(key,title,icon,html,opt={}){
+  if(open[key]){focusWin(open[key]);return open[key]}
+  const w=document.createElement('section');w.className='win'+(opt.small?' small':'');w.id='w'+(++z);w.setAttribute('aria-label',title);
+  w.innerHTML=`<div class="bar">${icon}<b>${esc(title)}</b><button class="ctl" data-a="min" aria-label="Minimise" type="button">_</button><button class="ctl x" data-a="x" aria-label="Close" type="button">✕</button></div>${opt.menu?'<div class="menu"><span>File</span><span>Edit</span><span>View</span><span>Help</span></div>':''}<div class="body">${html}</div>`;
+  wins.appendChild(w);place(w);open[key]=w;
+  const t=document.createElement('button');t.className='tab';t.type='button';t.dataset.w=w.id;t.textContent=title;tabs.appendChild(t);
+  t.addEventListener('click',()=>{if(w.classList.contains('min')||+w.style.zIndex!==z)focusWin(w);else{w.classList.add('min');t.classList.remove('on')}});
+  w.addEventListener('pointerdown',()=>focusWin(w));
+  w.querySelector('[data-a=x]').addEventListener('click',e=>{e.stopPropagation();closeWin(key)});
+  w.querySelector('[data-a=min]').addEventListener('click',e=>{e.stopPropagation();w.classList.add('min');t.classList.remove('on')});
+  drag(w);focusWin(w);return w;
+}
+function drag(w){
+  const bar=w.querySelector('.bar');let sx,sy,ox,oy,on=false;
+  bar.addEventListener('pointerdown',e=>{if(e.target.closest('.ctl'))return;on=true;sx=e.clientX;sy=e.clientY;ox=w.offsetLeft;oy=w.offsetTop;bar.setPointerCapture(e.pointerId)});
+  bar.addEventListener('pointermove',e=>{if(!on)return;const W=desk.clientWidth,H=desk.clientHeight;
+    w.style.left=Math.max(-w.offsetWidth+90,Math.min(W-90,ox+e.clientX-sx))+'px';w.style.top=Math.max(0,Math.min(H-30,oy+e.clientY-sy))+'px'});
+  bar.addEventListener('pointerup',()=>on=false);bar.addEventListener('pointercancel',()=>on=false);
+}
+const btnRow=b=>`<div class="row">${b.map(([g,l,d])=>`<button class="btn${d?' def':''}" data-g="${g}" type="button">${esc(l)}</button>`).join('')}</div>`;
+const wire=(w,map)=>Object.entries(map).forEach(([g,fn])=>{const b=w.querySelector(`[data-g="${g}"]`);if(b)b.onclick=fn});
+
+function openPhoto(p){
+  const key='ph-'+p.id;
+  const w=makeWin(key,p.name+' - Picture and Fax Viewer',ico.img,`<div style="background:#fff;border:1px solid #7f9db9;padding:8px;text-align:center"><img src="${esc(p.file)}" alt="${esc(p.cap)}" style="max-width:100%;max-height:52vh;display:block;margin:0 auto"></div><p class="src" style="font-size:13px;color:#222">${esc(p.cap)}</p>${btnRow([['ok','Close',1]])}`);
+  wire(w,{ok:()=>closeWin(key)});
+}
+let cur=null;
+function fmt(t){t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
+function openTrack(a){
+  const key='au-'+a.id;
+  if(cur&&cur.key!==key){cur.audio.pause()}
+  const w=makeWin(key,'Media Player - '+a.name,ico.wav,`<div class="mp">
+<div class="mp-screen"><div class="mp-title">${esc(a.title)}</div><div class="mp-viz">${'<i></i>'.repeat(16)}</div><div class="mp-time"><span data-r="t">0:00</span> / <span data-r="d">0:00</span></div></div>
+<input class="mp-seek" type="range" min="0" max="1000" value="0" aria-label="Seek"><div class="mp-ticks"></div>
+<div class="mp-ctl"><button class="btn" data-g="play" type="button" aria-label="Play">▶</button><button class="btn" data-g="stop" type="button" aria-label="Stop">■</button><label class="mp-vol">Volume <input type="range" min="0" max="100" value="85" aria-label="Volume"></label></div>
+<div class="mp-status" data-r="s">Stopped</div><audio preload="metadata" src="${esc(a.file)}"></audio></div>`,{small:1,menu:1});
+  w.classList.add('classic');
+  const au=w.querySelector('audio'),pb=w.querySelector('[data-g=play]'),seek=w.querySelector('.mp-seek'),vol=w.querySelector('.mp-vol input');
+  if(w.dataset.wired)return;w.dataset.wired=1;
+  const set=()=>{pb.textContent=au.paused?'\u25b6':'\u275a\u275a';w.querySelector('[data-r=s]').textContent=au.paused?(au.currentTime>0&&!au.ended?'Paused':'Stopped'):'Playing';w.querySelector('.mp-viz').classList.toggle('on',!au.paused)};
+  au.volume=.85;
+  pb.onclick=()=>{if(au.paused){if(cur&&cur.audio!==au)cur.audio.pause();cur={key,audio:au};au.play().catch(()=>{})}else au.pause()};
+  w.querySelector('[data-g=stop]').onclick=()=>{au.pause();au.currentTime=0};
+  au.addEventListener('play',set);au.addEventListener('pause',set);au.addEventListener('ended',set);
+  au.addEventListener('loadedmetadata',()=>{w.querySelector('[data-r=d]').textContent=fmt(au.duration)});
+  au.addEventListener('timeupdate',()=>{w.querySelector('[data-r=t]').textContent=fmt(au.currentTime);if(au.duration&&!seek.matches(':active'))seek.value=au.currentTime/au.duration*1000});
+  seek.addEventListener('input',()=>{if(au.duration)au.currentTime=seek.value/1000*au.duration});
+  vol.addEventListener('input',()=>{au.volume=vol.value/100});
+  w.querySelector('[data-a=x]').addEventListener('click',()=>au.pause(),true);
+  pb.click();
+}
+function openItem(id){
+  const ph=PHOTOS.find(p=>p.id===id);if(ph)return openPhoto(ph);
+  const tr=TRACKS.find(a=>a.id===id);if(tr)return openTrack(tr);
+  const f=FOLDERS.find(x=>x.id===id);if(f)return openFolder(f);
+  const key='j-'+id;
+  if(id==='bin'){const w=makeWin(key,'Recycle Bin',ico.bin,`<div class="files"><p style="grid-column:1/-1;margin:6px;color:#555">Empty. Just like the wallet in "MONEY (on my mind)".</p></div><p class="status">0 objects</p>`,{menu:1});return}
+  if(id==='new4'){makeWin(key,'New Folder (4)',ico.fold,`<div class="files"><p style="grid-column:1/-1;margin:6px;color:#555">Nothing in here. Folders 1 to 3 are empty too.</p></div><p class="status">0 objects</p>`,{menu:1});return}
+  if(id==='demo'){const w=makeWin(key,'Media Player',ico.wav,`<div class="err">${ico.warn}<div><b>demo_FINAL_v7_REAL.wav</b><br>This file is still being mixed. Check back after v8_REAL_FINAL_ACTUALLY.</div></div>${btnRow([['ok','OK',1]])}`,{small:1});wire(w,{ok:()=>closeWin(key)});return}
+  if(id==='tdl'){makeWin(key,'todo.txt - Notepad',ico.txt,`<div class="paper">1. finish album ✔<br>2. tour Canada ✔<br>3. tour UK ✔<br>4. build another skateboard<br>5. meet Snoop Dogg<br>6. clean desktop (never)</div>`,{menu:1});return}
+  if(id==='my-pc'){const all=FOLDERS.reduce((a,f)=>a+f.facts.length,0);makeWin(key,'My Computer',ico.pc,`<div class="paper"><h2>CON-PC</h2>User: CON&nbsp;THE&nbsp;ARTIST<br>Origin: South Africa<br>Location: Toronto, ON<br>Fun facts installed: ${all}<br>Folders: ${FOLDERS.length}<br>Free space: 0 KB (it's all demos)</div>`,{menu:1});return}
+}
+/* junk files that clutter every folder */
+const JUNKFILES=[
+ ['New Text Document.txt','This file is completely empty. Classic.'],
+ ['untitled (3).txt','Contents: "asdfgh". That\u2019s it.'],
+ ['Thumbs.db','Windows made this. Nobody knows why.'],
+ ['IMG_0042.JPG','Blurry photo of a pizza box. Probably Joe\u2019s.'],
+ ['~$draft.tmp','Can\u2019t open. File is in use by another program (it\u2019s CON).'],
+ ['lyrics_idea_2am.txt','"something something breakup... rhymes with orange??"'],
+ ['bounce_v3_old.wav','Old bounce. Newer bounce lives somewhere else. Maybe.'],
+ ['shortcut to shortcut.lnk','The shortcut points to a shortcut that points to nothing.'],
+ ['setlist_FINAL(2).doc','Setlist, crossed out three times.'],
+ ['receipt_guitar_strings.pdf','Proof of yet another set of strings.']
+];
+let seed=1;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+function openFolder(f){
+  seed=[...f.id].reduce((a,c)=>a+c.charCodeAt(0)*31,7);
+  const junk=[];
+  const items=[...f.facts.map((x,i)=>({t:x.t,i})),...junk.map(([t,m])=>({t,m})),...PHOTOS.filter(p=>p.where===f.id).map(p=>({t:p.name,p:p.id})),...TRACKS.filter(a=>a.where===f.id).map(a=>({t:a.name,a:a.id}))].sort(()=>rnd()-.5);
+  const w=makeWin('f-'+f.id,'C:\\Documents and Settings\\CON\\Desktop\\'+f.name,ico.fold,`<div class="mess">${items.map(x=>`<button class="file${x.m?' junk':''}" type="button" ${x.a?`data-a2="${x.a}"`:x.p?`data-p="${x.p}"`:x.m?`data-m="${esc(x.m)}" data-t="${esc(x.t)}"`:`data-i="${x.i}"`}>${x.a?ico.wav:x.p?ico.img:extIcon(x.t)}${esc(x.t)}</button>`).join('')}</div><p class="status">${items.length} objects \u00b7 ${touch?'tap':'double-click'} a file to open \u00b7 good luck</p>`,{menu:1});
+  const box=w.querySelector('.mess'),bw=box.clientWidth,cols=Math.max(3,Math.floor(bw/104)),cw=(bw-100)/(cols-1||1);
+  w.querySelectorAll('.file').forEach((b,k)=>{
+    const c=k%cols,r=Math.floor(k/cols);
+    b.style.left=Math.max(0,Math.min(bw-98,c*cw+(rnd()-.5)*34))+'px';
+    b.style.top=Math.max(0,r*84+4+(rnd()-.3)*30)+'px';
+    b.style.zIndex=Math.floor(rnd()*5);
+    const go=b.dataset.a2?()=>openTrack(TRACKS.find(a=>a.id===b.dataset.a2)):b.dataset.p?()=>openPhoto(PHOTOS.find(p=>p.id===b.dataset.p)):b.dataset.m?()=>openJunk(b.dataset.t,b.dataset.m):()=>openFact(f,+b.dataset.i);
+    b.addEventListener(touch?'click':'dblclick',go);b.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go()}});
+  });
+}
+function openJunk(t,m){
+  const key='jf-'+t;closeWin(key);
+  const w=makeWin(key,t,ico.warn,`<div class="err">${ico.warn}<div><b>${esc(t)}</b><br>${esc(m)}<p class="src">Not a fun fact. Keep digging.</p></div></div>${btnRow([['ok','OK',1]])}`,{small:1});
+  wire(w,{ok:()=>closeWin(key)});
+}
+function openFact(f,i){
+  const x=f.facts[i],key=`n-${f.id}-${i}`;
+  const w=makeWin(key,x.t+' - Notepad',extIcon(x.t),`<div class="paper"><h2>${esc(x.h)}</h2><p>${esc(x.f)}</p><p class="src">Source: ${esc(x.s)}</p></div>${btnRow([['next','Next file ▶'],['ok','Close',1]])}`,{menu:1});
+  wire(w,{ok:()=>closeWin(key),next:()=>{closeWin(key);openFact(f,(i+1)%f.facts.length)}});
+}
+let last=-1;
+function randomFact(){
+  const all=FOLDERS.flatMap(f=>f.facts.map(x=>({f,x})));let r;do{r=Math.floor(Math.random()*all.length)}while(r===last&&all.length>1);last=r;
+  const {f,x}=all[r];closeWin('rand');
+  const w=makeWin('rand','Fun Fact Wizard',ico.info,`<div class="err">${ico.info}<div><b>${esc(x.h)}</b><br>${esc(x.f)}<p class="src">Found in: ${esc(f.name)} › ${esc(x.t)}</p></div></div><div class="load"><i></i></div>${btnRow([['again','Another one'],['ok','OK',1]])}`,{small:1});
+  wire(w,{ok:()=>closeWin('rand'),again:randomFact});
+}
+$('#start').addEventListener('click',randomFact);
+
+/* boot clutter: a stray error + a welcome */
+const hi=makeWin('hi','Welcome to CON-PC',ico.info,`<div class="err">${ico.info}<div><b>Welcome to CON-PC.</b><br>Sorry about the mess. Dig through the folders for fun facts about CON&nbsp;THE&nbsp;ARTIST, or hit <b>start</b> for a random one.</div></div>${btnRow([['go','Open Origin Story',1],['rnd','Random fact']])}`,{small:1});
+wire(hi,{go:()=>{closeWin('hi');openFolder(FOLDERS[0])},rnd:()=>{closeWin('hi');randomFact()}});
+
+const tick=()=>{$('#clock').textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})};tick();setInterval(tick,15000);
+addEventListener('resize',()=>Object.values(open).forEach(w=>{const W=desk.clientWidth,H=desk.clientHeight;if(w.offsetLeft>W-90)w.style.left=Math.max(6,W-w.offsetWidth-6)+'px';if(w.offsetTop>H-30)w.style.top='6px'}));
+}
+</script>
+</body>
+</html>
