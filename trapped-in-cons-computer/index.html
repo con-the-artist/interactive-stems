@@ -244,10 +244,10 @@ bag.addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(b){bag.
 /* ================= sprites ================= */
 const PAL={
  you:null,
- chad:{hair:'#2a1a10',skin:'#e8b890',shirt:'#20243a',pants:'#14182a',collar:'#ffffff'},
- frank:{hair:'#5a3a1a',skin:'#d89c70',shirt:'#e23a3a',pants:'#2a2a3a',band:'#ffe45c'},
- mom:{hair:'#4a2a18',skin:'#d9a07a',shirt:'#9a5cff',pants:'#3a2a5a',long:1,ear:'#ffe45c'},
- andre:{hair:'#1a1410',skin:'#b07850',shirt:'#2a2a2a',pants:'#4a4a5a',cam:1}};
+ chad:{hair:'#5a3a22',skin:'#ecbc9c',shirt:'#efe6d2',pants:'#2a2a3a',inner:'#1a2040',swoop:1,stub:'#b88a6c'},
+ frank:{hair:'#9a7a52',skin:'#ebbc9a',shirt:'#33364a',pants:'#22222c',inner:'#121216',cap:'#3a4066',stub:'#c69c7e'},
+ mom:{hair:'#94744c',skin:'#ecbc9c',shirt:'#2a4ab8',pants:'#2a2a4a',long:1,glasses:'#141428'},
+ andre:{hair:'#111014',skin:'#c99670',shirt:'#24262c',pants:'#3a3a44',inner:'#6c6c72',swoop:1,beard:'#3a2a22',ear1:'#e8e8f0',cam:1}};
 const LOOKS=[{hair:'#3a2210',skin:'#e0ac80',shirt:'#2ad4ff',pants:'#1b2a8a',cap:'#ff2a6d'},
  {hair:'#e86ab0',skin:'#f0c8a0',shirt:'#ffe45c',pants:'#3a2a5a',long:1},
  {hair:'#1a1210',skin:'#8a5a3a',shirt:'#52ff8f',pants:'#20243a',curly:1},
@@ -263,6 +263,13 @@ function person(X,Y,dir,fr,p){g.fillStyle='#0007';g.fillRect(X+3,Y+14,10,2);
  if(p.curly){g.fillStyle=p.hair;g.fillRect(X+3,Y+1,10,2);g.fillRect(X+3,Y+3,1,2);g.fillRect(X+12,Y+3,1,2);g.fillRect(X+5,Y,2,1);g.fillRect(X+9,Y,2,1)}
  if(p.beanie){g.fillStyle=p.hair;g.fillRect(X+3,Y+3,1,5);g.fillRect(X+12,Y+3,1,5);g.fillStyle=p.beanie;g.fillRect(X+3,Y,10,3);g.fillStyle='#fff';g.fillRect(X+7,Y-1,2,1);g.fillStyle='#0003';g.fillRect(X+3,Y+2,10,1)}
  if(p.band){g.fillStyle=p.band;g.fillRect(X+4,Y+2,8,1)}
+ if(p.inner&&dir!=='up'){g.fillStyle=p.inner;g.fillRect(X+7,Y+8,2,5)}
+ if(p.swoop){g.fillStyle=p.hair;g.fillRect(X+4,Y,7,1);g.fillRect(X+3,Y+1,1,3);g.fillRect(X+12,Y+1,1,3);if(dir!=='up')g.fillRect(X+5,Y+2,3,1)}
+ if(p.beard&&dir!=='up'){g.fillStyle=p.beard;g.fillRect(X+4,Y+5,1,3);g.fillRect(X+11,Y+5,1,3);g.fillRect(X+5,Y+7,6,1);g.fillRect(X+6,Y+6,1,1);g.fillRect(X+9,Y+6,1,1)}
+ if(p.ear1&&dir!=='up'&&dir!=='right'){g.fillStyle=p.ear1;g.fillRect(X+3,Y+6,1,1)}
+ if(p.glasses&&dir!=='up'){g.fillStyle=p.glasses;if(dir==='down'){g.fillRect(X+5,Y+3,6,1);g.fillRect(X+7,Y+4,2,1);g.fillRect(X+5,Y+5,1,1);g.fillRect(X+10,Y+5,1,1);g.fillRect(X+4,Y+3,1,1);g.fillRect(X+11,Y+3,1,1)}else{const gx=dir==='left'?X+4:X+7;g.fillRect(gx,Y+3,5,1);g.fillRect(dir==='left'?X+6:X+9,Y+4,1,1)}}
+ if(p.sticks){g.fillStyle='#e8c890';g.fillRect(X+2,Y+4,1,8);g.fillRect(X+13,Y+4,1,8)}
+ if(p.stub&&dir!=='up'){g.fillStyle=p.stub;g.fillRect(X+5,Y+7,6,1);g.fillRect(X+4,Y+6,1,1);g.fillRect(X+11,Y+6,1,1)}
  if(p.cam&&dir!=='up'){g.fillStyle='#111';g.fillRect(X+5,Y+9,6,4);g.fillStyle='#8fd8ff';g.fillRect(X+7,Y+10,2,2);g.fillStyle='#ff2a6d';g.fillRect(X+10,Y+9,1,1)}
  if(p.ear&&dir!=='up'){g.fillStyle=p.ear;g.fillRect(X+3,Y+6,1,1);g.fillRect(X+12,Y+6,1,1)}
  if(p.cap){g.fillStyle=p.cap;g.fillRect(X+4,Y,8,3);if(dir==='down')g.fillRect(X+4,Y+3,8,1);if(dir==='left')g.fillRect(X+2,Y+2,3,1);if(dir==='right')g.fillRect(X+11,Y+2,3,1)}}
@@ -283,7 +290,7 @@ function hint(){
 add({x:21,y:15,npc:'chad',name:'CHAD',draw(X,Y,t){person(X,Y,this.dir,0,PAL.chad)},act(){talkC++;
  if(!st.q.metChad){st.q.metChad=1;save();say('CHAD',["Whoa. A fan? You got pulled into Con's computer too?","I'm Chad, Con's manager. Don't panic. We've got a plan.","The only way out is the FIREWALL, straight north. It needs a password.","The password got split into 4 pieces and scattered around this machine.","Talk to people. Frank's in the MUSIC FOLDER. Con's mom is in the CAMERA ROLL. Andre's around here with his camera.","And check your BAG to see what you've found. Come back to me if you get stuck."]);return}
  say('CHAD',hint())}});
-add({x:7,y:5,npc:'frank',name:'FRANK',draw(X,Y,t){person(X,Y,this.dir,(talkF>=5&&Math.floor(t/150)%2)?1:0,PAL.frank)},act(){talkF++;
+add({x:7,y:5,npc:'frank',name:'FRANK',draw(X,Y,t){person(X,Y,this.dir,(talkF>=5&&Math.floor(t/150)%2)?1:0,st.q.sticksGiven?Object.assign({},PAL.frank,{sticks:1}):PAL.frank)},act(){talkF++;
  if(talkF>=5&&!st.found.h4){say('FRANK',["Okay okay, you're persistent. Here's a little something.","*drum fill*"],()=>{find('h4');show('h4')});return}
  if(!st.q.metFrank){st.q.metFrank=1;save();say('FRANK',["Yo! Frank, drummer. Welcome to the music folder.","Bad news: I lost my drumsticks somewhere in MAZE.EXE.","Find them and I'll give you a password piece. Deal?"]);return}
  if(st.q.sticks&&!st.q.sticksGiven){st.q.sticksGiven=1;save();say('FRANK',["MY STICKS! You're a lifesaver.","A deal's a deal."],()=>frag(2));return}
