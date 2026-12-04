@@ -129,8 +129,8 @@ const MEDIA={
  m3:{file:'rest_of_your_life_STRINGS.wav',src:'snips/m3.mp3',bpm:72,mel:[[72,1],[71,1],[67,1],[64,1],[65,2],[67,2],[69,1],[67,1],[64,2]],ch:[[48,52,55],[53,57,60],[57,60,64]]},
  m4:{file:'only_you_v100.wav',src:'snips/m4.mp3',bpm:108,mel:[[74,.5],[74,.5],[72,.5],[69,1],[69,.5],[72,1],[74,1],[77,1.5],[76,.5],[74,2],[72,1],[69,2]],ch:[[50,53,57],[46,50,53],[48,52,55],[45,48,52]]},
  m5:{file:'ALL_I_NEED_demo.wav',src:'snips/m5.mp3',bpm:78,mel:[[76,1.5],[74,.5],[72,1],[71,1],[72,2],[67,2],[69,1],[71,1],[72,1],[74,1],[76,3]],ch:[[48,52,55],[52,55,59],[53,57,60]]},
- d1:{file:'demo_nobody_heard.wav',src:'',bpm:90,mel:[[62,1],[65,1],[69,1],[67,1],[65,2],[62,2],[60,1],[62,1],[65,1],[64,1],[62,3]],ch:[[50,53,57],[46,50,53],[43,46,50]]},
- h3:{file:'.secret_voice_note.wav',src:'',bpm:60,mel:[[79,1],[76,1],[72,1],[76,1],[79,2],[84,2]],ch:[[60,64,67],[55,59,62]]},
+ d1:{file:'hand_me_down_ALT_deleted.wav',src:'snips/d1.mp3',bpm:90,mel:[[62,1],[65,1],[69,1],[67,1],[65,2],[62,2],[60,1],[62,1],[65,1],[64,1],[62,3]],ch:[[50,53,57],[46,50,53],[43,46,50]]},
+ h3:{file:'.secret_rest_of_your_life_figuring_it_out.m4a',src:'snips/h3.mp3',bpm:60,mel:[[79,1],[76,1],[72,1],[76,1],[79,2],[84,2]],ch:[[60,64,67],[55,59,62]]},
  h4:{file:'franks_drum_fill.wav',src:'',drums:1}
 };
 const PHOTO={p1:'Dec 2025 - day one of THIS IS A BREAKUP ALBUM',p2:'Tour van, 3am',p3:'Mic check',p4:'The writing room wall',p5:'The fixed photo (was corrupted)'};
@@ -139,8 +139,8 @@ const IMGSRC={};
 const TEXT={h1:'A note taped in the corner: "If you found this, you look closer than most people."',h2:'The clock freezes at 11:11. Make a wish.',h5:'Mom: "Be careful out there, drink some water, and text me when you get out. I\'m proud of you."'};
 const SEC=[['m1','Music',"Where's Your Girlfriend (acoustic)"],['m2','Music','Hand Me Down (acoustic)'],['m3','Music','Rest of Your Life (strings)'],['m4','Music','Only You (v100)'],['m5','Music','All I Need (unreleased demo)'],
  ['p1','Camera roll','Day one in the studio'],['p2','Camera roll','Tour van, 3am (from Andre)'],['p3','Camera roll','Mic check'],['p4','Camera roll','Writing room wall'],['p5','Camera roll','The fixed photo'],
- ['f1','Fan art','Fan art #1'],['f2','Fan art','Fan art #2'],['f3','Fan art','Fan art #3'],['f4','Fan art','The big one'],['d1','Recycle bin','Demo nobody heard'],
- ['h1','Hidden','Note in the corner'],['h2','Hidden','11:11'],['h3','Hidden','.secret voice note'],['h4','Hidden',"Frank's drum fill"],['h5','Hidden',"Mom's pep talk"]];
+ ['f1','Fan art','Fan art #1'],['f2','Fan art','Fan art #2'],['f3','Fan art','Fan art #3'],['f4','Fan art','The big one'],['d1','Recycle bin','Hand Me Down (deleted alt)'],
+ ['h1','Hidden','Note in the corner'],['h2','Hidden','11:11'],['h3','Hidden','Rest of Your Life (figuring it out)'],['h4','Hidden',"Frank's drum fill"],['h5','Hidden',"Mom's pep talk"]];
 const FRAG=['HAND','ME','DO','WN'],PASS='HANDMEDOWN';
 
 /* ================= state ================= */
@@ -303,7 +303,7 @@ add({x:25,y:19,npc:'andre',name:'ANDRE',draw(X,Y,t){person(X,Y,this.dir,0,PAL.an
  say('ANDRE',[tips[andreTip++%tips.length]])}});
 add({x:11,y:26,npc:'bot',name:'TRASH BOT',draw(X,Y,t){bot(X,Y,t)},act(){
  if(st.q.demo){say('TRASH BOT',['BEEP. FILE RESTORED. HAVE A NICE DAY. BOOP.']);return}
- say('TRASH BOT',['BEEP. I GUARD DELETED FILE: demo_nobody_heard.wav','RESTORE REQUIRES ONE CORRECT ANSWER.'],()=>ask('TRASH BOT','How many songs are on THIS IS A BREAKUP ALBUM?',v=>{
+ say('TRASH BOT',['BEEP. I GUARD DELETED FILE: '+MEDIA.d1.file,'RESTORE REQUIRES ONE CORRECT ANSWER.'],()=>ask('TRASH BOT','How many songs are on THIS IS A BREAKUP ALBUM?',v=>{
   if(['15','fifteen'].includes(v.toLowerCase())){st.q.demo=1;save();say('TRASH BOT',['CORRECT. RESTORING FILE...'],()=>{find('d1');show('d1');frag(3)})}
   else{sfx('bad');glitch();say('TRASH BOT',['INCORRECT. BEEP BOOP. TRY AGAIN.'])}}))}});
 /* desktop */
@@ -329,7 +329,7 @@ add({x:32,y:8,draw(X,Y,t){g.fillStyle='#8a5a2a';g.fillRect(X+3,Y+10,2,5);g.fillR
 const junk=(x,y)=>add({x,y,draw(X,Y){g.fillStyle='#4a4a5e';g.fillRect(X+2,Y+7,12,8);g.fillStyle='#6a6a82';g.fillRect(X+4,Y+4,7,5);g.fillStyle='#fff3';g.fillRect(X+5,Y+5,3,1)},act(){say('',[['Old drafts. Deleted for a reason.','A pile of crumpled lyric sheets.','Someone deleted 47 versions of the same chorus.'][(x+y)%3]])}});
 junk(8,28);junk(14,30);junk(16,25);junk(5,25);
 add({x:5,y:30,solid:0,gone:()=>st.q.glasses,draw(X,Y,t){g.fillStyle='#ffe45c';g.fillRect(X+3,Y+8,4,4);g.fillRect(X+9,Y+8,4,4);g.fillRect(X+7,Y+9,2,1);g.fillStyle='#bfe9ff';g.fillRect(X+4,Y+9,2,2);g.fillRect(X+10,Y+9,2,2)},act(){st.q.glasses=1;save();sfx('win');say('',["You found a pair of reading glasses! These must be Con's mom's."])}});
-add({x:1,y:27,draw(X,Y,t){sparkle(X,Y,t,'#ff4fd8')},act(){say('',['A hidden file: .secret_voice_note.wav'],()=>{find('h3');show('h3')})}});
+add({x:1,y:27,draw(X,Y,t){sparkle(X,Y,t,'#ff4fd8')},act(){say('',['A hidden file: '+MEDIA.h3.file],()=>{find('h3');show('h3')})}});
 /* maze */
 const art=(i,id)=>{const d=pick(i);add({x:d[0],y:d[1],solid:0,maze:1,gone:()=>st.found[id],draw(X,Y,t){sparkle(X,Y,t,'#ff4fd8')},act(){find(id);show(id)}})};
 {const d=pick(0);add({x:d[0],y:d[1],solid:0,maze:1,gone:()=>st.q.sticks,draw(X,Y){g.fillStyle='#e8c890';g.fillRect(X+3,Y+4,2,9);g.fillRect(X+10,Y+3,2,9);g.fillStyle='#fff';g.fillRect(X+3,Y+3,2,1);g.fillRect(X+10,Y+2,2,1)},act(){st.q.sticks=1;save();sfx('win');say('',["You found a pair of drumsticks! Frank's, for sure."])}})}
