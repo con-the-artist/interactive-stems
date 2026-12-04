@@ -392,7 +392,7 @@ const hi=makeWin('hi','Welcome to CON-PC',ico.info,`<div class="err">${ico.info}
 wire(hi,{go:()=>{closeWin('hi');openFolder(FOLDERS[0])},rnd:()=>{closeWin('hi');randomFact()}});
 
 /* when embedded on the website, ask the page to scroll the desktop fully into view on first click */
-if(window.top!==window.self){const ask=()=>{try{parent.postMessage({type:'cta-focus'},'https://www.contheartist.com')}catch(e){}};addEventListener('pointerdown',ask,{once:true});}
+if(window.top!==window.self){const ask=()=>{try{parent.postMessage({type:'cta-focus'},'*')}catch(e){}};addEventListener('pointerdown',ask,{once:true});}
 const tick=()=>{$('#clock').textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})};tick();setInterval(tick,15000);
 addEventListener('resize',()=>Object.values(open).forEach(w=>{const W=desk.clientWidth,H=desk.clientHeight;if(w.offsetLeft>W-90)w.style.left=Math.max(6,W-w.offsetWidth-6)+'px';if(w.offsetTop>H-30)w.style.top='6px'}));
 }
