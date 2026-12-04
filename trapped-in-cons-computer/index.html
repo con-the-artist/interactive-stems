@@ -330,6 +330,13 @@ add({x:25,y:13,draw(X,Y,t){g.fillStyle='#ffe45c';g.fillRect(X+3,Y+2,10,11);g.fil
  if(st.found.h2){say('',['11:11. Still frozen.']);return}clockN++;sfx('a');if(clockN>=5){say('',['The clock spins... and stops.'],()=>{find('h2');show('h2')})}else say('',['A clock. It reads '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+'. '+['Tick.','Tick tock.','It shivers a little.','It REALLY wants you to look again.'][clockN-1]])}});
 const sign=(x,y,txt)=>add({x,y,draw(X,Y){g.fillStyle='#5a3a1a';g.fillRect(X+7,Y+9,2,6);g.fillStyle='#c98a4a';g.fillRect(X+2,Y+3,12,7);g.fillStyle='#5a3a1a';g.fillRect(X+4,Y+5,8,1);g.fillRect(X+4,Y+7,6,1)},act(){say('SIGN',[txt])}});
 sign(16,16,'<- MUSIC FOLDER');sign(27,16,'CAMERA ROLL ->');sign(20,13,'FIREWALL (exit) ^');sign(16,21,'RECYCLE BIN v');sign(26,21,'MAZE.EXE v  (bring a flashlight. you have no flashlight.)');
+/* iCON, the computer inside the computer */
+add({x:18,y:19,draw(X,Y,t){g.fillStyle='#0007';g.fillRect(X+1,Y+14,14,2);g.fillStyle='#9aa2c8';g.fillRect(X+1,Y+1,14,11);g.fillStyle='#6a7290';g.fillRect(X+5,Y+12,6,2);g.fillRect(X+3,Y+14,10,1);
+ g.fillStyle=Math.floor(t/700)%2?'#0b3a5a':'#0c4a70';g.fillRect(X+3,Y+3,10,7);g.fillStyle='#5ff3ff';
+ if(Math.floor(t/2200)%6===0){g.fillRect(X+5,Y+5,2,1);g.fillRect(X+9,Y+5,2,1)}else{g.fillRect(X+5,Y+4,2,2);g.fillRect(X+9,Y+4,2,2)}
+ g.fillRect(X+5,Y+8,6,1);g.fillRect(X+4,Y+7,1,1);g.fillRect(X+11,Y+7,1,1)},act(){
+ if(!st.q.metIcon){st.q.metIcon=1;save();say('CONPUTER',['BEEP BOOP. Oh! A user. Hello, user.','My name is CONPUTER.'],()=>say('iCON',['...but you can call me iCON.','I know every file on this machine. Talk to me any time you need a hint.']));return}
+ say('iCON',hint())}});
 /* music */
 const cass=(x,y,id)=>add({x,y,draw(X,Y){g.fillStyle='#14182a';g.fillRect(X+2,Y+5,12,8);g.fillStyle=st.found[id]?'#5a6090':'#ffe45c';g.fillRect(X+3,Y+6,10,3);g.fillStyle='#fff';g.fillRect(X+4,Y+10,2,2);g.fillRect(X+10,Y+10,2,2)},act(){say('',[`A cassette: ${MEDIA[id].file}. You press play.`],()=>{find(id);show(id)})}});
 cass(3,3,'m1');cass(11,3,'m2');cass(3,9,'m3');cass(11,9,'m4');
