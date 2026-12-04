@@ -67,7 +67,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .row{display:flex;justify-content:space-between;width:100%;text-align:left;background:#0b1250;border:1px solid #2f3b8f;border-radius:4px;padding:3px 8px;margin:0 0 4px;break-inside:avoid}
 button.row:hover{border-color:var(--cy)}
 .mut{color:#8f9cdc}
-#view img{width:460px;max-width:100%;border-radius:4px;border:2px solid #fff}
+#view img{max-width:460px;max-height:360px;width:auto;height:auto;border-radius:4px;border:2px solid #fff}
 .bars{display:flex;gap:4px;height:50px;width:300px;align-items:flex-end}
 .bars i{flex:1;background:var(--mg);animation:bb .6s ease-in-out infinite alternate}
 .bars i:nth-child(2n){animation-delay:.2s;background:var(--cy)}.bars i:nth-child(3n){animation-delay:.4s;background:var(--yl)}
@@ -133,12 +133,12 @@ const MEDIA={
  h3:{file:'.secret_rest_of_your_life_figuring_it_out.m4a',src:'snips/h3.mp3',bpm:60,mel:[[79,1],[76,1],[72,1],[76,1],[79,2],[84,2]],ch:[[60,64,67],[55,59,62]]},
  h4:{file:'franks_drum_fill.wav',src:'',drums:1}
 };
-const PHOTO={p1:'Dec 2025 - day one of THIS IS A BREAKUP ALBUM',p2:'Live on tour - shot by Andre',p3:'Mic check',p4:'The studio',p5:'The fixed photo (was corrupted)'};
+const PHOTO={p1:'Dec 2025 - day one of THIS IS A BREAKUP ALBUM',p2:'Live on tour - shot by Andre',p3:'Mic check',p4:'The studio',p5:'Little Con. Recovered from IMG_0000.jpg'};
 const ART={f1:'Fan art #1 - by @fan_name',f2:'Fan art #2 - by @fan_name',f3:'Fan art #3 - by @fan_name',f4:'Fan art: the big one - by @fan_name'};
-const IMGSRC={p2:'photos/p2.jpg',p4:'photos/p4.jpg'};
+const IMGSRC={p2:'photos/p2.jpg',p4:'photos/p4.jpg',p5:'photos/p5.jpg'};
 const TEXT={h1:'A note taped in the corner: "If you found this, you look closer than most people."',h2:'The clock freezes at 11:11. Make a wish.',h5:'Mom: "Be careful out there, drink some water, and text me when you get out. I\'m proud of you."'};
 const SEC=[['m1','Music',"Where's Your Girlfriend (acoustic)"],['m2','Music','Hand Me Down (acoustic)'],['m3','Music','Rest of Your Life (strings)'],['m4','Music','Only You (v100)'],['m5','Music','All I Need (unreleased demo)'],
- ['p1','Camera roll','Day one in the studio'],['p2','Camera roll','Live on tour (from Andre)'],['p3','Camera roll','Mic check'],['p4','Camera roll','The studio'],['p5','Camera roll','The fixed photo'],
+ ['p1','Camera roll','Day one in the studio'],['p2','Camera roll','Live on tour (from Andre)'],['p3','Camera roll','Mic check'],['p4','Camera roll','The studio'],['p5','Camera roll','Little Con'],
  ['f1','Fan art','Fan art #1'],['f2','Fan art','Fan art #2'],['f3','Fan art','Fan art #3'],['f4','Fan art','The big one'],['d1','Recycle bin','Hand Me Down (deleted alt)'],
  ['h1','Hidden','Note in the corner'],['h2','Hidden','11:11'],['h3','Hidden','Rest of Your Life (figuring it out)'],['h4','Hidden',"Frank's drum fill"],['h5','Hidden',"Mom's pep talk"]];
 const FRAG=['HAND','ME','DO','WN'],PASS='HANDMEDOWN';
