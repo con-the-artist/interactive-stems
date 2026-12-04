@@ -124,11 +124,11 @@ const $=s=>document.querySelector(s),scr=$('#screen'),cv=$('#cv');let g=cv.getCo
 
 /* ================= CONTENT (swap src for real files later) ================= */
 const MEDIA={
- m1:{file:'snippet_01.wav',src:'',bpm:84,mel:[[69,1],[72,1],[76,2],[74,1],[72,1],[69,2],[67,1],[69,1],[72,2]],ch:[[57,60,64],[53,57,60],[55,59,62]]},
- m2:{file:'voice_memo_melody.wav',src:'',bpm:96,mel:[[64,.5],[67,.5],[71,1],[69,.5],[67,.5],[64,1],[62,1],[64,2],[67,1],[66,1],[64,2]],ch:[[52,55,59],[48,52,55],[50,54,57]]},
- m3:{file:'piano_sketch.wav',src:'',bpm:72,mel:[[72,1],[71,1],[67,1],[64,1],[65,2],[67,2],[69,1],[67,1],[64,2]],ch:[[48,52,55],[53,57,60],[57,60,64]]},
- m4:{file:'hook_that_got_away.wav',src:'',bpm:108,mel:[[74,.5],[74,.5],[72,.5],[69,1],[69,.5],[72,1],[74,1],[77,1.5],[76,.5],[74,2],[72,1],[69,2]],ch:[[50,53,57],[46,50,53],[48,52,55],[45,48,52]]},
- m5:{file:'untitled_FINAL_v7.wav',src:'',bpm:78,mel:[[76,1.5],[74,.5],[72,1],[71,1],[72,2],[67,2],[69,1],[71,1],[72,1],[74,1],[76,3]],ch:[[48,52,55],[52,55,59],[53,57,60]]},
+ m1:{file:'wheres_your_girlfriend_ACOUSTIC.wav',src:'snips/m1.mp3',bpm:84,mel:[[69,1],[72,1],[76,2],[74,1],[72,1],[69,2],[67,1],[69,1],[72,2]],ch:[[57,60,64],[53,57,60],[55,59,62]]},
+ m2:{file:'hand_me_down_ACOUSTIC.wav',src:'snips/m2.mp3',bpm:96,mel:[[64,.5],[67,.5],[71,1],[69,.5],[67,.5],[64,1],[62,1],[64,2],[67,1],[66,1],[64,2]],ch:[[52,55,59],[48,52,55],[50,54,57]]},
+ m3:{file:'rest_of_your_life_STRINGS.wav',src:'snips/m3.mp3',bpm:72,mel:[[72,1],[71,1],[67,1],[64,1],[65,2],[67,2],[69,1],[67,1],[64,2]],ch:[[48,52,55],[53,57,60],[57,60,64]]},
+ m4:{file:'only_you_v100.wav',src:'snips/m4.mp3',bpm:108,mel:[[74,.5],[74,.5],[72,.5],[69,1],[69,.5],[72,1],[74,1],[77,1.5],[76,.5],[74,2],[72,1],[69,2]],ch:[[50,53,57],[46,50,53],[48,52,55],[45,48,52]]},
+ m5:{file:'ALL_I_NEED_demo.wav',src:'snips/m5.mp3',bpm:78,mel:[[76,1.5],[74,.5],[72,1],[71,1],[72,2],[67,2],[69,1],[71,1],[72,1],[74,1],[76,3]],ch:[[48,52,55],[52,55,59],[53,57,60]]},
  d1:{file:'demo_nobody_heard.wav',src:'',bpm:90,mel:[[62,1],[65,1],[69,1],[67,1],[65,2],[62,2],[60,1],[62,1],[65,1],[64,1],[62,3]],ch:[[50,53,57],[46,50,53],[43,46,50]]},
  h3:{file:'.secret_voice_note.wav',src:'',bpm:60,mel:[[79,1],[76,1],[72,1],[76,1],[79,2],[84,2]],ch:[[60,64,67],[55,59,62]]},
  h4:{file:'franks_drum_fill.wav',src:'',drums:1}
@@ -137,7 +137,7 @@ const PHOTO={p1:'Dec 2025 - day one of THIS IS A BREAKUP ALBUM',p2:'Tour van, 3a
 const ART={f1:'Fan art #1 - by @fan_name',f2:'Fan art #2 - by @fan_name',f3:'Fan art #3 - by @fan_name',f4:'Fan art: the big one - by @fan_name'};
 const IMGSRC={};
 const TEXT={h1:'A note taped in the corner: "If you found this, you look closer than most people."',h2:'The clock freezes at 11:11. Make a wish.',h5:'Mom: "Be careful out there, drink some water, and text me when you get out. I\'m proud of you."'};
-const SEC=[['m1','Music','Snippet 01'],['m2','Music','Voice memo melody'],['m3','Music','Piano sketch'],['m4','Music','The hook that got away'],['m5','Music','untitled_FINAL_v7 (vault)'],
+const SEC=[['m1','Music',"Where's Your Girlfriend (acoustic)"],['m2','Music','Hand Me Down (acoustic)'],['m3','Music','Rest of Your Life (strings)'],['m4','Music','Only You (v100)'],['m5','Music','All I Need (unreleased demo)'],
  ['p1','Camera roll','Day one in the studio'],['p2','Camera roll','Tour van, 3am (from Andre)'],['p3','Camera roll','Mic check'],['p4','Camera roll','Writing room wall'],['p5','Camera roll','The fixed photo'],
  ['f1','Fan art','Fan art #1'],['f2','Fan art','Fan art #2'],['f3','Fan art','Fan art #3'],['f4','Fan art','The big one'],['d1','Recycle bin','Demo nobody heard'],
  ['h1','Hidden','Note in the corner'],['h2','Hidden','11:11'],['h3','Hidden','.secret voice note'],['h4','Hidden',"Frank's drum fill"],['h5','Hidden',"Mom's pep talk"]];
@@ -317,7 +317,7 @@ sign(16,16,'<- MUSIC FOLDER');sign(27,16,'CAMERA ROLL ->');sign(20,13,'FIREWALL 
 const cass=(x,y,id)=>add({x,y,draw(X,Y){g.fillStyle='#14182a';g.fillRect(X+2,Y+5,12,8);g.fillStyle=st.found[id]?'#5a6090':'#ffe45c';g.fillRect(X+3,Y+6,10,3);g.fillStyle='#fff';g.fillRect(X+4,Y+10,2,2);g.fillRect(X+10,Y+10,2,2)},act(){say('',[`A cassette: ${MEDIA[id].file}. You press play.`],()=>{find(id);show(id)})}});
 cass(3,3,'m1');cass(11,3,'m2');cass(3,9,'m3');cass(11,9,'m4');
 add({x:7,y:2,draw(X,Y){g.fillStyle='#6a7290';g.fillRect(X+1,Y+1,14,14);g.fillStyle='#9aa2c8';g.fillRect(X+2,Y+2,12,12);g.fillStyle=st.q.vault?'#52ff8f':'#2a2f4a';g.fillRect(X+5,Y+5,6,6);g.fillStyle='#fff';g.fillRect(X+7,Y+7,2,2)},act(){
- if(st.q.vault){say('',['The vault is open. untitled_FINAL_v7.wav is inside.'],()=>show('m5'));return}
+ if(st.q.vault){say('',['The vault is open. '+MEDIA.m5.file+' is inside.'],()=>show('m5'));return}
  say('VAULT',['A heavy vault. A keypad blinks: ENTER 4-DIGIT CODE.'],()=>ask('VAULT','Enter the code:',v=>{const d=v.replace(/\D/g,'');
   if(d==='1225'){st.q.vault=1;save();sfx('win');say('VAULT',['*clunk* ACCESS GRANTED.'],()=>{find('m5');show('m5');frag(0)})}else{sfx('bad');glitch();say('VAULT',['ACCESS DENIED.'])}}))}});
 /* camera roll */
