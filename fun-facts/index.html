@@ -217,7 +217,6 @@ const PHOTOS=[
 const TRACKS=[
  {id:'a-skype',file:'audio/skype_call.mp3',name:'skype_call.wav',title:'skype call',where:'desk',x:26,y:80},
  {id:'a-delete',file:'audio/delete_you_acoustic.mp3',name:'delete_you_acoustic.wav',title:'delete you (acoustic version)',where:'album'},
- {id:'a-band',file:'audio/i_was_in_a_band_demo.mp3',name:'i_was_in_a_band_OLD.wav',title:'i was in a band (old demo)',where:'junk'},
  {id:'a-head',file:'audio/never_gonna_lose_my_head_demo.mp3',name:'never_gonna_lose_my_head_demo.wav',title:'never gonna lose my head (demo)',where:'junk'},
  {id:'a-allineed',file:'audio/all_i_need_cover.mp3',name:'all_i_need_cover.wav',title:'all i need (radiohead cover)',where:'origin'},
  {id:'a-daisies',file:'audio/daisies_jam.mp3',name:'daisies_jam.wav',title:'daisies (jam)',where:'film'},
@@ -392,6 +391,8 @@ $('#start').addEventListener('click',randomFact);
 const hi=makeWin('hi','Welcome to CON-PC',ico.info,`<div class="err">${ico.info}<div><b>Welcome to CON-PC.</b><br>Sorry about the mess. Dig through the folders for fun facts about CON&nbsp;THE&nbsp;ARTIST, or hit <b>start</b> for a random one.</div></div>${btnRow([['go','Open Origin Story',1],['rnd','Random fact']])}`,{small:1});
 wire(hi,{go:()=>{closeWin('hi');openFolder(FOLDERS[0])},rnd:()=>{closeWin('hi');randomFact()}});
 
+/* when embedded on the website, ask the page to scroll the desktop fully into view on first click */
+if(window.top!==window.self){const ask=()=>{try{parent.postMessage({type:'cta-focus'},'https://www.contheartist.com')}catch(e){}};addEventListener('pointerdown',ask,{once:true});}
 const tick=()=>{$('#clock').textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})};tick();setInterval(tick,15000);
 addEventListener('resize',()=>Object.values(open).forEach(w=>{const W=desk.clientWidth,H=desk.clientHeight;if(w.offsetLeft>W-90)w.style.left=Math.max(6,W-w.offsetWidth-6)+'px';if(w.offsetTop>H-30)w.style.top='6px'}));
 }
