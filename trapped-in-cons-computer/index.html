@@ -185,7 +185,7 @@ function play(id){stopAll();const m=MEDIA[id];if(!m||!st.sound)return;
 /* ================= 8-bit album playlist ================= */
 const ALBUM_ALL=[['somethingbeautiful','SOMETHING BEAUTIFUL'],['sorrwhy','SORRWHY?'],['deleteyou','DELETE YOU.'],['wyg',"WHERE'S YOUR GIRLFRIEND"],['rym','READ YOUR MIND'],['socold','SO COLD'],['thisisthesound','THIS IS THE SOUND'],['dirtylaundry','DIRTY LAUNDRY'],['dogcatcher','DOG CATCHER'],['onlyyou','ONLY YOU'],['hmd','HAND ME DOWN'],['crazy','CRAZY'],['thelastsong','THE LAST SONG'],['spidersong','SPIDER SONG'],['royl','REST OF YOUR LIFE']];
 const bgm=new Audio();bgm.preload='none';const ALBUM=[['wyg',"WHERE'S YOUR GIRLFRIEND"]];let ti=0,bgmOn=false;const BV=.32;bgm.volume=BV;
-function track(i,announce){ti=(i+ALBUM.length)%ALBUM.length;bgm.src='music/'+ALBUM[ti][0]+'.mp3?v=3';$('#np').textContent='\u266A '+ALBUM[ti][1];if(st.sound){bgm.play().catch(()=>{});if(announce)toast('\u266A 8-bit: '+ALBUM[ti][1])}}
+function track(i,announce){ti=(i+ALBUM.length)%ALBUM.length;bgm.src='music/'+ALBUM[ti][0]+'.mp3?v=4';$('#np').textContent='\u266A '+ALBUM[ti][1];if(st.sound){bgm.play().catch(()=>{});if(announce)toast('\u266A 8-bit: '+ALBUM[ti][1])}}
 bgm.addEventListener('ended',()=>track(ti+1,true));
 function startBgm(){if(bgmOn)return;bgmOn=true;track(ti,true)}
 const SPK_ON='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M15 8.5a5 5 0 0 1 0 7M17.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',SPK_OFF='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
