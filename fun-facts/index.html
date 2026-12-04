@@ -249,7 +249,7 @@ const TRACKS=[
 ];
 const JUNK=[
  {id:'my-pc',name:'CONputer',x:3,y:76,kind:'pc'},
- {id:'v-intro',name:'intro_2026.mp4',x:13,y:86,kind:'vid'},
+ {id:'v-intro',name:'live_set_intro.mp4',x:13,y:86,kind:'vid'},
  {id:'tdl',name:'todo.txt',x:37,y:9,kind:'txt'}
 ];
 
@@ -358,7 +358,7 @@ function openItem(id){
   const tr=TRACKS.find(a=>a.id===id);if(tr)return openTrack(tr);
   if(id==='v-intro'){
     if(cur)cur.audio.pause();
-    const k='vid-intro';const w=makeWin(k,'Media Player - intro_2026.mp4',ico.vid,`<div class="mp"><div class="mp-screen" style="padding:0;line-height:0"><video src="video/intro_2026.mp4" controls playsinline preload="metadata" style="width:100%;max-height:52vh;background:#000;display:block"></video></div><div class="mp-status">Intro 2026 · SORRWHY</div></div>`,{menu:1});
+    const k='vid-intro';const w=makeWin(k,'Media Player - live_set_intro.mp4',ico.vid,`<div class="mp"><div class="mp-screen" style="padding:0;line-height:0"><video src="video/intro_2026.mp4" controls playsinline preload="metadata" style="width:100%;max-height:52vh;background:#000;display:block"></video></div><div class="mp-status">Live Set Intro</div></div>`,{menu:1});
     w.classList.add('classic');w.style.width='min(560px,94vw)';
     w.querySelector('[data-a=x]').addEventListener('click',()=>{const v=w.querySelector('video');if(v)v.pause()},true);
     return;
