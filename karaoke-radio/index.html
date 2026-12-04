@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en" data-skin="vhs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karaoke Radio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik+Mono+One&family=VT323&family=Press+Start+2P&family=Monoton&family=Audiowide&family=Fredoka:wght@600&family=Archivo+Black&family=Shrikhand&family=Bebas+Neue&family=Pacifico&family=Orbitron:wght@800&family=Righteous&family=Michroma&family=Rubik+Glitch&family=Ultra&family=Silkscreen&display=swap">
+<style>
+/* VOICE: late-night 90s TV channel meets Y2K karaoke bar, loud, warm, a bit cheeky
+   IDEA: a karaoke radio station on an old TV: pick a song, sing what's on screen
+   PICTURE: big orange retro TV on a red/blue checker floor with Y2K gadgets, lyrics wiping across the screen
+   COLOUR and TYPE: black ground, neon green, hot pink, yellow, purple strip; chrome Rubik Mono One, Bungee lyrics, VT323 labels
+   LAYOUT: one slim bar (logo, song dropdown, play, progress, guide vocal), then the TV as big as the screen allows */
+:root{color-scheme:dark;--bg:#0a0910;--g:#7cff6b;--p:#ff3fa4;--y:#ffd23f;--c:#36e0ff;--pu:#3a1d8c;--ink:#f3f3f3;--mono:"VT323",monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.25 var(--mono);overflow-x:clip}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.chrome{font-family:"Rubik Mono One",sans-serif;background:linear-gradient(180deg,#ffffff 0%,#dfe6ec 38%,#7d8b97 50%,#f6f9fb 64%,#aab5be 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #1a1a2e) drop-shadow(0 0 10px rgba(54,224,255,.35))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+/* LATE NIGHT VHS (locked look) */
+html[data-skin="vhs"] body{background:#000}
+html[data-skin="vhs"] .tv{background:linear-gradient(#262626,#111);box-shadow:inset 0 2px 0 #444,0 26px 60px #000}
+html[data-skin="vhs"] .screen{background:#020202}
+html[data-skin="vhs"] .screen canvas{opacity:.12}
+html[data-skin="vhs"] .screen::before{height:6%;background:linear-gradient(transparent,rgba(255,255,255,.22),transparent);animation-duration:3.2s}
+html[data-skin="vhs"] {--lf:"VT323";--fill:#fff;--un:#7f8fff;--nx:#6a6a6a;--lsh:drop-shadow(2px 0 rgba(255,0,0,.6)) drop-shadow(-2px 0 rgba(0,180,255,.6))}
+html[data-skin="vhs"] .lyr .ln{font-size:clamp(26px,4.6vw,64px)!important;letter-spacing:2px}
+html[data-skin="vhs"] .lyr .sec{background:none;color:#fff;font-size:clamp(18px,2.4vw,30px)}
+
+html[data-skin="vhs"] .np .tagp,html[data-skin="vhs"] .np .tagy{background:none;box-shadow:none;transform:none;font-family:"VT323";color:#fff}
+html[data-skin="vhs"] .np .st{background:#1a2aa8;border-color:#fff;color:#fff}
+html[data-skin="disco"] .songs button b{color:#ffd76a}html[data-skin="vhs"] .lyr .ln.nx{font-size:clamp(14px,2vw,26px)!important;line-height:1.2!important}html[data-skin="terminal"] .lyr .ln.nx{font-size:clamp(14px,2vw,26px)!important;line-height:1.2!important}html[data-skin="heartbreak"] .lyr .ln.nx{font-size:clamp(14px,2vw,26px)!important;line-height:1.2!important}html[data-skin="mono"] .lyr .ln.nx{font-size:clamp(14px,2vw,26px)!important;line-height:1.2!important}html[data-skin="gameboy"] .lyr .ln.nx{font-size:clamp(14px,2vw,26px)!important;line-height:1.2!important}
+html[data-skin="vhs"] .top{background:#000;border-bottom:2px solid #1a1a1a}
+html[data-skin="vhs"] .logo .k{background:none;-webkit-background-clip:border-box;color:#fff;font-family:"VT323";font-size:clamp(34px,4.4vw,56px);letter-spacing:3px;filter:drop-shadow(2px 0 rgba(255,0,0,.6)) drop-shadow(-2px 0 rgba(0,180,255,.6))}
+html[data-skin="vhs"] .logo .y{font-family:"VT323";font-size:clamp(16px,1.8vw,22px);color:#9aa8ff;text-shadow:none;letter-spacing:3px}
+html[data-skin="vhs"] .lab{background:#f2f2f2;border-bottom:3px solid #1a2aa8}
+html[data-skin="vhs"] .lab small{color:#1a2aa8}
+html[data-skin="vhs"] .lab span{font-family:"VT323";font-size:20px;letter-spacing:1px}
+html[data-skin="vhs"] .big{border-color:#fff;color:#fff}
+html[data-skin="vhs"] .big:hover{background:#fff;color:#000}
+html[data-skin="vhs"] .songs button[aria-current=true]{background:#1a2aa8;border-color:#1a2aa8;color:#fff}
+html[data-skin="vhs"] .songs button[aria-current=true] b{color:#fff}
+.osd{position:absolute;z-index:4;font:400 clamp(16px,2.2vw,30px)/1 "VT323",monospace;color:#fff;letter-spacing:2px;text-shadow:2px 2px 0 #000,-1px 0 rgba(255,0,0,.6),1px 0 rgba(0,180,255,.6);pointer-events:none}
+.osd.tl{left:5%;top:6%}.osd.tr{right:5%;top:6%}.osd.bl{left:5%;bottom:7%}.osd.br{right:5%;bottom:7%}
+.screen.blue{background:#0a14c8!important}
+.screen.blue canvas{opacity:.05!important}
+</style>
+<style>html.emb .tvwrap{max-width:min(100%,1040px)}html.emb body{min-height:0}</style>
+</head>
+<body>
+<style>
+.top{position:relative;z-index:5;background:var(--bg);display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding:10px clamp(12px,2.5vw,28px)}
+.logo{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.logo .k{font-size:clamp(22px,3vw,38px);letter-spacing:1px;white-space:nowrap}
+.logo .y{font-family:"Bungee",sans-serif;color:var(--y);font-size:clamp(12px,1.3vw,16px);letter-spacing:2px;text-shadow:2px 2px 0 var(--p);white-space:nowrap}
+.bar1{display:flex;flex-wrap:wrap;gap:10px;align-items:center;flex:1 1 560px;justify-content:flex-end}
+.pick{position:relative;flex:1 1 260px;max-width:380px}
+.tape{display:flex;align-items:center;gap:10px;width:100%;height:50px;padding:0 10px;background:linear-gradient(#2b2b2f,#141417);border:2px solid #000;border-radius:8px;box-shadow:0 0 0 2px #444,0 4px 0 #000;color:#111;text-align:left}
+.tape:hover{box-shadow:0 0 0 2px var(--p),0 4px 0 #000}
+.reel{flex:none;width:26px;height:26px;border-radius:50%;background:repeating-conic-gradient(#fff 0 20deg,#bbb 20deg 60deg);border:4px solid #e9e2d0;box-shadow:0 0 0 2px #000}
+.playing .reel{animation:spin 1.6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.lab{flex:1;min-width:0;height:34px;display:flex;flex-direction:column;justify-content:center;padding:0 8px;border-radius:3px;background:linear-gradient(180deg,#ffd23f 0 32%,#fff6dc 32% 100%);border-bottom:3px solid var(--p)}
+.lab small{font:13px/1 var(--mono);color:#7a2050;letter-spacing:1px}
+.lab span{font:400 13px/1.2 "Bungee",sans-serif;color:#1a1030;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.caret{flex:none;color:var(--y);font-size:18px}
+.menu{position:absolute;z-index:20;top:calc(100% + 8px);left:0;right:0;max-height:min(70vh,520px);overflow:auto;margin:0;padding:6px;list-style:none;background:#07060c;border:2px solid var(--p);box-shadow:6px 6px 0 #000,0 0 24px rgba(255,63,164,.35)}
+.menu[hidden]{display:none}
+.menu button{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;background:none;border:0;color:#e8e8e8;padding:8px 10px;font:20px/1.1 var(--mono)}
+.menu button b{font-weight:400;color:#7cff6b;width:2.2ch}
+.menu button em{margin-left:auto;font-style:normal;color:#777;font-size:17px}
+.menu button:hover,.menu button:focus-visible{background:var(--y);color:#000;outline:none}
+.menu button:hover b,.menu button:focus-visible b,.menu button:hover em,.menu button:focus-visible em{color:#000}
+.menu button[aria-current=true]{color:var(--p)}
+.menu .mh{font:16px var(--mono);color:var(--y);padding:4px 10px 8px;letter-spacing:2px}
+.big{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--p);background:#000;color:var(--p);font-size:18px;padding:0}
+.big:hover{background:var(--p);color:#000}
+.prog{flex:1 1 140px;display:flex;align-items:center;gap:8px;color:#9a9a9a;font-size:18px;white-space:nowrap}
+.track{flex:1;height:12px;border:2px solid #666;background:#000;position:relative;cursor:pointer;min-width:80px}
+.track i{position:absolute;inset:0 auto 0 0;width:0;background:repeating-linear-gradient(90deg,var(--p) 0 8px,#ff7fc7 8px 16px)}
+.tog{display:flex;align-items:center;gap:8px;font-size:20px;color:#ddd;background:none;border:0;padding:0;white-space:nowrap}
+.tog i{flex:none;width:46px;height:26px;border:2px solid #888;border-radius:13px;position:relative;background:#000}
+.tog i::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#888;transition:left .15s}
+.tog[aria-pressed=true] i{border-color:var(--g)}
+.tog[aria-pressed=true] i::after{left:23px;background:var(--g)}
+.vol{width:80px;accent-color:var(--g)}
+.stage{padding:0 clamp(8px,2vw,24px) clamp(8px,1.5vw,16px)}
+@media(max-width:600px){.vol{display:none}.prog{order:5;flex-basis:100%}}
+</style>
+<header class="top">
+  <div class="logo"><span class="k chrome">KARAOKE RADIO</span><span class="y">THIS IS A BREAKUP ALBUM</span></div>
+  <div class="bar1">
+    <div class="pick" id="pick"><button class="tape" id="tape" aria-haspopup="true" aria-expanded="false" aria-controls="menu"><i class="reel"></i><span class="lab"><small>SIDE A · PICK A SONG</small><span id="tapeT">TAP TO CHOOSE ▾</span></span><i class="reel"></i><span class="caret">▾</span></button><div class="menu" id="menu" hidden><div class="mh">★ THIS IS A BREAKUP ALBUM ★</div></div></div>
+    <button class="big" id="play" aria-label="Play">▶</button>
+    <div class="prog"><span id="cur">0:00</span><div class="track" id="bar" role="slider" aria-label="Song position" tabindex="0"><i id="fill"></i></div><span id="dur">0:00</span></div>
+    <button class="tog" id="guide" aria-pressed="false" title="Help me out: CON sings quietly with you"><i></i>Guide vocal</button>
+    <input class="vol" id="gvol" type="range" min="0" max="1" step="0.05" value="0.35" aria-label="Guide vocal volume">
+  </div>
+</header>
+<main class="stage">
+<style>
+.tvwrap{position:relative;max-width:min(100%,calc((100svh - 250px) * 1.62));margin:72px auto 0}
+.ant{position:absolute;left:50%;top:-46px;width:120px;height:48px;transform:translateX(-50%);pointer-events:none}
+.ant::before,.ant::after{content:"";position:absolute;bottom:14px;left:50%;width:4px;height:76px;background:linear-gradient(90deg,#666,#eee,#777);border-radius:2px;transform-origin:50% 100%}
+.ant::before{transform:rotate(-38deg)}.ant::after{transform:rotate(34deg);height:66px}
+.ant i{position:absolute;bottom:0;left:50%;width:70px;height:26px;transform:translateX(-50%);border-radius:40px 40px 4px 4px;background:radial-gradient(circle at 40% 30%,#555,#151515);box-shadow:0 2px 0 #000}
+.tv{position:relative;width:100%;border-radius:22px;padding:clamp(14px,2vw,26px);display:grid;grid-template-columns:minmax(0,1fr) clamp(76px,13%,132px);gap:clamp(10px,1.6vw,18px);
+ background:repeating-linear-gradient(92deg,rgba(0,0,0,.0) 0 6px,rgba(0,0,0,.12) 6px 7px,rgba(255,255,255,.04) 7px 9px,rgba(0,0,0,0) 9px 17px),linear-gradient(180deg,#7a4a26,#5a3317 60%,#3f220e);
+ box-shadow:inset 0 2px 0 rgba(255,220,180,.25),inset 0 -8px 0 rgba(0,0,0,.35),0 26px 60px rgba(0,0,0,.7)}
+.bezel{position:relative;border-radius:16px;padding:clamp(10px,1.4vw,18px);background:linear-gradient(160deg,#2b2b2b,#0c0c0c);box-shadow:inset 0 0 0 2px #000,inset 0 2px 0 rgba(255,255,255,.12)}
+.screen{position:relative;aspect-ratio:16/10;border-radius:9%/13%;overflow:hidden;background:radial-gradient(ellipse at 50% 46%,#2a4f8a 0%,#14305e 45%,#071226 78%,#02050c 100%);box-shadow:inset 0 0 90px 20px rgba(0,0,0,.85),0 0 0 3px #050505;animation:flick 3.5s steps(1) infinite}
+@keyframes flick{0%,100%{filter:brightness(1)}41%{filter:brightness(1.08) contrast(1.1)}42%{filter:brightness(.92)}77%{filter:brightness(1.04)}}
+.screen canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.24;mix-blend-mode:screen}
+.screen::before{content:"";position:absolute;left:0;right:0;top:-30%;height:22%;background:linear-gradient(transparent,rgba(255,255,255,.07),transparent);animation:roll 7s linear infinite;z-index:2;pointer-events:none}
+@keyframes roll{to{top:110%}}
+.screen::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 1px,transparent 1px 3px),radial-gradient(ellipse at 28% 18%,rgba(255,255,255,.16),transparent 38%),radial-gradient(ellipse at 50% 50%,transparent 58%,rgba(0,0,0,.65) 100%)}
+.side{border-radius:12px;background:linear-gradient(180deg,#1d1d1d,#0b0b0b);box-shadow:inset 0 0 0 2px #000,inset 0 1px 0 rgba(255,255,255,.1);display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px 8px}
+.plate{font:400 13px/1 var(--mono);letter-spacing:2px;color:#d9c08a;border:1px solid #8a7444;padding:3px 5px;background:linear-gradient(#2a2418,#14110b)}
+.dial{width:80%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 50%,#1a1a1a 0 46%,transparent 47%),repeating-conic-gradient(#cfcfcf 0 2deg,transparent 2deg 30deg),radial-gradient(circle,#2a2a2a 0 70%,#111 71%);position:relative;box-shadow:0 3px 6px rgba(0,0,0,.6)}
+.dial::after{content:"";position:absolute;inset:22%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8a8a8a,#2a2a2a);transform:rotate(var(--r,0deg));transition:transform .4s}
+.dial::before{content:"";position:absolute;left:48%;top:22%;width:4%;height:22%;background:#ffd23f;z-index:1;transform-origin:50% 127%;transform:rotate(var(--r,0deg));transition:transform .4s}
+.grille{flex:1;width:80%;border-radius:6px;background:repeating-linear-gradient(0deg,#050505 0 4px,#2a2a2a 4px 6px);min-height:40px}
+.led{width:9px;height:9px;border-radius:50%;background:#ff2a2a;box-shadow:0 0 8px #ff2a2a}
+.chn{font:400 24px/1 var(--mono);color:#7cff6b;text-shadow:0 0 8px #7cff6b;background:#030a03;border:1px solid #1f3a1f;padding:2px 6px}
+@media(max-width:600px){.tvwrap{margin-top:64px}.tv{grid-template-columns:1fr;border-radius:16px}.side{display:none}.screen{aspect-ratio:4/5}}
+@media(max-width:600px){.lyr .ln{font-size:26px!important}.lyr .ln.nx{font-size:17px!important}}
+.legs{display:flex;justify-content:space-between;padding:0 10%}
+.legs i{width:22px;height:18px;background:linear-gradient(#2a1608,#120902);border-radius:0 0 6px 6px}
+.lyr .ln{filter:var(--lsh,drop-shadow(-2px 0 rgba(255,40,90,.55)) drop-shadow(2px 0 rgba(40,230,255,.5)) drop-shadow(0 3px 0 #000))!important}
+.songs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 6px;margin:14px auto 0;max-width:1100px}
+.songs button{font:16px/1 var(--mono);color:#a9a9a9;background:#0e0d16;border:1px solid #2c2a3d;padding:6px 8px;white-space:nowrap}
+.songs button b{font-weight:400;color:#7cff6b;margin-right:5px}
+.songs button:hover{color:#fff;border-color:var(--c)}
+.songs button[aria-current=true]{color:#000;background:var(--y);border-color:var(--y)}
+.songs button[aria-current=true] b{color:#000}
+</style>
+  <section class="tvwrap" aria-label="Lyric screen">
+    <div class="ant" aria-hidden="true"><i></i></div>
+    <div class="tv">
+      <div class="bezel"><div class="screen" id="screen"><canvas id="snow"></canvas><span class="osd tl" id="osdA">❚❚ STOP</span><span class="osd tr" id="osdB">SP 0:00:00</span><span class="osd bl" id="osdC">CH --</span><span class="osd br">STEREO</span><div class="lyr" id="lyr" aria-live="polite"></div></div></div>
+      <div class="side" aria-hidden="true"><span class="plate">CON·VISION</span><span class="chn" id="chn">CH --</span><div class="dial" id="dial"></div><div class="dial" style="width:58%;--r:40deg"></div><div class="grille"></div><span class="led"></span></div>
+    </div>
+    <div class="legs" aria-hidden="true"><i></i><i></i></div>
+  </section>
+  <nav class="songs" id="songs" aria-label="All songs"></nav>
+</main>
+<style>
+.lyr{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:6% 7%;gap:2.2%;z-index:1}
+.lyr .sec{font:400 clamp(16px,2vw,24px)/1 var(--mono);color:var(--y);letter-spacing:2px;background:rgba(0,0,0,.45);padding:3px 10px}
+.lyr .ln{font-family:var(--lf,"Bungee"),sans-serif;font-size:clamp(18px,3.3vw,46px);line-height:1.15;text-wrap:balance;--p:0%;background:linear-gradient(90deg,var(--fill,var(--y)) var(--p),var(--un,#ffffff) var(--p));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #000) drop-shadow(0 0 2px #000)}
+.lyr .ln.nx{font-size:clamp(13px,2vw,26px);background:none;color:var(--nx,rgba(255,255,255,.55));-webkit-text-fill-color:currentColor}
+.lyr .bv{font:400 clamp(15px,1.8vw,24px)/1 var(--mono);color:var(--c)}
+.lyr .dots{display:flex;gap:12px}
+.lyr .dots i{width:clamp(12px,1.6vw,20px);aspect-ratio:1;border-radius:50%;background:var(--p);box-shadow:0 0 10px var(--p)}
+.lyr .dots i.off{background:#2a2a5a;box-shadow:none}
+.np{display:flex;flex-direction:column;align-items:center;gap:10px}
+.np .tagp{font-family:"Bungee",sans-serif;font-size:clamp(20px,3.6vw,48px);line-height:1;color:#fff;background:var(--p);padding:.12em .4em;transform:rotate(-3deg);box-shadow:5px 5px 0 #000}
+.np .tagy{font-family:"Bungee",sans-serif;font-size:clamp(14px,2vw,26px);background:var(--y);color:#000;padding:.1em .4em;transform:rotate(-3deg) translate(-30%,0)}
+.np .st{font:400 clamp(20px,2.6vw,34px)/1.1 var(--mono);color:var(--g);background:#000;border:2px solid var(--g);padding:.2em .6em;margin-top:6px}
+.np .by{font:400 clamp(14px,1.6vw,20px) var(--mono);color:#e5e5e5;white-space:nowrap}
+.np .inst{font:400 clamp(16px,2vw,26px) var(--mono);color:#cfe;letter-spacing:2px}
+</style>
+
+<style>
+.sync{display:none;max-width:1320px;margin:0 auto 40px;padding:16px clamp(14px,3vw,36px);border:2px dashed var(--y);color:#ddd}
+.sync.on{display:block}
+.sync h3{margin:0 0 6px;font:400 26px var(--mono);color:var(--y)}
+.sync ol{columns:2;font-size:18px;margin:10px 0;padding-left:28px}
+.sync li.cur{color:var(--y)}
+.sync textarea{width:100%;height:90px;background:#000;color:var(--g);border:2px solid #555;font:16px var(--mono)}
+@media(max-width:700px){.sync ol{columns:1}}
+</style>
+<section class="sync" id="sync" aria-label="Timing tool">
+  <h3>TIMING TOOL (for CON)</h3>
+  <p>Press play, then tap <b>T</b> (or the TAP button) the moment each line starts. Copy the result and send it back.</p>
+  <div class="ctrls"><button class="sm" id="tap">TAP LINE</button><button class="sm" id="syncReset">START OVER</button><button class="sm" id="copy">COPY TIMINGS</button></div>
+  <ol id="slist"></ol>
+  <textarea id="sout" readonly aria-label="Timings"></textarea>
+</section>
+
+<audio id="inst" preload="auto"></audio>
+<audio id="lead" preload="auto"></audio>
+<script>
+{
+const D=[{"id":"somethingbeautiful","n":1,"title":"SOMETHING BEAUTIFUL","dur":87.7,"blocks":[{"sec":"VERSE","lines":[{"t":"Lately I've been losing sleep","s":8.31,"e":12.74},{"t":"I still think a lot about you, the company you keep","s":13.8,"e":26.54},{"t":"I close my eyes and all I see is you","s":26.54,"e":33.77}]},{"sec":"CHORUS","lines":[{"t":"Something beautiful","s":33.77,"e":34.27},{"t":"Something beautiful","s":37.35,"e":52.53},{"t":"Something beautiful","s":52.53,"e":58.32},{"t":"Can still be broken","s":58.32,"e":63.79}]},{"sec":"CHORUS","lines":[{"t":"Something beautiful","s":64.71,"e":67.74},{"t":"Something beautiful","s":71.69,"e":74.84},{"t":"Something beautiful","s":77.02,"e":79.91},{"t":"Can still be broken","s":82.21,"e":84.96}]}]},{"id":"sorrwhy","n":2,"title":"SORRWHY?","dur":192.3,"blocks":[{"sec":"VERSE 1","lines":[{"t":"How did this happen?","s":22.63,"e":24.48},{"t":"Oh why did it end?","s":27.22,"e":34.16},{"t":"A fatal attraction","s":34.87,"e":43.34},{"t":"We're better off friends","bv":"(We're not even friends)","s":43.34,"e":43.84}]},{"sec":"PRE-CHORUS","lines":[{"t":"Am I too late to apologize?","s":47.17,"e":47.67},{"t":"Let you go without a fight","s":54.2,"e":59.9},{"t":"Wipe those tears out from your eyes","s":60.33,"e":64.68},{"t":"Baby… oh baby","s":65.78,"e":72.08}]},{"sec":"CHORUS","lines":[{"t":"S-O-R-R-WHY?","s":72.08,"e":72.58},{"t":"Did I let our love die?","s":75.41,"e":81.94},{"t":"Did I let our love die?","s":89.51,"e":95.9}]},{"sec":"VERSE 2","lines":[{"t":"There's no redemption","s":97.23,"e":101.45},{"t":"So why go again?","s":103.45,"e":108.26},{"t":"We had good intentions","s":108.26,"e":108.76},{"t":"But let it slip away in the end","bv":"(In the end)","s":112.1,"e":112.6}]},{"sec":"PRE-CHORUS","lines":[{"t":"Am I too late to apologize?","s":117.84,"e":118.34},{"t":"Let you go without a fight","s":125.45,"e":130.66},{"t":"Wipe those tears out from your eyes","s":130.66,"e":139.61},{"t":"Baby… oh baby","s":139.61,"e":146.08}]},{"sec":"CHORUS","lines":[{"t":"S-O-R-R-WHY?","s":146.75,"e":148.99},{"t":"Did I let our love die?","s":148.99,"e":160.69},{"t":"Did I let our love die?","s":161.81,"e":165.26}]}]},{"id":"deleteyou","n":3,"title":"DELETE YOU.","dur":189.5,"blocks":[{"sec":"VERSE 1","lines":[{"t":"If I'm being completely honest","s":6.52,"e":9.13},{"t":"I haven't been doing my best","s":10.95,"e":13.57},{"t":"She cut the cord and broke a promise","s":15.66,"e":22.34},{"t":"The kinda sting you don't forget","s":22.34,"e":28.61}]},{"sec":"PRE-CHORUS","lines":[{"t":"I've been trying","s":29.08,"e":30.77},{"t":"Head down dive in","s":30.77,"e":31.27},{"t":"To myself again","s":32.65,"e":35.8},{"t":"I'm done crying","s":36.15,"e":36.89},{"t":"Memories I'm wiping","s":37.33,"e":40.45},{"t":"But you don't give in","s":40.45,"e":45.23}]},{"sec":"CHORUS","lines":[{"t":"It's not easy for me to delete you","s":45.23,"e":49.99},{"t":"Like a song getting stuck in my mind","s":49.99,"e":55.27},{"t":"You're the chip on my shoulder that bleeds through","s":55.27,"e":60.65},{"t":"Every part of my every day life","s":61.15,"e":67.9},{"t":"You're on my mind","s":67.9,"e":68.4}]},{"sec":"VERSE 2","lines":[{"t":"Maybe next year will be different","s":70.41,"e":77.48},{"t":"And you won't live inside my head","s":77.48,"e":82.36},{"t":"I'll overwrite you in my system honey","s":83.41,"e":87.49},{"t":"Or at least I might pretend","s":88.17,"e":90.88}]},{"sec":"CHORUS","lines":[{"t":"It's not easy for me to delete you","s":90.88,"e":96.98},{"t":"Like a song getting stuck in my mind","s":97.7,"e":101.05},{"t":"You're the chip on my shoulder that bleeds through","s":101.55,"e":108.3},{"t":"Every part of my every day life","s":111.04,"e":117.81},{"t":"You're on my mind","s":120.54,"e":122.56}]},{"sec":"CHORUS","lines":[{"t":"It's not easy for me to delete you","s":130.95,"e":134.98},{"t":"Like a song getting stuck in my mind","s":135.71,"e":139.26},{"t":"You're the chip on my shoulder that bleeds through","s":140.74,"e":144.5},{"t":"Every part of my every day life","s":145.2,"e":152.19},{"t":"You're on my mind","s":152.19,"e":152.69}]},{"sec":"CHORUS","lines":[{"t":"It's not easy for me to delete you","s":154.71,"e":158.26},{"t":"Like a song getting stuck in my mind","s":159.77,"e":163.51},{"t":"You're the chip on my shoulder that bleeds through","s":164.24,"e":167.58},{"t":"Every part of my every day life","s":168.08,"e":179.56},{"t":"You're on my mind","s":182.34,"e":184.3}]}]},{"id":"wyg","n":4,"title":"WHERE'S YOUR GIRLFRIEND","dur":213.7,"blocks":[{"sec":"VERSE 1","lines":[{"t":"Don't know how to tell you","s":33.03,"e":34.74},{"t":"I think of you so damn much","s":34.74,"e":35.24},{"t":"Alone in a crowded room","s":36.54,"e":38.82},{"t":"Hoping to call your bluff","s":40.09,"e":42.77}]},{"sec":"PRE-CHORUS","lines":[{"t":"Don't know how it happened","s":43.77,"e":45.74},{"t":"But every time I try to go out","s":47.06,"e":49.6},{"t":"You're the only thing they're asking about","s":50.54,"e":55.71}]},{"sec":"CHORUS","lines":[{"t":"And everybody's saying","s":55.71,"e":56.21},{"t":"Where's your girlfriend now?","s":57.7,"e":58.2},{"t":"But I don't have a clue","s":65.01,"e":67.13},{"t":"There's no me without you","s":68.5,"e":70.75},{"t":"Where's your girlfriend now?","s":79.04,"e":81.33},{"t":"And it's hard to explain","s":82.52,"e":84.56},{"t":"My whole world in your name","s":84.56,"e":91.22}]},{"sec":"VERSE 2","lines":[{"t":"Don't know how to tell you","s":92.6,"e":93.92},{"t":"I'm so scared of everyone","s":93.92,"e":97.79},{"t":"Alone in this crowded room","s":97.79,"e":98.29},{"t":"Fighting to bite my tongue","s":99.81,"e":102.13}]},{"sec":"PRE-CHORUS","lines":[{"t":"Don't know how it happened","s":103.09,"e":105.59},{"t":"But every time I say it out loud","s":106.63,"e":109.43},{"t":"It leaves a bitter taste in my mouth","s":110.1,"e":114.13}]},{"sec":"CHORUS","lines":[{"t":"And everybody's saying","s":121.07,"e":123.2},{"t":"Where's your girlfriend now?","s":124.56,"e":126.44},{"t":"But I don't have a clue","s":126.44,"e":126.94},{"t":"There's no me without you","s":135.1,"e":137.38},{"t":"Where's your girlfriend now?","s":138.57,"e":141.59},{"t":"And it's hard to explain","s":141.59,"e":142.09},{"t":"My whole world in your name","s":143.3,"e":143.8}]},{"sec":"BRIDGE","lines":[{"t":"See your shadow in the back of my car","s":172.88,"e":175.75},{"t":"Your reflection in the crack on my window","s":176.49,"e":179.58},{"t":"Hear you calling from a wandering star","s":179.98,"e":182.95},{"t":"So I'll keep searching for you","s":186.96,"e":189.92},{"t":"Try to reach you but you're standing too far","s":190.48,"e":193.54},{"t":"Try to call you but your number don't answer","s":193.99,"e":197.31},{"t":"Everybody's asking me where you are","s":197.31,"e":202.13}]},{"sec":"OUTRO","lines":[{"t":"Where's your girlfriend now?","s":202.13,"e":202.63},{"t":"But I don't have a clue","s":205.14,"e":207.31},{"t":"There's no me without you","s":208.63,"e":210.73}]}]},{"id":"rym","n":5,"title":"READ YOUR MIND","dur":124.8,"blocks":[{"sec":"VERSE 1","lines":[{"t":"Baby what's the problem","s":5.48,"e":8.47},{"t":"You've got a lot of complex thoughts you're thinking","s":10.0,"e":16.55},{"t":"Don't know if I can solve them","s":16.55,"e":17.05},{"t":"Are you playing with me head","s":20.57,"e":24.54}]},{"sec":"CHORUS","lines":[{"t":"Well I'm just so happy","s":24.54,"e":25.04},{"t":"That I can't read your, read your mind","s":27.55,"e":28.05},{"t":"Cause if I go digging too deep","s":31.8,"e":35.76},{"t":"I'm afraid at what I'll find","s":36.25,"e":40.41}]},{"sec":"VERSE 2","lines":[{"t":"I think I'll take my chances","s":40.41,"e":57.09},{"t":"Don't know if I want answers, to this question","s":57.09,"e":64.19},{"t":"Cause it could do some damage","s":64.19,"e":69.61},{"t":"So I'll go play dumb instead","s":69.61,"e":70.11}]},{"sec":"CHORUS","lines":[{"t":"Well I'm just so happy","s":73.12,"e":73.62},{"t":"That I can't read your, read your mind","s":75.86,"e":80.35},{"t":"Cause if I go digging too deep","s":80.67,"e":84.64},{"t":"I'm afraid at what I'll find","s":85.18,"e":89.46}]},{"sec":"BRIDGE","lines":[{"t":"Don't wanna know if someone's home","s":89.46,"e":89.96},{"t":"Don't wanna read through all the chapters","s":105.42,"e":112.09},{"t":"Don't wanna tell you that I'm so afraid of what could plague your mind","s":112.09,"e":119.04}]}]},{"id":"socold","n":6,"title":"SO COLD","dur":207.4,"blocks":[{"sec":"VERSE 1","lines":[{"t":"Watching old movies like strangers lost in your bed","s":8.62,"e":13.34},{"t":"Wish we could figure it out like they did back then","s":17.19,"e":27.1},{"t":"Oh what did we lose?","s":27.41,"e":31.34}]},{"sec":"PRE-CHORUS","lines":[{"t":"I'm an actor","s":31.74,"e":32.62},{"t":"With no action","s":32.62,"e":33.12},{"t":"You're the romance","s":36.17,"e":37.95},{"t":"That I can't win","s":38.4,"e":39.72},{"t":"I feel stupid","s":40.04,"e":43.5},{"t":"How'd this happen?","s":44.07,"e":44.95},{"t":"Oh man I -","s":44.95,"e":45.45}]},{"sec":"CHORUS","lines":[{"t":"I remember we were dancing in your driveway","s":47.08,"e":47.58},{"t":"You said forever as you pulled me in closer","s":53.77,"e":61.25},{"t":"Then by December your love hit me like an ice age","s":61.25,"e":61.75},{"t":"Cut to the bone","s":69.37,"e":73.99},{"t":"Now you're so cold","s":73.99,"e":74.49},{"t":"Cold","s":76.38,"e":76.86}]},{"sec":"VERSE 2","lines":[{"t":"Drinking my feelings to feel something warm again","s":76.86,"e":85.44},{"t":"Cause you gave me fire then you took out the oxygen","s":86.35,"e":96.65},{"t":"Now what can I do?","s":97.33,"e":101.14}]},{"sec":"PRE-CHORUS","lines":[{"t":"I'm a sailor","s":101.47,"e":103.24},{"t":"With no captain","s":103.24,"e":103.74},{"t":"You're the iceberg","s":105.15,"e":105.65},{"t":"That I crash in","s":107.32,"e":110.53},{"t":"I feel stupid","s":110.53,"e":111.03},{"t":"How'd this happen?","s":112.44,"e":112.94},{"t":"Oh man I - I -","s":114.35,"e":114.85}]},{"sec":"CHORUS","lines":[{"t":"I remember we were dancing in your driveway","s":116.25,"e":122.39},{"t":"You said forever as you pulled me in closer","s":122.74,"e":130.9},{"t":"Then by December your love hit me like an ice age","s":130.9,"e":139.5},{"t":"Cut to the bone","s":139.5,"e":140.0},{"t":"No you're so cold","s":151.07,"e":154.73},{"t":"Cold","s":155.22,"e":155.82},{"t":"You're so cold","s":155.82,"e":156.32},{"t":"Cold","s":156.7,"e":157.2}]},{"sec":"CHORUS","lines":[{"t":"I remember we were dancing in your driveway","s":157.29,"e":163.99},{"t":"You said forever as you pulled me in closer","s":165.0,"e":174.01},{"t":"Then by December your love hit me like an ice age","s":174.01,"e":182.65},{"t":"Cut to the bone","s":182.65,"e":183.15}]},{"sec":"OUTRO","lines":[{"t":"I remember how you loved me in the right ways oh","s":185.03,"e":185.53},{"t":"But now you're so damn cold","s":191.71,"e":192.21},{"t":"Cold","s":194.07,"e":195.97},{"t":"You're so cold","s":195.97,"e":196.47},{"t":"Cold","s":197.88,"e":198.38}]}]},{"id":"thisisthesound","n":7,"title":"THIS IS THE SOUND","dur":149.6,"blocks":[{"sec":"INTRO","lines":[{"t":"This is all for you","s":36.41,"e":46.88},{"t":"This is all for you","s":46.88,"e":47.38}]},{"sec":"CHORUS","lines":[{"t":"This is the sound","s":57.34,"e":57.84},{"t":"This is the sound of a heartbreaking","s":65.72,"e":101.98},{"t":"This is the sound","s":101.98,"e":102.48},{"t":"This is the sound of a heartbreaking","s":110.35,"e":110.85}]}]},{"id":"dirtylaundry","n":8,"title":"DIRTY LAUNDRY","dur":276.9,"blocks":[{"sec":"VERSE 1","lines":[{"t":"Found a picture in our old apartment","s":4.32,"e":9.87},{"t":"Of you and me and all the ways we'd laugh, when it started","s":10.95,"e":20.18},{"t":"You wore your sweater with the scuff marks on it","s":20.18,"e":25.95},{"t":"The one with, the coffee stain","s":26.31,"e":35.05}]},{"sec":"VERSE 2","lines":[{"t":"I threw it in a pile to keep my promise","s":35.05,"e":43.25},{"t":"Of taking care of all the mess you made when you departed","s":43.25,"e":53.44},{"t":"Now all that's left lives in a laundry basket","s":54.01,"e":64.1},{"t":"But I'll wash it, anyway","s":64.42,"e":67.62}]},{"sec":"PRE-CHORUS","lines":[{"t":"Well I hate that, you're leaving","s":68.15,"e":73.13},{"t":"Just know that you'll always be on my mind","s":74.22,"e":87.16},{"t":"At least for a little while","s":88.58,"e":93.61}]},{"sec":"CHORUS","lines":[{"t":"I miss doing your dirty laundry","s":93.61,"e":104.04},{"t":"And I miss feeling the way you'd hold me","s":104.04,"e":110.4}]},{"sec":"VERSE 3","lines":[{"t":"You've got me overthinking","s":144.49,"e":148.86},{"t":"Why wash the thought of you away?","s":151.18,"e":155.66},{"t":"Don't know if I can help myself, baby","s":158.17,"e":169.95},{"t":"I know these stains will fade over time, over time","s":169.95,"e":179.24},{"t":"But I'll always feel this way","s":181.75,"e":187.25}]},{"sec":"CHORUS","lines":[{"t":"I miss doing your dirty laundry","s":187.25,"e":197.13},{"t":"And I miss feeling the way you'd hold me","s":198.37,"e":203.42}]},{"sec":"OUTRO","lines":[{"t":"Found a picture in our old apartment","s":204.49,"e":255.88},{"t":"Wish we could go back to how it was, when we started","s":255.88,"e":261.43}]}]},{"id":"dogcatcher","n":9,"title":"DOG CATCHER","dur":203.8,"blocks":[{"sec":"VERSE 1","lines":[{"t":"Racing","s":26.34,"e":26.94},{"t":"On my heels you're racing","s":26.94,"e":31.95},{"t":"Got me high speed chasing","s":31.95,"e":32.45},{"t":"And slowly losing steam","s":35.46,"e":35.96}]},{"sec":"PRE-CHORUS","lines":[{"t":"And I saw you on the interstate","s":38.98,"e":48.31},{"t":"Going faster than your legs could take","s":49.61,"e":57.57},{"t":"Running circles round to cage and feed","s":57.57,"e":66.61},{"t":"The feral dog in me","s":66.61,"e":70.61}]},{"sec":"CHORUS","lines":[{"t":"So why'd you name me?","s":70.61,"e":71.11},{"t":"Why'd you tame me?","s":73.28,"e":77.48},{"t":"Then go cut me loose just like a dog without a leash?","s":77.48,"e":105.38},{"t":"Why'd you catch me then release?","s":105.38,"e":110.42}]},{"sec":"VERSE 2","lines":[{"t":"Slow down","s":110.42,"e":110.92},{"t":"You're telling me to slow down","s":112.31,"e":121.89},{"t":"You're changing up your tune now","s":121.89,"e":127.03},{"t":"And lying through your teeth","s":128.11,"e":131.93}]},{"sec":"PRE-CHORUS","lines":[{"t":"And I saw you on the interstate","s":133.56,"e":142.67},{"t":"Going faster than your legs could take","s":143.08,"e":147.03},{"t":"Running circles round to cage and feed","s":147.46,"e":153.25},{"t":"The feral dog in me","s":155.37,"e":177.17}]},{"sec":"OUTRO","lines":[{"t":"If you only knew","s":177.17,"e":177.67},{"t":"How much I need you","s":180.1,"e":180.6},{"t":"Like a stray dog cut loose","s":184.04,"e":187.84}]}]},{"id":"onlyyou","n":10,"title":"ONLY YOU","dur":199.2,"blocks":[{"sec":"VERSE 1","lines":[{"t":"I know you hate when I'm not vacant","s":20.27,"e":23.27},{"t":"When I'm caught up with these pills I'm taking","s":24.79,"e":28.25},{"t":"I can see the disappointment in your eyes","s":29.65,"e":33.76},{"t":"But you give me the time of day (time of the day)","s":34.24,"e":40.5}]},{"sec":"PRE-CHORUS","lines":[{"t":"We don't normally fight","s":41.05,"e":42.89},{"t":"Leaving me tongue tied","s":43.42,"e":45.33},{"t":"Right before I slide","s":45.9,"e":49.08},{"t":"Call me crazy, love debating","s":49.08,"e":52.93},{"t":"It's a compromise,","s":52.93,"e":53.43},{"t":"Called you to apologize","s":55.62,"e":60.01},{"t":"Why you so surprised?","s":60.58,"e":63.82},{"t":"I-I…","s":63.82,"e":64.32}]},{"sec":"CHORUS","lines":[{"t":"Now hey - hey!","s":64.54,"e":65.04},{"t":"Rather be in trenches with you, and only you","s":65.63,"e":70.96},{"t":"Now hey - hey!","s":71.49,"e":72.15},{"t":"If I break I'm breaking for you, and only you","s":72.15,"e":88.32},{"t":"Only you","s":97.57,"e":98.23}]},{"sec":"VERSE 2","lines":[{"t":"If I told you it's your touch I'm craving","s":98.23,"e":98.73},{"t":"When you hold me it's not suffocating","s":102.16,"e":105.9},{"t":"I can be the man you needed in your life","s":107.26,"e":113.68},{"t":"But give me a second babe (a second babe)","s":114.8,"e":118.07}]},{"sec":"PRE-CHORUS","lines":[{"t":"We don't normally fight","s":118.63,"e":120.46},{"t":"Leaving me tongue tied","s":120.99,"e":122.9},{"t":"Right before I slide","s":123.48,"e":126.42},{"t":"Call me crazy, love debating","s":126.42,"e":130.25},{"t":"It's a compromise,","s":130.25,"e":130.75},{"t":"Called you to apologize","s":133.19,"e":137.59},{"t":"Why you so surprised?","s":138.16,"e":141.14},{"t":"I-I…","s":141.14,"e":141.64}]},{"sec":"CHORUS","lines":[{"t":"Now hey - hey!","s":141.86,"e":142.36},{"t":"Rather be in trenches with you, and only you","s":142.94,"e":148.53},{"t":"Now hey - hey!","s":149.07,"e":149.73},{"t":"If I break I'm breaking for you, and only you","s":149.73,"e":154.59}]}]},{"id":"hmd","n":11,"title":"HAND ME DOWN","dur":227.0,"blocks":[{"sec":"VERSE 1","lines":[{"t":"Work ends on a lonely Monday","s":17.51,"e":20.78},{"t":"Walked home so I took the long way","s":20.78,"e":21.28},{"t":"Just to pass by your old house again","s":24.41,"e":30.83},{"t":"Think back to the way you kissed me","s":30.83,"e":31.33},{"t":"On the front porch getting tipsy","s":34.88,"e":37.39},{"t":"Just a couple of kids playing pretend","s":37.39,"e":44.19}]},{"sec":"PRE-CHORUS","lines":[{"t":"How long, how long","bv":"(Has it been since then)","s":44.19,"e":47.61},{"t":"How long, how long","s":48.09,"e":49.37}]},{"sec":"CHORUS","lines":[{"t":"Pre drinks in the basement","s":50.26,"e":53.4},{"t":"You said let's get wasted","s":53.4,"e":53.9},{"t":"We were young and dumb and your folks were never around","s":56.8,"e":60.95},{"t":"Thought I was your favourite","s":61.78,"e":65.38},{"t":"Sweater that you laid in","s":65.38,"e":65.88},{"t":"You made me feel brand new whenever you were around","s":68.21,"e":72.44},{"t":"Now I'm just a hand me down","s":73.02,"e":75.36}]},{"sec":"VERSE 2","lines":[{"t":"Ten years and I'm taken back in","s":78.97,"e":82.43},{"t":"Slow dancing in your kitchen","s":82.77,"e":91.92},{"t":"Sipping on some cheap suburban wine","s":92.26,"e":94.81},{"t":"Skipped town and you got too busy","s":95.12,"e":98.18},{"t":"Tossed me like a pair of ripped jeans","s":100.82,"e":106.35},{"t":"That you had worn out after time","s":106.69,"e":109.62}]},{"sec":"BRIDGE","lines":[{"t":"After all, the time we spent","s":111.2,"e":114.23},{"t":"You never looked at me again","s":114.23,"e":114.73},{"t":"And all that I've got left is just a memory in my head","s":117.45,"e":125.25},{"t":"Round & round","s":125.74,"e":126.34},{"t":"Hanging thread","s":126.34,"e":126.84},{"t":"Thought we'd make up in the end","s":127.0,"e":127.5},{"t":"But we couldn't see it through the stormy weather","s":128.97,"e":133.17}]},{"sec":"CHORUS","lines":[{"t":"Pre drinks in the basement","s":133.63,"e":137.2},{"t":"You said let's get wasted","s":137.2,"e":137.7},{"t":"We were young and dumb and your folks were never around","s":140.39,"e":144.05},{"t":"Thought I was your favourite","s":145.13,"e":149.52},{"t":"Sweater that you laid in","s":149.52,"e":150.02},{"t":"You made me feel brand new whenever you were around","s":151.53,"e":158.62},{"t":"Now I'm just a hand me down","s":162.32,"e":165.83}]},{"sec":"OUTRO","lines":[{"t":"Now you've got me where you wanted","s":166.15,"e":167.36},{"t":"And if I'm being honest","s":168.12,"e":175.48},{"t":"I'm caught up in the moment","s":175.48,"e":175.98},{"t":"I can't believe we lost it","s":178.03,"e":218.03},{"t":"You're all I ever wanted","s":218.03,"e":218.53},{"t":"I guess we'll never know how it ends","s":220.93,"e":221.43}]}]},{"id":"crazy","n":12,"title":"CRAZY","dur":204.0,"blocks":[{"sec":"VERSE 1","lines":[{"t":"Tell me that I'm not your favourite","s":39.51,"e":42.6},{"t":"Pull me close then keep me waiting","s":44.42,"e":51.26},{"t":"Lay me down upon your shelf cause you're in love with someone else","s":51.26,"e":71.26},{"t":"Now I don't know if I can take it","s":71.26,"e":76.31}]},{"sec":"VERSE 2","lines":[{"t":"Kiss me while intoxicated","s":77.98,"e":82.97},{"t":"Then wake up and manipulate it","s":82.97,"e":88.45},{"t":"Blame it on your sense of self as if it calms my mental health","s":92.1,"e":104.59},{"t":"Now I don't know if I can take it","s":144.24,"e":152.62}]},{"sec":"CHORUS","lines":[{"t":"Do you think I'm crazy?","s":153.91,"e":155.62},{"t":"Cause I still wanna call you mine","s":159.31,"e":165.26},{"t":"And I'm thinking maybe","s":168.9,"e":171.81},{"t":"Cause I just wanna hold you tight","s":173.11,"e":174.82}]}]},{"id":"thelastsong","n":13,"title":"THE LAST SONG","dur":191.8,"blocks":[{"sec":"VERSE 1","lines":[{"t":"Call you on the weekend","s":14.29,"e":16.02},{"t":"Tell you that I'm doing just fine","s":17.34,"e":19.46},{"t":"You must've heard my voice a thousand times","s":20.28,"e":28.29},{"t":"Darlin' it's no secret","s":29.57,"e":31.72},{"t":"That you're in every song I write","s":32.52,"e":37.12},{"t":"But I'm losing you with every line","s":37.12,"e":43.29}]},{"sec":"CHORUS","lines":[{"t":"You were the best","s":43.29,"e":43.79},{"t":"The better half of me","s":45.98,"e":49.51},{"t":"The heart beat in my chest","s":49.51,"e":50.01},{"t":"Now you're a memory I'm starting to forget","s":52.22,"e":59.38},{"t":"And I'm lost between the lines","s":59.38,"e":59.88},{"t":"When the words are hard to find","s":62.33,"e":64.45},{"t":"This is the last song that I write about you","s":65.41,"e":71.57}]},{"sec":"VERSE 2","lines":[{"t":"Used to be my best friend","s":76.16,"e":78.06},{"t":"Now you're just a face online","s":79.23,"e":85.23},{"t":"I'm looking up your name from time to time","s":85.23,"e":90.73},{"t":"No I don't have no regrets","s":91.54,"e":96.5},{"t":"Cause loving you just felt so right","s":96.5,"e":97.0},{"t":"You're the greatest story of my life","s":101.6,"e":105.86}]},{"sec":"CHORUS","lines":[{"t":"You were the best","s":107.92,"e":110.17},{"t":"The better half of me","s":110.17,"e":110.67},{"t":"The heart beat in my chest","s":114.15,"e":117.09},{"t":"Now you're a memory I'm starting to forget","s":117.6,"e":122.28},{"t":"And I'm lost between the lines","s":122.28,"e":122.78},{"t":"When the words are hard to find","s":124.26,"e":129.69},{"t":"This is the last song that I write about you","s":129.69,"e":130.19}]},{"sec":"BRIDGE","lines":[{"t":"When the words are hard to find this is the last song that I write about you","s":134.31,"e":143.01},{"t":"When the words are hard to find this is the last song that I write about you","s":143.01,"e":153.08}]},{"sec":"CHORUS","lines":[{"t":"You were the best","s":153.08,"e":153.58},{"t":"The better half of me","s":155.01,"e":159.32},{"t":"The heart beat in my chest","s":159.32,"e":159.82},{"t":"Now you're a memory I'm starting to forget","s":161.63,"e":169.12},{"t":"And I'm lost between the lines","s":169.12,"e":169.62},{"t":"When the words are hard to find","s":173.34,"e":175.75},{"t":"This is the last song that I write about you","s":175.75,"e":176.25}]}]},{"id":"spidersong","n":14,"title":"SPIDER SONG","dur":204.6,"blocks":[{"sec":"VERSE 1","lines":[{"t":"I wanna mess it up for you","s":25.54,"e":28.37},{"t":"Like a spider crawling in your living room","s":29.83,"e":33.2},{"t":"I wanna live under your shoe, and dance my love","s":35.66,"e":47.72},{"t":"I wanna eat you up I do","s":47.72,"e":52.45},{"t":"But I bite my tongue and start to think it through, well","s":52.45,"e":60.65}]},{"sec":"PRE-CHORUS","lines":[{"t":"If I tried to call you up","s":61.42,"e":63.65},{"t":"Would I give in to your touch?","s":66.58,"e":70.8},{"t":"And be moved by you (be moved by you)","s":71.32,"e":74.41},{"t":"Well I've got you tangled up","s":74.41,"e":80.27},{"t":"But I think I've had enough, well I -","s":80.27,"e":80.77}]},{"sec":"CHORUS","lines":[{"t":"Well I hope you're happy on your own","s":83.03,"e":87.57},{"t":"I hope you're happy all alone","s":88.08,"e":93.45},{"t":"I hope you're happy on your own my love","s":93.45,"e":101.08}]},{"sec":"VERSE 2","lines":[{"t":"I wanna howl at the moon","s":101.08,"e":105.2},{"t":"Cause I finally had the guts to cut you loose","s":105.2,"e":113.67},{"t":"I only want the best for you one day my love","s":113.67,"e":121.28}]},{"sec":"PRE-CHORUS","lines":[{"t":"If I tried to call you up","s":122.18,"e":123.81},{"t":"Would I give in to your touch?","s":124.57,"e":131.37},{"t":"And be moved by you (be moved by you)","s":132.23,"e":134.52},{"t":"You're no longer tangled up","s":134.52,"e":135.02},{"t":"Cause I think we've had enough, well I -","s":138.57,"e":143.25}]},{"sec":"CHORUS","lines":[{"t":"I hope you're happy on your own","s":143.67,"e":147.01},{"t":"I hope you're happy all alone","s":147.01,"e":151.85},{"t":"I hope you're happy on your own my love","s":151.85,"e":152.35}]}]},{"id":"royl","n":15,"title":"REST OF YOUR LIFE","dur":271.3,"blocks":[{"sec":"VERSE 1","lines":[{"t":"Sally worked in a cafe","s":27.63,"e":30.38},{"t":"She had a dream to be an actress in LA","s":31.77,"e":36.38},{"t":"But she, hooked up with a preacher man","s":37.88,"e":41.54},{"t":"Settled down with a family plan","s":42.17,"e":47.38},{"t":"And never made it past the welcome sign","s":47.38,"e":54.92}]},{"sec":"VERSE 2","lines":[{"t":"Charlie went to boarding school","s":55.77,"e":58.99},{"t":"He graduated wearing someone else's shoes","s":58.99,"e":65.48},{"t":"So he followed through with a payment plan","s":66.19,"e":71.47},{"t":"And played it safe like his old man","s":71.47,"e":76.15},{"t":"And wondered if he'd ever get it right","s":76.15,"e":81.2}]},{"sec":"CHORUS","lines":[{"t":"Cause living at 18","s":81.2,"e":81.7},{"t":"Nothing comes easy","s":83.26,"e":83.76},{"t":"Don't be a flower too eager to grow","s":85.1,"e":91.47},{"t":"And acting your age is","s":91.81,"e":93.7},{"t":"So overrated","s":93.7,"e":94.2},{"t":"Yeah slow down, you'll be fine","s":95.76,"e":96.26},{"t":"Cause you've still got the rest of your life","s":98.64,"e":115.02}]},{"sec":"VERSE 3","lines":[{"t":"Make out with someone not your type","s":115.8,"e":120.88},{"t":"And take a picture even though you're camera shy","s":122.19,"e":130.43},{"t":"Move towns in a mini van","s":130.43,"e":130.93},{"t":"Play drums in a rock and roll band","s":133.72,"e":134.22},{"t":"Before… the flashing in your eyes","s":137.01,"e":141.25}]},{"sec":"CHORUS","lines":[{"t":"Cause living at 18","s":141.25,"e":141.75},{"t":"Nothing comes easy","s":143.31,"e":143.81},{"t":"Don't be a flower too eager to grow","s":145.1,"e":151.47},{"t":"And acting your age is","s":151.81,"e":153.75},{"t":"So overrated","s":153.75,"e":154.25},{"t":"Yeah slow down, you'll be fine","s":155.81,"e":156.31},{"t":"Cause you've still got the rest of your life","s":158.69,"e":185.61}]},{"sec":"CHORUS","lines":[{"t":"Cause living at 18","s":185.61,"e":186.11},{"t":"Nothing comes easy","s":187.49,"e":190.52},{"t":"Don't be a flower too eager to grow","s":190.52,"e":195.26},{"t":"And acting your age is","s":195.26,"e":195.76},{"t":"So overrated","s":198.14,"e":198.64},{"t":"Yeah slow down, you'll be fine","s":200.2,"e":200.7},{"t":"Cause you've still got the rest of your life","s":203.08,"e":203.58}]},{"sec":"OUTRO","lines":[{"t":"Yeah slow down, you'll be fine, cause you've still got the rest","s":208.01,"e":208.51},{"t":"Yeah slow down, you'll be fine, cause you've still got the rest","s":214.19,"e":220.71},{"t":"Yeah slow down, you'll be fine, cause you've still got the rest of your life","s":220.71,"e":221.21},{"t":"Yeah","s":228.53,"e":229.03}]}]}];
+const $=s=>document.getElementById(s);
+const inst=$('inst'),lead=$('lead'),lyr=$('lyr');
+const pad2=n=>String(n).padStart(2,'0'),fmt=t=>{t=Math.max(0,t|0);return (t/60|0)+':'+pad2(t%60)};
+let si=-1,L=[],SECS=[],guideOn=false,playing=false,lastKey='';
+
+/* song picker: cassette dropdown + small list under the TV */
+const menu=$('menu'),tape=$('tape');
+const openMenu=v=>{menu.hidden=!v;tape.setAttribute('aria-expanded',v);if(v){const c=menu.querySelector('[aria-current=true]')||menu.querySelector('button');c&&c.focus()}};
+tape.onclick=e=>{e.stopPropagation();openMenu(menu.hidden)};
+document.addEventListener('click',e=>{if(!menu.hidden&&!menu.contains(e.target))openMenu(false)});
+menu.addEventListener('keydown',e=>{const bs=[...menu.querySelectorAll('button')],k=bs.indexOf(document.activeElement);
+  if(e.key==='Escape'){openMenu(false);tape.focus()}else if(e.key==='ArrowDown'){e.preventDefault();e.stopPropagation();bs[Math.min(bs.length-1,k+1)].focus()}else if(e.key==='ArrowUp'){e.preventDefault();e.stopPropagation();bs[Math.max(0,k-1)].focus()}});
+D.forEach((s,i)=>{const pick=()=>{openMenu(false);load(i);go()};
+  const b=document.createElement('button');b.dataset.i=i;const n=document.createElement('b');n.textContent=pad2(s.n);const t=document.createElement('span');t.textContent=s.title;const d=document.createElement('em');d.textContent=fmt(s.dur);b.append(n,t,d);b.onclick=pick;menu.append(b);
+  const c=document.createElement('button');c.dataset.i=i;const cn=document.createElement('b');cn.textContent=pad2(s.n);c.append(cn,s.title);c.onclick=pick;$('songs').append(c)});
+function load(i){
+  si=(i+D.length)%D.length;const s=D[si];
+  pause();inst.src='audio/'+s.id+'-inst.mp3';lead.src='audio/'+s.id+'-lead.mp3';inst.load();lead.load();
+  L=[];SECS=[];const cnt={};
+  s.blocks.forEach(b=>{if(!b.lines.length)return;const base=b.sec.replace(/\s*\d+$/,'');cnt[base]=(cnt[base]||0)+1;
+    SECS.push({name:b.sec,ch:/CHORUS/.test(b.sec)&&!/PRE/.test(b.sec),label:cnt[base]>1&&!/\d$/.test(b.sec)?b.sec+' '+cnt[base]:b.sec,s:b.lines[0].s,from:L.length});
+    b.lines.forEach(l=>L.push({...l,sec:SECS.length-1}))});
+  $('tapeT').textContent=pad2(s.n)+'. '+s.title;document.querySelectorAll('#menu button,#songs button').forEach(b=>b.setAttribute('aria-current',+b.dataset.i===si?'true':'false'));
+  $('osdC').textContent='CH '+pad2(s.n);
+  $('chn').textContent='CH '+pad2(s.n);$('dial').style.setProperty('--r',(si*24-170)+'deg');
+  $('dur').textContent=fmt(s.dur);lastKey='';renderSync();render(0);
+}
+function osd(){const a=$('osdA');a.textContent=playing?'▶ PLAY':(si<0?'■ STOP':'❚❚ PAUSE');$('screen').classList.toggle('blue',!playing)}
+function go(){inst.play().then(()=>{lead.currentTime=inst.currentTime;lead.play().catch(()=>{});playing=true;osd();$('pick').classList.add('playing');$('play').textContent='❚❚';$('play').setAttribute('aria-label','Pause')}).catch(()=>{})}
+function pause(){inst.pause();lead.pause();playing=false;osd();$('pick').classList.remove('playing');$('play').textContent='▶';$('play').setAttribute('aria-label','Play')}
+function seek(t){t=Math.max(0,Math.min(D[si].dur-.2,t));inst.currentTime=t;lead.currentTime=t;render(t)}
+$('play').onclick=()=>{if(si<0)load(1);playing?pause():go()};
+$('bar').onclick=e=>{const r=$('bar').getBoundingClientRect();seek((e.clientX-r.left)/r.width*D[si].dur)};
+$('bar').onkeydown=e=>{if(e.key==='ArrowRight'){seek(inst.currentTime+5);e.preventDefault()}if(e.key==='ArrowLeft'){seek(inst.currentTime-5);e.preventDefault()}};
+const setGuide=v=>{guideOn=v;lead.muted=!v;$('guide').setAttribute('aria-pressed',v)};
+$('guide').onclick=()=>setGuide(!guideOn);setGuide(false);
+lead.volume=+$('gvol').value;$('gvol').oninput=()=>{lead.volume=+$('gvol').value;if(!guideOn)setGuide(true)};
+inst.addEventListener('ended',()=>{pause();load(si+1)});
+function nextChorus(){const t=inst.currentTime;const c=SECS.find(x=>x.ch&&x.s>t+2)||SECS.find(x=>x.ch);if(c){seek(Math.max(0,c.s-1.5));go()}}
+addEventListener('keydown',e=>{const tg=e.target;if(tg&&tg.closest&&(tg.tagName==='INPUT'||tg.tagName==='TEXTAREA'||tg.closest('#menu,#songs,#tape')))return;const k=e.key.toLowerCase();
+  if(k===' '){e.preventDefault();$('play').click()}else if(k==='arrowright')seek(inst.currentTime+5);else if(k==='arrowleft')seek(inst.currentTime-5);
+  else if(k==='g')setGuide(!guideOn);else if(k==='t'&&syncOn){e.preventDefault();tap()}});
+
+/* lyric screen */
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function dots(n){const d=el('div','dots');for(let i=0;i<4;i++){const x=el('i');if(i>=n)x.className='off';d.append(x)}return d}
+let curLn=null;
+function render(t){
+  if(si<0){if(lastKey!=='idle'){lastKey='idle';lyr.replaceChildren();const n=el('div','np');n.append(el('div','tagp','KARAOKE'),el('div','tagy','RADIO'),el('div','st','PICK A TAPE ▴'),el('div','by','THIS IS A BREAKUP ALBUM · CON THE ARTIST'));lyr.append(n)}return}
+  const s=D[si];let idx=-1;for(let i=0;i<L.length;i++){if(L[i].s<=t)idx=i;else break}
+  const nx=L[idx+1],cur=L[idx];let key,build;
+  if(idx<0&&(!nx||nx.s-t>4.5)){key='title';build=()=>{const n=el('div','np');n.append(el('div','tagp','NOW'),el('div','tagy','SINGING'),el('div','st',s.title),el('div','by','CON THE ARTIST'));if(nx&&playing)n.append(el('div','inst','♪ intro ♪'));return [n]}}
+  else if(idx<0||(cur&&t>cur.e+.4&&nx&&nx.s-t>1.1)){const gap=nx.s-t;
+    if(gap>4.5){key='inst'+idx;build=()=>[el('div','sec',SECS[nx.sec].label),el('div','inst','♪ instrumental ♪'),el('div','ln nx',nx.t)]}
+    else{const n=Math.min(4,Math.ceil(gap));key='cd'+idx+'-'+n;build=()=>{const out=[el('div','sec',SECS[nx.sec].label),dots(n),el('div','ln',nx.t)];if(nx.bv)out.push(el('div','bv',nx.bv));return out}}
+  }else if(cur&&(nx||t<cur.e+2.5)){key='l'+idx;build=()=>{const out=[el('div','sec',SECS[cur.sec].label)];curLn=el('div','ln',cur.t);out.push(curLn);if(cur.bv)out.push(el('div','bv',cur.bv));if(nx)out.push(el('div','ln nx',nx.t));return out}}
+  else{key='end';build=()=>{const n=el('div','np');n.append(el('div','inst','♪ outro ♪'),el('div','st',s.title),el('div','by','nice one. pick another song'));return [n]}}
+  if(key!==lastKey){lastKey=key;curLn=null;lyr.replaceChildren(...build())}
+  if(curLn&&cur){const p=Math.max(0,Math.min(1,(t-cur.s)/Math.max(.4,cur.e-cur.s)));curLn.style.setProperty('--p',(p*100).toFixed(1)+'%')}
+  $('fill').style.width=(t/s.dur*100).toFixed(2)+'%';$('cur').textContent=fmt(t);
+  $('osdB').textContent='SP 0:'+pad2((t/60)|0)+':'+pad2((t|0)%60);
+}
+function loop(){if(si>=0){const t=inst.currentTime;if(playing&&Math.abs(lead.currentTime-t)>.12&&!lead.seeking)lead.currentTime=t;render(t)}else render(0);snow();requestAnimationFrame(loop)}
+
+/* tv static */
+const cv=$('snow'),g=cv.getContext('2d');cv.width=160;cv.height=120;const im=g.createImageData(160,120);let fr=0;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function snow(){if(fr++%3||(still&&fr>3))return;const d=im.data;for(let i=0;i<d.length;i+=4){const v=Math.random()*255|0;d[i]=d[i+1]=d[i+2]=v;d[i+3]=255}g.putImageData(im,0,0)}
+
+/* timing tool (open with #sync) */
+let syncOn=location.hash==='#sync',stamps={};
+if(syncOn)$('sync').classList.add('on');
+function tap(){if(si<0)return;const id=D[si].id;const a=stamps[id]=stamps[id]||[];if(a.length<L.length){a.push(+inst.currentTime.toFixed(2));renderSync()}}
+function renderSync(){if(!syncOn||si<0)return;const id=D[si].id,a=stamps[id]||[];const ol=$('slist');ol.replaceChildren();
+  L.forEach((l,i)=>{const li=el('li',i===a.length?'cur':'',(a[i]!=null?a[i].toFixed(2)+'  ':'—  ')+l.t);ol.append(li)});$('sout').value=JSON.stringify(stamps)}
+$('tap').onclick=tap;$('syncReset').onclick=()=>{if(si>=0){stamps[D[si].id]=[];renderSync()}};
+$('copy').onclick=()=>{const v=$('sout').value;navigator.clipboard.writeText(v).then(()=>{$('copy').textContent='COPIED'},()=>{$('sout').select()})};
+
+render(0);osd();requestAnimationFrame(loop);
+/* embed mode for contheartist.com (?embed=1): keys forwarded from the page, height reported back */
+if(/[?&]embed=1\b/.test(location.search)){document.documentElement.classList.add('emb');
+  addEventListener('message',e=>{if(!/^https:\/\/([a-z0-9-]+\.)*contheartist\.com$/.test(e.origin))return;const d=e.data;if(!d||d.type!=='cta-key'||(d.rep&&d.down))return;dispatchEvent(new KeyboardEvent(d.down?'keydown':'keyup',{key:String(d.key||''),cancelable:true}))});
+  let lastH=0;const postH=()=>{const h=Math.ceil(document.querySelector('main').getBoundingClientRect().bottom+24);if(Math.abs(h-lastH)>1){lastH=h;parent.postMessage({type:'cta-height',h},'*')}};new ResizeObserver(postH).observe(document.body);setInterval(postH,1000)}
+}
+</script>
+</body>
+</html>
