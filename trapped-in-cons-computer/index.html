@@ -133,7 +133,7 @@ const MEDIA={
  h3:{file:'.secret_voice_note.wav',src:'',bpm:60,mel:[[79,1],[76,1],[72,1],[76,1],[79,2],[84,2]],ch:[[60,64,67],[55,59,62]]},
  h4:{file:'franks_drum_fill.wav',src:'',drums:1}
 };
-const PHOTO={p1:'03.14 - day one in the studio',p2:'Tour van, 3am',p3:'Mic check',p4:'The writing room wall',p5:'The fixed photo (was corrupted)'};
+const PHOTO={p1:'Dec 2025 - day one of THIS IS A BREAKUP ALBUM',p2:'Tour van, 3am',p3:'Mic check',p4:'The writing room wall',p5:'The fixed photo (was corrupted)'};
 const ART={f1:'Fan art #1 - by @fan_name',f2:'Fan art #2 - by @fan_name',f3:'Fan art #3 - by @fan_name',f4:'Fan art: the big one - by @fan_name'};
 const IMGSRC={};
 const TEXT={h1:'A note taped in the corner: "If you found this, you look closer than most people."',h2:'The clock freezes at 11:11. Make a wish.',h5:'Mom: "Be careful out there, drink some water, and text me when you get out. I\'m proud of you."'};
@@ -273,7 +273,7 @@ const sparkle=(X,Y,t,c)=>{const k=Math.floor(t/180)%4;g.fillStyle=c;g.fillRect(X
 let talkF=0,talkC=0,clockN=0,momTip=0,frankTip=0;
 const O=[];const add=(o)=>{O.push(Object.assign({solid:1,dir:'down'},o))};
 function hint(){
- if(!st.frag[0])return["Frank's in the MUSIC FOLDER, up the west hall. There's a vault in there.","Con locks it with a date. His mom keeps all the photos in the CAMERA ROLL. Put two and two together."];
+ if(!st.frag[0])return["Frank's in the MUSIC FOLDER, up the west hall. There's a vault in there.","Con locks it with the month and year he started the album. His mom keeps all the photos in the CAMERA ROLL. Put two and two together."];
  if(!st.frag[1])return["Con's mom is in the CAMERA ROLL, east hall. She's been trying to fix a broken photo.","She can't see a thing without her reading glasses. Stuff ends up in the RECYCLE BIN around here..."];
  if(!st.frag[2])return["Frank lost his drumsticks in MAZE.EXE, south-east. It's pitch black in there.","Go slow, hug the walls, check the dead ends."];
  if(!st.frag[3])return["There's a robot in the RECYCLE BIN guarding a deleted demo.","It asks album questions. Know your tracklist."];
@@ -287,7 +287,7 @@ add({x:7,y:5,npc:'frank',name:'FRANK',draw(X,Y,t){person(X,Y,this.dir,(talkF>=5&
  if(talkF>=5&&!st.found.h4){say('FRANK',["Okay okay, you're persistent. Here's a little something.","*drum fill*"],()=>{find('h4');show('h4')});return}
  if(!st.q.metFrank){st.q.metFrank=1;save();say('FRANK',["Yo! Frank, drummer. Welcome to the music folder.","Bad news: I lost my drumsticks somewhere in MAZE.EXE.","Find them and I'll give you a password piece. Deal?"]);return}
  if(st.q.sticks&&!st.q.sticksGiven){st.q.sticksGiven=1;save();say('FRANK',["MY STICKS! You're a lifesaver.","A deal's a deal."],()=>frag(2));return}
- const tips=["That vault behind me? Con set the code himself. Four digits.","He said it's the day he started the album. Month, then day.","Those cassettes on the floor? Play 'em. Unreleased stuff."];
+ const tips=["That vault behind me? Con set the code himself. Four digits.","He said it's when he started the album. Month, then year. Four digits.","Those cassettes on the floor? Play 'em. Unreleased stuff."];
  say('FRANK',st.q.sticksGiven?[tips[frankTip++%3]]:["Still no sticks? MAZE.EXE, south-east of the desktop. It's dark, man.",tips[frankTip++%3]])}});
 add({x:36,y:5,npc:'mom',name:"CON'S MOM",draw(X,Y,t){person(X,Y,this.dir,0,PAL.mom)},act(){
  if(!st.q.metMom){st.q.metMom=1;save();say("CON'S MOM",["Oh! Hello sweetheart. You're stuck in here too?","I'm Con's mom. I came in to organize his photos and, well, here we are.","One of them is completely broken. I could fix it, but I can't find my reading glasses.","I think they got thrown out. Could you look in the RECYCLE BIN for me?"]);return}
@@ -319,7 +319,7 @@ cass(3,3,'m1');cass(11,3,'m2');cass(3,9,'m3');cass(11,9,'m4');
 add({x:7,y:2,draw(X,Y){g.fillStyle='#6a7290';g.fillRect(X+1,Y+1,14,14);g.fillStyle='#9aa2c8';g.fillRect(X+2,Y+2,12,12);g.fillStyle=st.q.vault?'#52ff8f':'#2a2f4a';g.fillRect(X+5,Y+5,6,6);g.fillStyle='#fff';g.fillRect(X+7,Y+7,2,2)},act(){
  if(st.q.vault){say('',['The vault is open. untitled_FINAL_v7.wav is inside.'],()=>show('m5'));return}
  say('VAULT',['A heavy vault. A keypad blinks: ENTER 4-DIGIT CODE.'],()=>ask('VAULT','Enter the code:',v=>{const d=v.replace(/\D/g,'');
-  if(d==='0314'){st.q.vault=1;save();sfx('win');say('VAULT',['*clunk* ACCESS GRANTED.'],()=>{find('m5');show('m5');frag(0)})}else{sfx('bad');glitch();say('VAULT',['ACCESS DENIED.'])}}))}});
+  if(d==='1225'){st.q.vault=1;save();sfx('win');say('VAULT',['*clunk* ACCESS GRANTED.'],()=>{find('m5');show('m5');frag(0)})}else{sfx('bad');glitch();say('VAULT',['ACCESS DENIED.'])}}))}});
 /* camera roll */
 const frame=(x,id)=>add({x,y:1,draw(X,Y){g.fillStyle='#c98a4a';g.fillRect(X+1,Y+2,14,12);g.fillStyle=['#ff2a6d','#2ad4ff','#ffe45c','#52ff8f'][x%4];g.fillRect(X+3,Y+4,10,8);g.fillStyle='#fff8';g.fillRect(X+4,Y+5,3,3)},act(){find(id);show(id)}});
 frame(33,'p1');frame(36,'p3');frame(39,'p4');
