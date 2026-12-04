@@ -248,7 +248,8 @@ const TRACKS=[
  {id:'a-punk',file:'audio/punkrocker_jam.mp3',name:'punkrocker_jam.wav',title:'punkrocker (jam)',where:'yes'}
 ];
 const JUNK=[
- {id:'my-pc',name:'My Computer',x:3,y:76,kind:'pc'},
+ {id:'my-pc',name:'CONputer',x:3,y:76,kind:'pc'},
+ {id:'v-intro',name:'intro_2026.mp4',x:13,y:86,kind:'vid'},
  {id:'tdl',name:'todo.txt',x:37,y:9,kind:'txt'}
 ];
 
@@ -264,6 +265,7 @@ const ico={
  warn:`<svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 3l16 29H2z" fill="#ffd23a" stroke="#7a5a00"/><rect x="16.5" y="12" width="3" height="11" fill="#111"/><rect x="16.5" y="26" width="3" height="3" fill="#111"/></svg>`,
  info:`<svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" fill="#2f6fe0" stroke="#123c8a"/><rect x="16" y="15" width="4" height="12" fill="#fff"/><circle cx="18" cy="10" r="2.4" fill="#fff"/></svg>`
 };
+ico.vid=`<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="8" width="32" height="24" rx="2" fill="#222" stroke="#555"/><g fill="#fff"><rect x="6" y="10" width="3" height="3"/><rect x="6" y="16" width="3" height="3"/><rect x="6" y="22" width="3" height="3"/><rect x="6" y="27" width="3" height="3"/><rect x="31" y="10" width="3" height="3"/><rect x="31" y="16" width="3" height="3"/><rect x="31" y="22" width="3" height="3"/><rect x="31" y="27" width="3" height="3"/></g><path d="M17 14l9 6-9 6z" fill="#3fb52e"/></svg>`;
 ico.img=`<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="6" width="32" height="28" fill="#fff" stroke="#555"/><rect x="7" y="9" width="26" height="19" fill="#7ec3f2"/><circle cx="26" cy="14" r="3" fill="#ffe066"/><path d="M7 28l8-9 6 6 4-4 8 7z" fill="#3c9a2c"/></svg>`;
 const extIcon=t=>/\.(wav|mp3)$/.test(t)?ico.wav:ico.txt;
 
@@ -354,13 +356,20 @@ function openTrack(a){
 function openItem(id){
   const ph=PHOTOS.find(p=>p.id===id);if(ph)return openPhoto(ph);
   const tr=TRACKS.find(a=>a.id===id);if(tr)return openTrack(tr);
+  if(id==='v-intro'){
+    if(cur)cur.audio.pause();
+    const k='vid-intro';const w=makeWin(k,'Media Player - intro_2026.mp4',ico.vid,`<div class="mp"><div class="mp-screen" style="padding:0;line-height:0"><video src="video/intro_2026.mp4" controls playsinline preload="metadata" style="width:100%;max-height:52vh;background:#000;display:block"></video></div><div class="mp-status">Intro 2026 · SORRWHY</div></div>`,{menu:1});
+    w.classList.add('classic');w.style.width='min(560px,94vw)';
+    w.querySelector('[data-a=x]').addEventListener('click',()=>{const v=w.querySelector('video');if(v)v.pause()},true);
+    return;
+  }
   const f=FOLDERS.find(x=>x.id===id);if(f)return openFolder(f);
   const key='j-'+id;
   if(id==='bin'){const w=makeWin(key,'Recycle Bin',ico.bin,`<div class="files"><p style="grid-column:1/-1;margin:6px;color:#555">Empty. Just like the wallet in "MONEY (on my mind)".</p></div><p class="status">0 objects</p>`,{menu:1});return}
   if(id==='new4'){makeWin(key,'New Folder (4)',ico.fold,`<div class="files"><p style="grid-column:1/-1;margin:6px;color:#555">Nothing in here. Folders 1 to 3 are empty too.</p></div><p class="status">0 objects</p>`,{menu:1});return}
   if(id==='demo'){const w=makeWin(key,'Media Player',ico.wav,`<div class="err">${ico.warn}<div><b>demo_FINAL_v7_REAL.wav</b><br>This file is still being mixed. Check back after v8_REAL_FINAL_ACTUALLY.</div></div>${btnRow([['ok','OK',1]])}`,{small:1});wire(w,{ok:()=>closeWin(key)});return}
   if(id==='tdl'){makeWin(key,'todo.txt - Notepad',ico.txt,`<div class="paper">1. finish album ✔<br>2. tour Canada ✔<br>3. tour UK ✔<br>4. build another skateboard<br>5. meet Snoop Dogg<br>6. clean desktop (never)</div>`,{menu:1});return}
-  if(id==='my-pc'){const all=FOLDERS.reduce((a,f)=>a+f.facts.length,0);makeWin(key,'My Computer',ico.pc,`<div class="paper"><h2>CON-PC</h2>User: CON&nbsp;THE&nbsp;ARTIST<br>Origin: South Africa<br>Location: Toronto, ON<br>Fun facts installed: ${all}<br>Folders: ${FOLDERS.length}<br>Free space: 0 KB (it's all demos)</div>`,{menu:1});return}
+  if(id==='my-pc'){const all=FOLDERS.reduce((a,f)=>a+f.facts.length,0);makeWin(key,'CONputer',ico.pc,`<div class="paper"><h2>Hi, I'm the CONputer.</h2><p>You can call me iCON.</p>User: CON&nbsp;THE&nbsp;ARTIST<br>Origin: South Africa<br>Location: Toronto, ON<br>Fun facts installed: ${all}<br>Folders: ${FOLDERS.length}<br>Free space: 0 KB (it's all demos)</div>`,{menu:1});return}
 }
 /* junk files that clutter every folder */
 const JUNKFILES=[
@@ -411,7 +420,7 @@ function randomFact(){
 $('#start').addEventListener('click',randomFact);
 
 /* boot clutter: a stray error + a welcome */
-const hi=makeWin('hi','Welcome to CON-PC',ico.info,`<div class="err">${ico.info}<div><b>Welcome to CON-PC.</b><br>Sorry about the mess. Dig through the folders for fun facts about CON&nbsp;THE&nbsp;ARTIST, or hit <b>start</b> for a random one.</div></div>${btnRow([['go','Open Origin Story',1],['rnd','Random fact']])}`,{small:1});
+const hi=makeWin('hi','Welcome to the CONputer',ico.info,`<div class="err">${ico.info}<div><b>Welcome to the CONputer.</b><br>Sorry about the mess. Dig through the folders for fun facts about CON&nbsp;THE&nbsp;ARTIST, or hit <b>start</b> for a random one.</div></div>${btnRow([['go','Open Origin Story',1],['rnd','Random fact']])}`,{small:1});
 wire(hi,{go:()=>{closeWin('hi');openFolder(FOLDERS[0])},rnd:()=>{closeWin('hi');randomFact()}});
 
 /* when embedded on the website, ask the page to scroll the desktop fully into view on first click */
