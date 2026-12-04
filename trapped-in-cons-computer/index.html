@@ -40,8 +40,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 #hud{position:absolute;left:40px;right:40px;top:6px;height:26px;display:flex;align-items:center;gap:8px;font-size:20px}
 #area{color:var(--yl);font:11px 'Press Start 2P',monospace}
 #cnt{margin-left:auto;color:var(--cy)}
-#hud button{background:#0b1250;border:1px solid #3a4cc0;border-radius:3px;color:var(--cy);font-size:17px;padding:0 6px;line-height:20px}
-#hud #snd.off{color:#8f9cdc}
+#hud button{font-size:18px}
+.sndbtn{display:inline-flex;align-items:center;gap:6px;background:var(--yl);color:#1a0630;border:2px solid #fff;border-radius:6px;padding:0 10px;line-height:22px;font-weight:700;cursor:pointer;animation:sp 1.2s ease-in-out 3}
+.sndbtn svg{width:18px;height:18px;flex:none}
+.sndbtn.off{background:#ff2a6d;color:#fff}
+.ctl .sndbtn{background:var(--yl)!important;color:#1a0630!important;border-color:#fff!important}
+.ctl .sndbtn.off{background:#ff2a6d!important;color:#fff!important}
+.ctl .sndbtn svg{width:22px;height:22px}
+@keyframes sp{50%{transform:scale(1.12)}}
 #np{color:#8f9cdc;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px}
 #frags{display:flex;gap:4px}
 #frags span{min-width:40px;text-align:center;border:1px solid #3a4cc0;border-radius:3px;padding:0 4px;color:#46508f}
@@ -85,13 +91,13 @@ button.row:hover{border-color:var(--cy)}
   <p>You got pulled inside <span class="nb">CON THE ARTIST</span>'s computer. Walk around, talk to people, find the 4 password pieces and escape. All 20 secrets unlock the true ending.</p>
  </div>
  <div id="wrap"><div id="stage"><div class="bezel"><div id="screen">
-  <div id="hud"><span id="area">DESKTOP</span><button id="snd" aria-label="Sound on or off">SOUND ON</button><button id="nxt" aria-label="Next song">&#9654;&#9654;</button><span id="np"></span><div id="frags"><span>1</span><span>2</span><span>3</span><span>4</span></div><span id="cnt">secrets 0/20</span></div>
+  <div id="hud"><span id="area">DESKTOP</span><button id="snd" class="sndbtn" aria-label="Sound on or off">SOUND ON</button><span id="np"></span><div id="frags"><span>1</span><span>2</span><span>3</span><span>4</span></div><span id="cnt">secrets 0/20</span></div>
   <canvas id="cv" width="240" height="160"></canvas>
   <div id="banner"></div><div id="toast"></div>
   <div id="dlg" class="hidden"><span id="dn"></span><div id="dt"></div><form id="df" class="hidden"><input id="di" autocomplete="off" aria-label="Your answer"><button class="ok">OK</button><span class="er" id="de"></span></form><span class="more" id="dm">&#9660;</span></div>
   <div class="ov hidden" id="bag"></div>
   <div class="ov hidden" id="view"></div>
-  <div class="ov" id="boot"><div class="bt" id="bt"></div><button class="btn hidden" id="wake">[ WAKE UP ]</button></div>
+  <div class="ov" id="boot"><div class="bt" id="bt"></div><button class="btn hidden" id="wake">[ WAKE UP ]</button><button id="sndBoot" class="sndbtn" aria-label="Sound on or off" style="font-size:22px;padding:6px 16px">SOUND ON</button><div class="mut" style="font-size:18px">This game has music. Tap SOUND to turn it off.</div></div>
   <div class="ov hidden" id="end"></div>
   <div class="ov hidden" id="pick"><h2>WHO ARE YOU?</h2><div class="picks" id="picks"></div><div class="mut">Arrow keys to choose, A to confirm. Or just tap one.</div></div>
  </div></div></div></div>
@@ -109,10 +115,11 @@ button.row:hover{border-color:var(--cy)}
 </style>
  <div class="ctl">
   <div class="dp"><span></span><button data-dir="up" aria-label="Up">&#9650;</button><span></span><button data-dir="left" aria-label="Left">&#9664;</button><span></span><button data-dir="right" aria-label="Right">&#9654;</button><span></span><button data-dir="down" aria-label="Down">&#9660;</button><span></span></div>
+  <button id="sndBig" class="sndbtn" aria-label="Sound on or off" style="font:14px 'Press Start 2P',monospace;padding:14px 18px;border-radius:10px">SOUND ON</button>
   <div class="ab"><button id="bBag">BAG</button><button id="bB">B</button><button id="bA">A</button></div>
  </div>
  <div class="note">
-  Keyboard: arrow keys to walk, A = A button (talk, look, next), B = B button (close), I = bag, M = sound on/off, N = next song.<br>
+  Keyboard: arrow keys to walk, A = A button (talk, look, next), B = B button (close), I = bag, M = sound on/off.<br>
   <span class="mut">Sample content: placeholder snippets, photos and fan art until Con's real files are added.</span><br>
   <button id="reset">Reset progress</button>
  </div>
@@ -176,12 +183,14 @@ function play(id){stopAll();const m=MEDIA[id];if(!m||!st.sound)return;
  stopCur=()=>{try{out.gain.setValueAtTime(0,c.currentTime);out.disconnect()}catch(e){}}}
 
 /* ================= 8-bit album playlist ================= */
-const ALBUM=[['somethingbeautiful','SOMETHING BEAUTIFUL'],['sorrwhy','SORRWHY?'],['deleteyou','DELETE YOU.'],['wyg',"WHERE'S YOUR GIRLFRIEND"],['rym','READ YOUR MIND'],['socold','SO COLD'],['thisisthesound','THIS IS THE SOUND'],['dirtylaundry','DIRTY LAUNDRY'],['dogcatcher','DOG CATCHER'],['onlyyou','ONLY YOU'],['hmd','HAND ME DOWN'],['crazy','CRAZY'],['thelastsong','THE LAST SONG'],['spidersong','SPIDER SONG'],['royl','REST OF YOUR LIFE']];
-const bgm=new Audio();bgm.preload='none';let ti=Math.floor(Math.random()*ALBUM.length),bgmOn=false;const BV=.32;bgm.volume=BV;
+const ALBUM_ALL=[['somethingbeautiful','SOMETHING BEAUTIFUL'],['sorrwhy','SORRWHY?'],['deleteyou','DELETE YOU.'],['wyg',"WHERE'S YOUR GIRLFRIEND"],['rym','READ YOUR MIND'],['socold','SO COLD'],['thisisthesound','THIS IS THE SOUND'],['dirtylaundry','DIRTY LAUNDRY'],['dogcatcher','DOG CATCHER'],['onlyyou','ONLY YOU'],['hmd','HAND ME DOWN'],['crazy','CRAZY'],['thelastsong','THE LAST SONG'],['spidersong','SPIDER SONG'],['royl','REST OF YOUR LIFE']];
+const bgm=new Audio();bgm.preload='none';const ALBUM=[['wyg',"WHERE'S YOUR GIRLFRIEND"]];let ti=0,bgmOn=false;const BV=.32;bgm.volume=BV;
 function track(i,announce){ti=(i+ALBUM.length)%ALBUM.length;bgm.src='music/'+ALBUM[ti][0]+'.mp3';$('#np').textContent='\u266A '+ALBUM[ti][1];if(st.sound){bgm.play().catch(()=>{});if(announce)toast('\u266A 8-bit: '+ALBUM[ti][1])}}
 bgm.addEventListener('ended',()=>track(ti+1,true));
 function startBgm(){if(bgmOn)return;bgmOn=true;track(ti,true)}
-function setSound(on){st.sound=on;save();const b=$('#snd');b.textContent=on?'SOUND ON':'SOUND OFF';b.classList.toggle('off',!on);if(on){if(bgmOn)bgm.play().catch(()=>{});else startBgm()}else{bgm.pause();stopAll()}}
+const SPK_ON='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M15 8.5a5 5 0 0 1 0 7M17.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',SPK_OFF='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+function sndLabel(){document.querySelectorAll('.sndbtn').forEach(b=>{b.innerHTML=(st.sound?SPK_ON:SPK_OFF)+'<span>SOUND '+(st.sound?'ON':'OFF')+'</span>';b.classList.toggle('off',!st.sound)})}
+function setSound(on){st.sound=on;save();sndLabel();if(on){if(bgmOn)bgm.play().catch(()=>{});else startBgm()}else{bgm.pause();stopAll()}}
 const duck=on=>{bgm.volume=on?.06:BV};
 /* ================= placeholder images ================= */
 function ph(id,w=460,h=300){if(IMGSRC[id])return IMGSRC[id];let s=0;for(const ch of id)s=s*31+ch.charCodeAt(0);const r=()=>(s=(s*9301+49297)%233280)/233280;
@@ -426,8 +435,8 @@ function wake(){ac();sfx('frag');if(st.sound)startBgm();$('#boot').classList.add
 function intro(){
  if(!returning)setTimeout(()=>say('',['...ugh. Where am I?','Everything is pixels. Is this... the inside of a computer?','Someone is standing over there. Walk up and press A to talk.']),400)}
 $('#wake').onclick=wake;
-$('#snd').onclick=()=>{ac();setSound(!st.sound)};$('#nxt').onclick=()=>{ac();bgmOn=true;track(ti+1,true)};
-if(st.sound===undefined)st.sound=true;{const b=$('#snd');b.textContent=st.sound?'SOUND ON':'SOUND OFF';b.classList.toggle('off',!st.sound)}
+document.querySelectorAll('.sndbtn').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();ac();setSound(!st.sound)}));
+if(st.sound===undefined)st.sound=true;sndLabel();
 const msgs=['SYSTEM: still looking for you...','SYSTEM: unauthorized fan detected.','SYSTEM: please stop touching the files.'];let mi=0;
 setInterval(()=>{if(busy())return;glitch();if(Math.random()<.5)toast(msgs[mi++%3])},45000);
 let rs=false;$('#reset').onclick=e=>{if(!rs){rs=true;e.target.textContent='Tap again to confirm reset';setTimeout(()=>{rs=false;e.target.textContent='Reset progress'},3000);return}
