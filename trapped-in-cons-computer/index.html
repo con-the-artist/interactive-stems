@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trapped in Con's Computer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful, eerie, retro handheld RPG
+   IDEA: the 1980s computer ad photo: a lone CRT in a neon grid room, and you are inside its screen
+   PICTURE: the monitor, with a walkable pixel world on its screen
+   COLOUR and TYPE: electric blue, rainbow ceiling grid, magenta/cyan/yellow accents; Press Start 2P + VT323
+   LAYOUT: small title, monitor stage scaled to fit, game pad under it */
+:root{color-scheme:dark;--bg:#0b1250;--ink:#e8ecff;--cy:#5ff3ff;--mg:#ff4fd8;--yl:#ffe45c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.3 'VT323',monospace;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.scene{position:relative;overflow:hidden;padding:28px max(3vw,10px) 36px;background:linear-gradient(#0a0f3e 0%,#1b2aa0 55%,#0c1460 100%)}
+.ceil,.floor{position:absolute;left:-40%;right:-40%;pointer-events:none}
+.ceil{top:0;height:46%;transform:perspective(380px) rotateX(-62deg);transform-origin:top;background:linear-gradient(90deg,#ff2a6d,#ff7b2a,#ffe45c,#52ff8f,#2ad4ff,#7b5cff,#ff2a6d);-webkit-mask:repeating-linear-gradient(0deg,#000 0 2px,transparent 2px 34px),repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 34px);mask:repeating-linear-gradient(0deg,#000 0 2px,transparent 2px 34px),repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 34px)}
+.floor{bottom:0;height:40%;transform:perspective(380px) rotateX(62deg);transform-origin:bottom;opacity:.7;background:linear-gradient(#5d7bff,#a9c0ff);-webkit-mask:repeating-linear-gradient(0deg,#000 0 2px,transparent 2px 34px),repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 34px);mask:repeating-linear-gradient(0deg,#000 0 2px,transparent 2px 34px),repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 34px)}
+.head{position:relative;text-align:center;margin:0 auto 18px;max-width:900px;background:#0a0f3ee0;border:2px solid #3a4cc0;border-radius:10px;padding:14px 18px}
+.head h1{font:clamp(15px,2.6vw,26px)/1.4 'Press Start 2P',monospace;margin:0;color:#fff;text-shadow:3px 3px 0 #ff2a6d;text-wrap:balance}
+.head p{margin:8px 0 0;color:#c9d4ff}
+.nb{white-space:nowrap}
+#wrap{position:relative;max-width:960px;margin:0 auto}
+#stage{position:absolute;top:0;left:0;width:960px;height:640px;transform-origin:top left}
+.bezel{position:absolute;left:50px;top:6px;width:860px;height:600px;border-radius:22px;background:linear-gradient(160deg,#6f7fd0,#2c3684 60%,#1d2466);box-shadow:inset 0 2px 0 #a8b6ff,inset 0 -6px 0 #151a4d,0 30px 50px #0008}
+#screen{position:absolute;left:30px;top:30px;width:800px;height:540px;border-radius:10px;overflow:hidden;background:#020414;box-shadow:inset 0 0 40px #000c}
+#screen::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:99;background:repeating-linear-gradient(0deg,#0003 0 1px,transparent 1px 3px)}
+#screen.glitch{animation:gl .45s steps(2) 1}
+@keyframes gl{0%{transform:none}25%{transform:translate(-6px,2px);filter:hue-rotate(90deg) saturate(3)}50%{transform:translate(5px,-3px);filter:invert(1)}75%{transform:translate(-2px,1px);filter:hue-rotate(-90deg)}100%{transform:none;filter:none}}
+#cv{position:absolute;left:40px;top:36px;width:720px;height:480px;image-rendering:pixelated;image-rendering:crisp-edges}
+#hud{position:absolute;left:40px;right:40px;top:6px;height:26px;display:flex;align-items:center;gap:10px;font-size:20px}
+#area{color:var(--yl);font:11px 'Press Start 2P',monospace}
+#cnt{margin-left:auto;color:var(--cy)}
+#frags{display:flex;gap:4px}
+#frags span{min-width:46px;text-align:center;border:1px solid #3a4cc0;border-radius:3px;padding:0 4px;color:#46508f}
+#frags span.on{color:var(--yl);border-color:var(--yl)}
+#banner{position:absolute;left:50%;top:60px;transform:translate(-50%,-120px);transition:transform .35s;background:#020414e6;border:2px solid var(--cy);padding:10px 18px;font:14px 'Press Start 2P',monospace;color:var(--cy);white-space:nowrap;z-index:20}
+#banner.show{transform:translate(-50%,0)}
+#toast{position:absolute;left:50%;top:44px;transform:translate(-50%,-120px);transition:transform .35s;z-index:30;background:#1a0630;border:2px solid var(--yl);color:var(--yl);padding:6px 14px;border-radius:4px;white-space:nowrap}
+#toast.show{transform:translate(-50%,0)}
+#dlg{position:absolute;left:50px;right:50px;bottom:34px;min-height:118px;background:#f4f6ff;color:#0b1250;border:4px solid #0b1250;box-shadow:0 0 0 3px #f4f6ff,6px 6px 0 3px #0008;border-radius:6px;padding:10px 16px 12px;font-size:26px;line-height:1.15;z-index:25}
+#dn{position:absolute;top:-22px;left:12px;background:var(--mg);color:#fff;font:11px 'Press Start 2P',monospace;padding:5px 8px;border-radius:3px}
+#dlg .more{position:absolute;right:12px;bottom:6px;animation:bl .6s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+#dlg form{display:flex;gap:8px;margin-top:8px;align-items:center}
+#dlg input{font:inherit;font-size:24px;border:2px solid #0b1250;border-radius:4px;padding:2px 8px;width:220px;background:#fff;color:#0b1250}
+#dlg .ok{background:#0b1250;color:#fff;border:0;border-radius:4px;padding:4px 14px;min-height:40px}
+#dlg .er{color:#c0143c;font-size:20px}
+.ov{position:absolute;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#020414f2;text-align:center;padding:24px}
+.ov h2{font:18px/1.5 'Press Start 2P',monospace;margin:0;color:var(--cy);text-shadow:3px 3px 0 #ff2a6d}
+.ov .bt{font-size:23px;color:#7dffb0;white-space:pre-line;text-align:left;min-height:160px;width:540px}
+.btn{background:var(--cy);color:#05102a;border:0;border-radius:4px;padding:8px 16px;min-height:42px;text-decoration:none}
+.list{width:620px;max-height:400px;overflow:auto;text-align:left;columns:2;column-gap:20px}
+.list h3{font:10px 'Press Start 2P',monospace;color:var(--mg);margin:10px 0 4px;break-after:avoid}
+.row{display:flex;justify-content:space-between;width:100%;text-align:left;background:#0b1250;border:1px solid #2f3b8f;border-radius:4px;padding:3px 8px;margin:0 0 4px;break-inside:avoid}
+button.row:hover{border-color:var(--cy)}
+.mut{color:#8f9cdc}
+#view img{width:460px;max-width:100%;border-radius:4px;border:2px solid #fff}
+.bars{display:flex;gap:4px;height:50px;width:300px;align-items:flex-end}
+.bars i{flex:1;background:var(--mg);animation:bb .6s ease-in-out infinite alternate}
+.bars i:nth-child(2n){animation-delay:.2s;background:var(--cy)}.bars i:nth-child(3n){animation-delay:.4s;background:var(--yl)}
+@keyframes bb{from{height:15%}to{height:100%}}
+.picks{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.picks button{background:#0b1250;border:3px solid #2f3b8f;border-radius:8px;padding:10px}
+.picks button.on{border-color:var(--yl);box-shadow:0 0 0 3px #ffe45c55}
+.picks canvas{display:block;width:112px;height:112px;image-rendering:pixelated}
+.hidden{display:none!important}
+</style>
+<section class="scene">
+ <div class="ceil"></div><div class="floor"></div>
+ <div class="head">
+  <h1>Trapped in Con's Computer</h1>
+  <p>You got pulled inside <span class="nb">CON THE ARTIST</span>'s computer. Walk around, talk to people, find the 4 password pieces and escape. All 20 secrets unlock the true ending.</p>
+ </div>
+ <div id="wrap"><div id="stage"><div class="bezel"><div id="screen">
+  <div id="hud"><span id="area">DESKTOP</span><div id="frags"><span>1</span><span>2</span><span>3</span><span>4</span></div><span id="cnt">secrets 0/20</span></div>
+  <canvas id="cv" width="240" height="160"></canvas>
+  <div id="banner"></div><div id="toast"></div>
+  <div id="dlg" class="hidden"><span id="dn"></span><div id="dt"></div><form id="df" class="hidden"><input id="di" autocomplete="off" aria-label="Your answer"><button class="ok">OK</button><span class="er" id="de"></span></form><span class="more" id="dm">&#9660;</span></div>
+  <div class="ov hidden" id="bag"></div>
+  <div class="ov hidden" id="view"></div>
+  <div class="ov" id="boot"><div class="bt" id="bt"></div><button class="btn hidden" id="wake">[ WAKE UP ]</button></div>
+  <div class="ov hidden" id="end"></div>
+  <div class="ov hidden" id="pick"><h2>WHO ARE YOU?</h2><div class="picks" id="picks"></div><div class="mut">Arrow keys to choose, A to confirm. Or just tap one.</div></div>
+ </div></div></div></div>
+<style>
+.ctl{position:relative;max-width:900px;margin:18px auto 0;display:flex;justify-content:center;align-items:center;gap:clamp(24px,8vw,90px)}
+.dp{display:grid;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(3,56px);gap:4px}
+.ctl button{background:#1d2b9a;border:2px solid #8ea2ff;border-radius:8px;touch-action:none;user-select:none;-webkit-user-select:none;font-size:22px;box-shadow:0 4px 0 #0b1250}
+.ctl button:active{transform:translateY(3px);box-shadow:none}
+.ab{display:flex;gap:12px;align-items:center}
+.ab button{width:66px;height:66px;border-radius:50%;font:14px 'Press Start 2P',monospace}
+#bA{background:#ff2a6d}#bB{background:#7b5cff}
+#bBag{border-radius:8px!important;width:auto!important;height:44px!important;padding:0 12px;font-size:10px!important}
+.note{position:relative;max-width:900px;margin:16px auto 0;text-align:center;color:#c9d4ff;font-size:18px}
+.note button{background:#0006;border:1px solid #8ea2ff;border-radius:6px;padding:6px 12px;min-height:40px;margin-top:8px}
+</style>
+ <div class="ctl">
+  <div class="dp"><span></span><button data-dir="up" aria-label="Up">&#9650;</button><span></span><button data-dir="left" aria-label="Left">&#9664;</button><span></span><button data-dir="right" aria-label="Right">&#9654;</button><span></span><button data-dir="down" aria-label="Down">&#9660;</button><span></span></div>
+  <div class="ab"><button id="bBag">BAG</button><button id="bB">B</button><button id="bA">A</button></div>
+ </div>
+ <div class="note">
+  Keyboard: arrow keys to walk, A = A button (talk, look, next), B = B button (close), I = bag.<br>
+  <span class="mut">Sample content: placeholder snippets, photos and fan art until Con's real files are added.</span><br>
+  <button id="reset">Reset progress</button>
+ </div>
+</section>
+
+<script>
+{
+const $=s=>document.querySelector(s),scr=$('#screen'),cv=$('#cv');let g=cv.getContext('2d');g.imageSmoothingEnabled=false;
+
+/* ================= CONTENT (swap src for real files later) ================= */
+const MEDIA={
+ m1:{file:'snippet_01.wav',src:'',bpm:84,mel:[[69,1],[72,1],[76,2],[74,1],[72,1],[69,2],[67,1],[69,1],[72,2]],ch:[[57,60,64],[53,57,60],[55,59,62]]},
+ m2:{file:'voice_memo_melody.wav',src:'',bpm:96,mel:[[64,.5],[67,.5],[71,1],[69,.5],[67,.5],[64,1],[62,1],[64,2],[67,1],[66,1],[64,2]],ch:[[52,55,59],[48,52,55],[50,54,57]]},
+ m3:{file:'piano_sketch.wav',src:'',bpm:72,mel:[[72,1],[71,1],[67,1],[64,1],[65,2],[67,2],[69,1],[67,1],[64,2]],ch:[[48,52,55],[53,57,60],[57,60,64]]},
+ m4:{file:'hook_that_got_away.wav',src:'',bpm:108,mel:[[74,.5],[74,.5],[72,.5],[69,1],[69,.5],[72,1],[74,1],[77,1.5],[76,.5],[74,2],[72,1],[69,2]],ch:[[50,53,57],[46,50,53],[48,52,55],[45,48,52]]},
+ m5:{file:'untitled_FINAL_v7.wav',src:'',bpm:78,mel:[[76,1.5],[74,.5],[72,1],[71,1],[72,2],[67,2],[69,1],[71,1],[72,1],[74,1],[76,3]],ch:[[48,52,55],[52,55,59],[53,57,60]]},
+ d1:{file:'demo_nobody_heard.wav',src:'',bpm:90,mel:[[62,1],[65,1],[69,1],[67,1],[65,2],[62,2],[60,1],[62,1],[65,1],[64,1],[62,3]],ch:[[50,53,57],[46,50,53],[43,46,50]]},
+ h3:{file:'.secret_voice_note.wav',src:'',bpm:60,mel:[[79,1],[76,1],[72,1],[76,1],[79,2],[84,2]],ch:[[60,64,67],[55,59,62]]},
+ h4:{file:'franks_drum_fill.wav',src:'',drums:1}
+};
+const PHOTO={p1:'03.14 - day one in the studio',p2:'Tour van, 3am',p3:'Mic check',p4:'The writing room wall',p5:'The fixed photo (was corrupted)'};
+const ART={f1:'Fan art #1 - by @fan_name',f2:'Fan art #2 - by @fan_name',f3:'Fan art #3 - by @fan_name',f4:'Fan art: the big one - by @fan_name'};
+const IMGSRC={};
+const TEXT={h1:'A note taped in the corner: "If you found this, you look closer than most people."',h2:'The clock freezes at 11:11. Make a wish.',h5:'Mom: "Be careful out there, drink some water, and text me when you get out. I\'m proud of you."'};
+const SEC=[['m1','Music','Snippet 01'],['m2','Music','Voice memo melody'],['m3','Music','Piano sketch'],['m4','Music','The hook that got away'],['m5','Music','untitled_FINAL_v7 (vault)'],
+ ['p1','Camera roll','Day one in the studio'],['p2','Camera roll','Tour van, 3am'],['p3','Camera roll','Mic check'],['p4','Camera roll','Writing room wall'],['p5','Camera roll','The fixed photo'],
+ ['f1','Fan art','Fan art #1'],['f2','Fan art','Fan art #2'],['f3','Fan art','Fan art #3'],['f4','Fan art','The big one'],['d1','Recycle bin','Demo nobody heard'],
+ ['h1','Hidden','Note in the corner'],['h2','Hidden','11:11'],['h3','Hidden','.secret voice note'],['h4','Hidden',"Frank's drum fill"],['h5','Hidden',"Mom's pep talk"]];
+const FRAG=['HAND','ME','DO','WN'],PASS='HANDMEDOWN';
+
+/* ================= state ================= */
+const fresh=()=>({found:{},frag:{},q:{},pos:[21,17]});
+let st=fresh();try{Object.assign(st,JSON.parse(localStorage.getItem('ticc2')||'{}'))}catch(e){}
+const save=()=>{st.pos=[P.x,P.y];try{localStorage.setItem('ticc2',JSON.stringify(st))}catch(e){}};
+const nF=()=>Object.keys(st.found).length,nFr=()=>Object.keys(st.frag).length;
+
+/* ================= scale ================= */
+let SC=1;const wrap=$('#wrap'),stage=$('#stage');
+const fit=()=>{const w=wrap.clientWidth;SC=Math.min(1,w/960);stage.style.transform=`scale(${SC})`;stage.style.left=((w-960*SC)/2)+'px';wrap.style.height=(620*SC)+'px'};
+const ro=new ResizeObserver(fit);ro.observe(wrap);fit();
+
+/* ================= audio ================= */
+let AC=null,stopCur=null;
+const ac=()=>{try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}return AC};
+const mf=n=>440*2**((n-69)/12);
+function tone(f,t,d,type,v,dest){const c=ac();if(!c)return;const o=c.createOscillator(),gg=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);gg.gain.setValueAtTime(0,t);gg.gain.linearRampToValueAtTime(v,t+.015);gg.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(gg).connect(dest||c.destination);o.start(t);o.stop(t+d+.05)}
+function noise(t,d,v,dest){const c=ac();if(!c)return;const b=c.createBuffer(1,c.sampleRate*d,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*(1-i/a.length);const s=c.createBufferSource(),gg=c.createGain();s.buffer=b;gg.gain.value=v;s.connect(gg).connect(dest||c.destination);s.start(t)}
+function sfx(k){const c=ac();if(!c)return;const t=c.currentTime;
+ if(k==='win')[72,76,79,84].forEach((n,i)=>tone(mf(n),t+i*.08,.3,'square',.06));
+ else if(k==='bad'){tone(110,t,.3,'sawtooth',.08);tone(104,t+.05,.3,'sawtooth',.06)}
+ else if(k==='bump')tone(70,t,.08,'square',.06);
+ else if(k==='blip')tone(1200+Math.random()*200,t,.03,'square',.015);
+ else if(k==='a')tone(660,t,.06,'square',.04);
+ else if(k==='frag')[60,67,72,79,84,88].forEach((n,i)=>tone(mf(n),t+i*.07,.4,'triangle',.09));}
+function stopAll(){if(stopCur){stopCur();stopCur=null}}
+function play(id){stopAll();const m=MEDIA[id];if(!m)return;
+ if(m.src){const a=new Audio(m.src);a.play().catch(()=>{});stopCur=()=>a.pause();return}
+ const c=ac();if(!c)return;const out=c.createGain();out.gain.value=.55;out.connect(c.destination);let t=c.currentTime+.05;const t0=t;
+ if(m.drums){const pat='k.s.k.s.kks.sss.',b=.11;[...pat].forEach((x,i)=>{const tt=t+i*b;if(x==='k'){tone(120,tt,.15,'sine',.5,out);tone(60,tt,.2,'sine',.4,out)}if(x==='s')noise(tt,.12,.35,out)});noise(t+16*b,.8,.25,out)}
+ else{const b=60/m.bpm;m.mel.forEach(([n,l])=>{if(n!=null){tone(mf(n),t,l*b*.95,'triangle',.18,out);tone(mf(n+12),t,l*b*.5,'sine',.03,out)}t+=l*b});m.ch.forEach((ch,i)=>ch.forEach(n=>tone(mf(n-12),t0+i*4*b,4*b,'sine',.05,out)))}
+ stopCur=()=>{try{out.gain.setValueAtTime(0,c.currentTime);out.disconnect()}catch(e){}}}
+
+/* ================= placeholder images ================= */
+function ph(id,w=460,h=300){if(IMGSRC[id])return IMGSRC[id];let s=0;for(const ch of id)s=s*31+ch.charCodeAt(0);const r=()=>(s=(s*9301+49297)%233280)/233280;
+ const pal=[['#ff2a6d','#7b5cff'],['#2ad4ff','#1b2aa0'],['#ffe45c','#ff2a6d'],['#52ff8f','#2ad4ff'],['#7b5cff','#0b1250']][Math.floor(r()*5)];
+ let sh='';for(let i=0;i<7;i++)sh+=`<circle cx="${r()*w}" cy="${r()*h}" r="${20+r()*70}" fill="#fff" opacity="${.06+r()*.12}"/>`;
+ const art=id[0]==='f'?`<path d="M${w/2} ${h*.78}C${w*.2} ${h*.5} ${w*.3} ${h*.18} ${w/2} ${h*.38}C${w*.7} ${h*.18} ${w*.8} ${h*.5} ${w/2} ${h*.78}Z" fill="#fff" opacity=".85"/>`:`<rect x="${w*.32}" y="${h*.3}" width="${w*.36}" height="${h*.34}" rx="8" fill="#0006" stroke="#fff" stroke-width="3"/><circle cx="${w/2}" cy="${h*.47}" r="${h*.1}" fill="none" stroke="#fff" stroke-width="3"/>`;
+ const lab=(id[0]==='f'?'FAN ART ':'BTS PHOTO ')+id.toUpperCase()+' - placeholder';
+ return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${pal[0]}"/><stop offset="1" stop-color="${pal[1]}"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#g)"/>${sh}${art}<text x="50%" y="${h-18}" text-anchor="middle" font-family="monospace" font-size="16" fill="#fff">${lab}</text></svg>`)}
+
+/* ================= map ================= */
+const MW=44,MH=34;const T=[...Array(MH)].map(()=>Array(MW).fill('#'));
+const R=(x0,y0,x1,y1,c)=>{for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)T[y][x]=c};
+R(16,13,27,21,'.');R(2,2,12,10,'m');R(31,2,41,10,'c');R(4,24,18,31,'b');
+R(8,17,15,17,'h');R(7,11,7,17,'h');R(28,17,35,17,'h');R(36,11,36,17,'h');R(17,22,17,23,'h');R(25,22,25,23,'h');
+R(21,5,22,12,'h');R(21,4,22,4,'G');R(19,1,24,3,'x');
+R(1,27,2,28,'s');T[28][3]='F';
+R(24,24,40,32,'W');
+{let s=99;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;const vis={};const st2=[[25,25]];T[25][25]='z';vis['25,25']=1;
+ while(st2.length){const[x,y]=st2[st2.length-1];const o=[[2,0],[-2,0],[0,2],[0,-2]].filter(([dx,dy])=>{const a=x+dx,b=y+dy;return a>=25&&a<=39&&b>=25&&b<=31&&!vis[a+','+b]});
+  if(!o.length){st2.pop();continue}const[dx,dy]=o[Math.floor(rnd()*o.length)];T[y+dy/2][x+dx/2]='z';T[y+dy][x+dx]='z';vis[(x+dx)+','+(y+dy)]=1;st2.push([x+dx,y+dy])}
+ T[24][25]='z'}
+if(st.q.gate)R(21,4,22,4,'h');
+const AREA={'.':'DESKTOP',h:'DESKTOP',m:'MUSIC FOLDER',c:'CAMERA ROLL',b:'RECYCLE BIN',z:'MAZE.EXE',s:'???',x:'EXIT',F:'???'};
+const inMaze=(x,y)=>x>=24&&x<=40&&y>=24&&y<=32;
+const mazeDead=(()=>{const d={};const q=[[25,24]];d['25,24']=0;while(q.length){const[x,y]=q.shift();[[1,0],[-1,0],[0,1],[0,-1]].forEach(([a,b])=>{const X=x+a,Y=y+b;if(T[Y]&&T[Y][X]==='z'&&d[X+','+Y]==null){d[X+','+Y]=d[x+','+y]+1;q.push([X,Y])}})}
+ const out=[];for(let y=25;y<=31;y+=2)for(let x=25;x<=39;x+=2){let n=0;[[1,0],[-1,0],[0,1],[0,-1]].forEach(([a,b])=>{if(T[y+b][x+a]==='z')n++});if(n===1&&!(x===39&&y===31))out.push([x,y,d[x+','+y]])}
+ return out.sort((a,b)=>b[2]-a[2])})();
+const pick=i=>mazeDead[Math.min(mazeDead.length-1,i)];
+
+/* ================= dialogue ================= */
+let D=null,asking=null;const dlg=$('#dlg'),dt=$('#dt');let typing=null;
+function say(name,lines,cb){D={name,lines:[].concat(lines),i:0,cb};dlg.classList.remove('hidden');$('#df').classList.add('hidden');line()}
+function line(){$('#dn').textContent=D.name;$('#dn').classList.toggle('hidden',!D.name);const s=D.lines[D.i];dt.textContent='';$('#dm').classList.add('hidden');let k=0;clearInterval(typing);
+ typing=setInterval(()=>{dt.textContent=s.slice(0,++k);if(k%3===0)sfx('blip');if(k>=s.length){clearInterval(typing);typing=null;$('#dm').classList.remove('hidden')}},22)}
+function adv(){if(asking)return;if(typing){clearInterval(typing);typing=null;dt.textContent=D.lines[D.i];$('#dm').classList.remove('hidden');return}
+ if(++D.i<D.lines.length){line();return}const cb=D.cb;D=null;dlg.classList.add('hidden');if(cb)cb()}
+function ask(name,q,check){D={name,lines:[q],i:0};asking=check;dlg.classList.remove('hidden');$('#dn').textContent=name;$('#dn').classList.remove('hidden');dt.textContent=q;$('#dm').classList.add('hidden');$('#df').classList.remove('hidden');$('#de').textContent='';const i=$('#di');i.value='';setTimeout(()=>i.focus(),30)}
+$('#df').addEventListener('submit',e=>{e.preventDefault();const v=$('#di').value.trim();if(!v){$('#de').textContent='Type an answer first.';return}const cb=asking;asking=null;D=null;dlg.classList.add('hidden');$('#di').blur();cb(v)});
+$('#di').addEventListener('input',()=>$('#de').textContent='');
+
+/* ================= ui helpers ================= */
+let tt,bt2;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2600)}
+function banner(m){const b=$('#banner');b.textContent=m;b.classList.add('show');clearTimeout(bt2);bt2=setTimeout(()=>b.classList.remove('show'),1600)}
+function glitch(){scr.classList.remove('glitch');void scr.offsetWidth;scr.classList.add('glitch')}
+function hud(){$('#cnt').textContent=`secrets ${nF()}/20`;document.querySelectorAll('#frags span').forEach((s,i)=>{s.textContent=st.frag[i]?FRAG[i]:i+1;s.classList.toggle('on',!!st.frag[i])})}
+function find(id){if(st.found[id])return;st.found[id]=1;save();sfx('win');toast(`SECRET FOUND: ${SEC.find(x=>x[0]===id)[2]}  (${nF()}/20)`);hud()}
+function frag(i,cb){if(st.frag[i]){cb&&cb();return}st.frag[i]=1;save();hud();setTimeout(()=>{sfx('frag');glitch();say('',[`PASSWORD PIECE ${i+1} OF 4:  "${FRAG[i]}"`,'Check your BAG to see all your pieces in order.'],cb)},250)}
+const view=$('#view');
+function show(id){stopAll();let h='';
+ if(MEDIA[id]){h=`<h2>NOW PLAYING</h2><div>${MEDIA[id].file}</div><div class="bars">${'<i></i>'.repeat(14)}</div>`;play(id)}
+ else if(PHOTO[id]||ART[id])h=`<img src="${ph(id)}" alt="${PHOTO[id]||ART[id]}"><div>${PHOTO[id]||ART[id]}</div>`;
+ else h=`<p style="max-width:520px;font-size:24px">${TEXT[id]}</p>`;
+ view.innerHTML=h+'<button class="btn" id="vx">Close (B)</button>';view.classList.remove('hidden');$('#vx').onclick=closeView}
+function closeView(){view.classList.add('hidden');stopAll()}
+const bag=$('#bag');
+function openBag(){bag.innerHTML=`<h2>BAG</h2><div>Password: ${FRAG.map((f,i)=>`${i+1}: <b style="color:var(--yl);font-weight:400">${st.frag[i]?f:'????'}</b>`).join('  ')}</div><div class="mut">${[st.q.glasses&&!st.q.glassesGiven?"Mom's reading glasses":'',st.q.sticks&&!st.q.sticksGiven?"Frank's drumsticks":''].filter(Boolean).join(', ')||'No quest items'}</div><div class="list">${['Music','Camera roll','Fan art','Recycle bin','Hidden'].map(z=>`<h3>${z}</h3>`+SEC.filter(s=>s[1]===z).map(([id,,nm])=>st.found[id]?`<button class="row" data-o="${id}"><span>${nm}</span><span class="mut">open</span></button>`:`<div class="row mut"><span>??????</span></div>`).join('')).join('')}</div><button class="btn" id="bx">Close (B)</button>`;
+ bag.classList.remove('hidden');$('#bx').onclick=()=>bag.classList.add('hidden')}
+bag.addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(b){bag.classList.add('hidden');show(b.dataset.o)}});
+
+/* ================= sprites ================= */
+const PAL={
+ you:null,
+ chad:{hair:'#2a1a10',skin:'#e8b890',shirt:'#20243a',pants:'#14182a',collar:'#ffffff'},
+ frank:{hair:'#5a3a1a',skin:'#d89c70',shirt:'#e23a3a',pants:'#2a2a3a',band:'#ffe45c'},
+ mom:{hair:'#4a2a18',skin:'#d9a07a',shirt:'#9a5cff',pants:'#3a2a5a',long:1,ear:'#ffe45c'}};
+const LOOKS=[{hair:'#3a2210',skin:'#e0ac80',shirt:'#2ad4ff',pants:'#1b2a8a',cap:'#ff2a6d'},
+ {hair:'#e86ab0',skin:'#f0c8a0',shirt:'#ffe45c',pants:'#3a2a5a',long:1},
+ {hair:'#1a1210',skin:'#8a5a3a',shirt:'#52ff8f',pants:'#20243a',curly:1},
+ {hair:'#101018',skin:'#c48a60',shirt:'#7b5cff',pants:'#14182a',beanie:'#ff7b2a'}];
+PAL.you=LOOKS[st.look||0];
+function person(X,Y,dir,fr,p){g.fillStyle='#0007';g.fillRect(X+3,Y+14,10,2);
+ g.fillStyle=p.pants;g.fillRect(X+5,Y+12-(fr===1?1:0),2,3);g.fillRect(X+9,Y+12-(fr===2?1:0),2,3);
+ g.fillStyle=p.shirt;g.fillRect(X+4,Y+8,8,5);g.fillRect(X+3,Y+9,1,3);g.fillRect(X+12,Y+9,1,3);
+ g.fillStyle=p.skin;g.fillRect(X+3,Y+12,1,1);g.fillRect(X+12,Y+12,1,1);g.fillRect(X+4,Y+2,8,6);
+ if(p.collar){g.fillStyle=p.collar;g.fillRect(X+7,Y+8,2,2)}
+ g.fillStyle=p.hair;g.fillRect(X+4,Y+1,8,2);if(p.long){g.fillRect(X+3,Y+2,1,7);g.fillRect(X+12,Y+2,1,7)}
+ if(dir==='up')g.fillRect(X+4,Y+1,8,6);else{g.fillStyle='#000';const e=dir==='left'?[5,8]:dir==='right'?[8,11]:[6,9];g.fillRect(X+e[0],Y+4,1,2);g.fillRect(X+e[1],Y+4,1,2)}
+ if(p.curly){g.fillStyle=p.hair;g.fillRect(X+3,Y+1,10,2);g.fillRect(X+3,Y+3,1,2);g.fillRect(X+12,Y+3,1,2);g.fillRect(X+5,Y,2,1);g.fillRect(X+9,Y,2,1)}
+ if(p.beanie){g.fillStyle=p.hair;g.fillRect(X+3,Y+3,1,5);g.fillRect(X+12,Y+3,1,5);g.fillStyle=p.beanie;g.fillRect(X+3,Y,10,3);g.fillStyle='#fff';g.fillRect(X+7,Y-1,2,1);g.fillStyle='#0003';g.fillRect(X+3,Y+2,10,1)}
+ if(p.band){g.fillStyle=p.band;g.fillRect(X+4,Y+2,8,1)}
+ if(p.ear&&dir!=='up'){g.fillStyle=p.ear;g.fillRect(X+3,Y+6,1,1);g.fillRect(X+12,Y+6,1,1)}
+ if(p.cap){g.fillStyle=p.cap;g.fillRect(X+4,Y,8,3);if(dir==='down')g.fillRect(X+4,Y+3,8,1);if(dir==='left')g.fillRect(X+2,Y+2,3,1);if(dir==='right')g.fillRect(X+11,Y+2,3,1)}}
+function bot(X,Y,t){g.fillStyle='#0007';g.fillRect(X+3,Y+14,10,2);g.fillStyle='#8a92b8';g.fillRect(X+3,Y+5,10,9);g.fillStyle='#c9d0f0';g.fillRect(X+4,Y+6,8,4);g.fillStyle=Math.floor(t/400)%2?'#ff2a6d':'#ff8aa8';g.fillRect(X+6,Y+7,4,2);g.fillStyle='#8a92b8';g.fillRect(X+7,Y+2,2,3);g.fillStyle='#ffe45c';g.fillRect(X+7,Y+1,2,1)}
+const sparkle=(X,Y,t,c)=>{const k=Math.floor(t/180)%4;g.fillStyle=c;g.fillRect(X+7,Y+4+(k===1),2,8-2*(k===1));g.fillRect(X+4+(k===2),Y+7,8-2*(k===2),2);g.fillStyle='#fff';g.fillRect(X+7,Y+7,2,2)};
+
+/* ================= objects ================= */
+let talkF=0,talkC=0,clockN=0,momTip=0,frankTip=0;
+const O=[];const add=(o)=>{O.push(Object.assign({solid:1,dir:'down'},o))};
+function hint(){
+ if(!st.frag[0])return["Frank's in the MUSIC FOLDER, up the west hall. There's a vault in there.","Con locks it with a date. His mom keeps all the photos in the CAMERA ROLL. Put two and two together."];
+ if(!st.frag[1])return["Con's mom is in the CAMERA ROLL, east hall. She's been trying to fix a broken photo.","She can't see a thing without her reading glasses. Stuff ends up in the RECYCLE BIN around here..."];
+ if(!st.frag[2])return["Frank lost his drumsticks in MAZE.EXE, south-east. It's pitch black in there.","Go slow, hug the walls, check the dead ends."];
+ if(!st.frag[3])return["There's a robot in the RECYCLE BIN guarding a deleted demo.","It asks album questions. Know your tracklist."];
+ if(!st.q.gate)return["That's all 4 pieces. Check your BAG and put them in order, 1 to 4.","The FIREWALL is straight north. Let's get you out."];
+ if(nF()<20)return["You can leave anytime... but you've only found "+nF()+" of 20 secrets.","Walls that look a little off. Clocks. Corners. People who won't stop talking. Just saying."];
+ return["You found everything. Honestly? Legend. Go through the exit."]}
+add({x:21,y:15,npc:'chad',name:'CHAD',draw(X,Y,t){person(X,Y,this.dir,0,PAL.chad)},act(){talkC++;
+ if(!st.q.metChad){st.q.metChad=1;save();say('CHAD',["Whoa. A fan? You got pulled into Con's computer too?","I'm Chad, Con's manager. Don't panic. We've got a plan.","The only way out is the FIREWALL, straight north. It needs a password.","The password got split into 4 pieces and scattered around this machine.","Talk to people. Frank's in the MUSIC FOLDER. Con's mom is in the CAMERA ROLL.","And check your BAG to see what you've found. Come back to me if you get stuck."]);return}
+ say('CHAD',hint())}});
+add({x:7,y:5,npc:'frank',name:'FRANK',draw(X,Y,t){person(X,Y,this.dir,(talkF>=5&&Math.floor(t/150)%2)?1:0,PAL.frank)},act(){talkF++;
+ if(talkF>=5&&!st.found.h4){say('FRANK',["Okay okay, you're persistent. Here's a little something.","*drum fill*"],()=>{find('h4');show('h4')});return}
+ if(!st.q.metFrank){st.q.metFrank=1;save();say('FRANK',["Yo! Frank, drummer. Welcome to the music folder.","Bad news: I lost my drumsticks somewhere in MAZE.EXE.","Find them and I'll give you a password piece. Deal?"]);return}
+ if(st.q.sticks&&!st.q.sticksGiven){st.q.sticksGiven=1;save();say('FRANK',["MY STICKS! You're a lifesaver.","A deal's a deal."],()=>frag(2));return}
+ const tips=["That vault behind me? Con set the code himself. Four digits.","He said it's the day he started the album. Month, then day.","Those cassettes on the floor? Play 'em. Unreleased stuff."];
+ say('FRANK',st.q.sticksGiven?[tips[frankTip++%3]]:["Still no sticks? MAZE.EXE, south-east of the desktop. It's dark, man.",tips[frankTip++%3]])}});
+add({x:36,y:5,npc:'mom',name:"CON'S MOM",draw(X,Y,t){person(X,Y,this.dir,0,PAL.mom)},act(){
+ if(!st.q.metMom){st.q.metMom=1;save();say("CON'S MOM",["Oh! Hello sweetheart. You're stuck in here too?","I'm Con's mom. I came in to organize his photos and, well, here we are.","One of them is completely broken. I could fix it, but I can't find my reading glasses.","I think they got thrown out. Could you look in the RECYCLE BIN for me?"]);return}
+ if(st.q.glasses&&!st.q.glassesGiven){st.q.glassesGiven=1;save();say("CON'S MOM",["My glasses! Thank you, sweetheart.","There... the broken photo is fixed. And look what was hiding inside it."],()=>{find('p5');show('p5');frag(1)});return}
+ if(!st.q.glassesGiven){say("CON'S MOM",["Any luck with my glasses? The RECYCLE BIN, down south-west."]);return}
+ if(nFr()===4&&!st.found.h5){say("CON'S MOM",["You've got the whole password? Before you go..."],()=>{find('h5');show('h5')});return}
+ const tips=["The photos on these walls all have dates. Con's very sentimental about dates.","If I were hiding something, I'd tuck it in the corner by the plant.","Chad always knows what to do next. Go say hi to him."];
+ say("CON'S MOM",[tips[momTip++%3]])}});
+add({x:11,y:26,npc:'bot',name:'TRASH BOT',draw(X,Y,t){bot(X,Y,t)},act(){
+ if(st.q.demo){say('TRASH BOT',['BEEP. FILE RESTORED. HAVE A NICE DAY. BOOP.']);return}
+ say('TRASH BOT',['BEEP. I GUARD DELETED FILE: demo_nobody_heard.wav','RESTORE REQUIRES ONE CORRECT ANSWER.'],()=>ask('TRASH BOT','How many songs are on THIS IS A BREAKUP ALBUM?',v=>{
+  if(['15','fifteen'].includes(v.toLowerCase())){st.q.demo=1;save();say('TRASH BOT',['CORRECT. RESTORING FILE...'],()=>{find('d1');show('d1');frag(3)})}
+  else{sfx('bad');glitch();say('TRASH BOT',['INCORRECT. BEEP BOOP. TRY AGAIN.'])}}))}});
+/* desktop */
+add({x:17,y:13,draw(X,Y){g.fillStyle='#8a4a2a';g.fillRect(X+5,Y+10,6,5);g.fillStyle='#52ff8f';g.fillRect(X+4,Y+3,3,7);g.fillRect(X+9,Y+2,3,8);g.fillRect(X+6,Y+1,4,9)},act(){say('',['A plant. Honestly, thriving.'])}});
+add({x:16,y:13,draw(){},act(){if(st.found.h1){show('h1');return}say('',['You feel along the corner... something is taped back here.'],()=>{find('h1');show('h1')})}});
+add({x:25,y:13,draw(X,Y,t){g.fillStyle='#ffe45c';g.fillRect(X+3,Y+2,10,11);g.fillStyle='#0b1250';g.fillRect(X+4,Y+3,8,9);g.fillStyle='#fff';g.fillRect(X+7,Y+4,2,4);g.fillRect(X+8,Y+7,3,1)},act(){
+ if(st.found.h2){say('',['11:11. Still frozen.']);return}clockN++;sfx('a');if(clockN>=5){say('',['The clock spins... and stops.'],()=>{find('h2');show('h2')})}else say('',['A clock. It reads '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+'. '+['Tick.','Tick tock.','It shivers a little.','It REALLY wants you to look again.'][clockN-1]])}});
+const sign=(x,y,txt)=>add({x,y,draw(X,Y){g.fillStyle='#5a3a1a';g.fillRect(X+7,Y+9,2,6);g.fillStyle='#c98a4a';g.fillRect(X+2,Y+3,12,7);g.fillStyle='#5a3a1a';g.fillRect(X+4,Y+5,8,1);g.fillRect(X+4,Y+7,6,1)},act(){say('SIGN',[txt])}});
+sign(16,16,'<- MUSIC FOLDER');sign(27,16,'CAMERA ROLL ->');sign(20,13,'FIREWALL (exit) ^');sign(16,21,'RECYCLE BIN v');sign(26,21,'MAZE.EXE v  (bring a flashlight. you have no flashlight.)');
+/* music */
+const cass=(x,y,id)=>add({x,y,draw(X,Y){g.fillStyle='#14182a';g.fillRect(X+2,Y+5,12,8);g.fillStyle=st.found[id]?'#5a6090':'#ffe45c';g.fillRect(X+3,Y+6,10,3);g.fillStyle='#fff';g.fillRect(X+4,Y+10,2,2);g.fillRect(X+10,Y+10,2,2)},act(){say('',[`A cassette: ${MEDIA[id].file}. You press play.`],()=>{find(id);show(id)})}});
+cass(3,3,'m1');cass(11,3,'m2');cass(3,9,'m3');cass(11,9,'m4');
+add({x:7,y:2,draw(X,Y){g.fillStyle='#6a7290';g.fillRect(X+1,Y+1,14,14);g.fillStyle='#9aa2c8';g.fillRect(X+2,Y+2,12,12);g.fillStyle=st.q.vault?'#52ff8f':'#2a2f4a';g.fillRect(X+5,Y+5,6,6);g.fillStyle='#fff';g.fillRect(X+7,Y+7,2,2)},act(){
+ if(st.q.vault){say('',['The vault is open. untitled_FINAL_v7.wav is inside.'],()=>show('m5'));return}
+ say('VAULT',['A heavy vault. A keypad blinks: ENTER 4-DIGIT CODE.'],()=>ask('VAULT','Enter the code:',v=>{const d=v.replace(/\D/g,'');
+  if(d==='0314'){st.q.vault=1;save();sfx('win');say('VAULT',['*clunk* ACCESS GRANTED.'],()=>{find('m5');show('m5');frag(0)})}else{sfx('bad');glitch();say('VAULT',['ACCESS DENIED.'])}}))}});
+/* camera roll */
+const frame=(x,id)=>add({x,y:1,draw(X,Y){g.fillStyle='#c98a4a';g.fillRect(X+1,Y+2,14,12);g.fillStyle=['#ff2a6d','#2ad4ff','#ffe45c','#52ff8f'][x%4];g.fillRect(X+3,Y+4,10,8);g.fillStyle='#fff8';g.fillRect(X+4,Y+5,3,3)},act(){find(id);show(id)}});
+frame(33,'p1');frame(35,'p2');frame(37,'p3');frame(39,'p4');
+add({x:32,y:8,draw(X,Y,t){g.fillStyle='#8a5a2a';g.fillRect(X+3,Y+10,2,5);g.fillRect(X+11,Y+10,2,5);g.fillStyle='#fff';g.fillRect(X+2,Y+2,12,9);for(let i=0;i<14;i++){g.fillStyle=st.q.glassesGiven?'#2ad4ff':`hsl(${(i*53+t/3)%360},80%,50%)`;g.fillRect(X+3+(i*7%10),Y+3+(i*3%7),2,1)}},act(){
+ if(st.q.glassesGiven){show('p5');return}say('',['A photo on an easel. Totally corrupted. Static crawls across it.',"Con's mom keeps squinting at it."])}});
+/* recycle bin */
+const junk=(x,y)=>add({x,y,draw(X,Y){g.fillStyle='#4a4a5e';g.fillRect(X+2,Y+7,12,8);g.fillStyle='#6a6a82';g.fillRect(X+4,Y+4,7,5);g.fillStyle='#fff3';g.fillRect(X+5,Y+5,3,1)},act(){say('',[['Old drafts. Deleted for a reason.','A pile of crumpled lyric sheets.','Someone deleted 47 versions of the same chorus.'][(x+y)%3]])}});
+junk(8,28);junk(14,30);junk(16,25);junk(5,25);
+add({x:5,y:30,solid:0,gone:()=>st.q.glasses,draw(X,Y,t){g.fillStyle='#ffe45c';g.fillRect(X+3,Y+8,4,4);g.fillRect(X+9,Y+8,4,4);g.fillRect(X+7,Y+9,2,1);g.fillStyle='#bfe9ff';g.fillRect(X+4,Y+9,2,2);g.fillRect(X+10,Y+9,2,2)},act(){st.q.glasses=1;save();sfx('win');say('',["You found a pair of reading glasses! These must be Con's mom's."])}});
+add({x:1,y:27,draw(X,Y,t){sparkle(X,Y,t,'#ff4fd8')},act(){say('',['A hidden file: .secret_voice_note.wav'],()=>{find('h3');show('h3')})}});
+/* maze */
+const art=(i,id)=>{const d=pick(i);add({x:d[0],y:d[1],solid:0,maze:1,gone:()=>st.found[id],draw(X,Y,t){sparkle(X,Y,t,'#ff4fd8')},act(){find(id);show(id)}})};
+{const d=pick(0);add({x:d[0],y:d[1],solid:0,maze:1,gone:()=>st.q.sticks,draw(X,Y){g.fillStyle='#e8c890';g.fillRect(X+3,Y+4,2,9);g.fillRect(X+10,Y+3,2,9);g.fillStyle='#fff';g.fillRect(X+3,Y+3,2,1);g.fillRect(X+10,Y+2,2,1)},act(){st.q.sticks=1;save();sfx('win');say('',["You found a pair of drumsticks! Frank's, for sure."])}})}
+art(1,'f1');art(2,'f2');art(3,'f3');
+add({x:39,y:31,solid:0,maze:1,gone:()=>st.found.f4,draw(X,Y,t){sparkle(X,Y,t,'#ffe45c')},act(){find('f4');show('f4')}});
+const objAt=(x,y)=>O.find(o=>o.x===x&&o.y===y&&!(o.gone&&o.gone()));
+
+/* ================= player ================= */
+const P={x:st.pos[0],y:st.pos[1],dir:'down',mv:null,area:''};
+const DIRS={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
+const passable=(x,y)=>{const c=T[y]&&T[y][x];if(!c||c==='#'||c==='W'||c==='G')return false;const o=objAt(x,y);return!(o&&o.solid)};
+let held=null,lastStep=0;
+const busy=()=>D||asking||!bag.classList.contains('hidden')||!view.classList.contains('hidden')||!$('#boot').classList.contains('hidden')||!$('#end').classList.contains('hidden')||!$('#pick').classList.contains('hidden');
+const seen={};
+function update(t){
+ if(P.mv){const k=(t-P.mv.t0)/150;if(k>=1){P.x=P.mv.x;P.y=P.mv.y;P.mv=null;arrive()}}
+ if(!P.mv&&held&&!busy()){P.dir=held;const[dx,dy]=DIRS[held],nx=P.x+dx,ny=P.y+dy;
+  if(passable(nx,ny))P.mv={x:nx,y:ny,fx:P.x,fy:P.y,t0:t};else if(t-lastStep>260){sfx('bump');lastStep=t}}}
+function arrive(){seen[P.x+','+P.y]=1;const o=objAt(P.x,P.y);if(o&&!o.solid)o.act();
+ const a=AREA[T[P.y][P.x]]||'';if(a&&a!==P.area){P.area=a;$('#area').textContent=a;if(a!=='DESKTOP'||P.areaSeen)banner(a);P.areaSeen=1}
+ if(T[P.y][P.x]==='x')ending();
+ if(Math.random()<.2)save()}
+function interact(){if(busy())return;const[dx,dy]=DIRS[P.dir],fx=P.x+dx,fy=P.y+dy;const o=objAt(fx,fy);sfx('a');
+ if(o){if(o.npc)o.dir={up:'down',down:'up',left:'right',right:'left'}[P.dir];o.act();return}
+ if(T[fy][fx]==='G')firewall();else if(T[fy][fx]==='F')say('',['This wall looks... a little off.'])}
+function firewall(){if(nFr()<4){sfx('bad');say('FIREWALL',['ACCESS RESTRICTED. UNKNOWN USER.',`PASSWORD PIECES DETECTED: ${nFr()} OF 4.`,'COME BACK WITH ALL 4 PIECES.']);return}
+ say('FIREWALL',['ALL 4 PASSWORD PIECES DETECTED.','ENTER THEM IN ORDER.'],()=>ask('FIREWALL','Full password:',v=>{if(v.replace(/\s/g,'').toUpperCase()===PASS){st.q.gate=1;save();R(21,4,22,4,'h');sfx('frag');glitch();setTimeout(glitch,300);say('FIREWALL',['ACCESS GRANTED.','...the firewall flickers and drops. Light pours in from the north.'])}else{sfx('bad');glitch();say('FIREWALL',['ACCESS DENIED. CHECK THE ORDER.'])}}))}
+function ending(){held=null;stopAll();sfx('frag');const n=nF(),all=n===20;const e=$('#end');
+ e.innerHTML=`<h2>${all?'TRUE ENDING':'YOU GOT OUT'}</h2><p style="font-size:24px">Secrets found: ${n} / 20</p><p style="max-width:540px;font-size:22px">${all?'You found everything on Con\'s computer. Screenshot this and tag <span class="nb">CON THE ARTIST</span>.':'You escaped... but you left things behind. Chad, Frank and Con\'s mom know where to look.'}</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="btn" id="back">Go back in</button><a class="btn" href="https://www.contheartist.com/playground" target="_top">More games</a></div>`;
+ e.classList.remove('hidden');$('#back').onclick=()=>{e.classList.add('hidden');P.x=21;P.y=6;P.dir='down';save()}}
+
+/* ================= render ================= */
+const FL={'.':['#1b2a8a','#2d44c9'],h:['#16206e','#24329a'],m:['#4a3810','#7a5c1a'],c:['#0c3f50','#16708a'],b:['#2a2a3a','#3c3c52'],z:['#0b1250','#14207a'],s:['#3a1050','#5a1a7a'],x:['#fff','#fff']};
+function tile(c,X,Y,x,y,t){
+ if(c==='#'||c==='F'){g.fillStyle='#070a28';g.fillRect(X,Y,16,16);if(((x*7+y*13)%5)===0){g.fillStyle='#1d2b9a';g.fillRect(X+3,Y+5,8,1);g.fillRect(X+10,Y+5,1,6)}
+  const below=T[y+1]&&T[y+1][x];if(below&&below!=='#'&&below!=='W'&&below!=='F'){g.fillStyle='#2b3a9e';g.fillRect(X,Y+11,16,5);g.fillStyle='#4a5cd0';g.fillRect(X,Y+11,16,1)}
+  if(c==='F'){g.fillStyle='#3a4cc0';g.fillRect(X+12,Y+13,1,1)}return}
+ if(c==='W'){g.fillStyle='#062b17';g.fillRect(X,Y,16,16);g.fillStyle='#52ff8f';g.fillRect(X,Y,16,1);g.fillStyle='#1a7a44';g.fillRect(X,Y+15,16,1);return}
+ if(c==='G'){g.fillStyle='#2a0010';g.fillRect(X,Y,16,16);g.fillStyle=Math.floor(t/120)%2?'#ff2a6d':'#ff6b8a';for(let i=1;i<16;i+=4)g.fillRect(X+i,Y,2,16);return}
+ if(c==='x'){g.fillStyle=`hsl(${(t/8+x*20+y*30)%360},90%,75%)`;g.fillRect(X,Y,16,16);g.fillStyle='#fff8';g.fillRect(X+2,Y+2,4,4);return}
+ const f=FL[c]||FL['.'];g.fillStyle=f[0];g.fillRect(X,Y,16,16);g.fillStyle=f[1];g.fillRect(X,Y,16,1);g.fillRect(X,Y,1,16);if(((x*31+y*17)%7)===0)g.fillRect(X+7,Y+7,2,2)}
+function render(t){
+ let px=P.x,py=P.y;if(P.mv){const k=Math.min(1,(t-P.mv.t0)/150);px=P.mv.fx+(P.mv.x-P.mv.fx)*k;py=P.mv.fy+(P.mv.y-P.mv.fy)*k}
+ const cx=Math.max(0,Math.min(MW*16-240,px*16+8-120)),cy=Math.max(0,Math.min(MH*16-160,py*16+8-80));
+ g.fillStyle='#020414';g.fillRect(0,0,240,160);
+ const x0=Math.floor(cx/16),y0=Math.floor(cy/16);
+ for(let y=y0;y<=y0+10&&y<MH;y++)for(let x=x0;x<=x0+15&&x<MW;x++)tile(T[y][x],Math.round(x*16-cx),Math.round(y*16-cy),x,y,t);
+ const ents=O.filter(o=>!(o.gone&&o.gone())).map(o=>({y:o.y,d:()=>o.draw(Math.round(o.x*16-cx),Math.round(o.y*16-cy),t),m:o.maze,o})).concat([{y:py,d:()=>person(Math.round(px*16-cx),Math.round(py*16-cy)-2,P.dir,P.mv?(Math.floor(t/110)%2?1:2):0,PAL.you)}]);
+ ents.sort((a,b)=>a.y-b.y).forEach(e=>{if(e.m&&Math.hypot(e.o.x-px,e.o.y-py)>2.3)return;e.d()});
+ if(inMaze(Math.round(px),Math.round(py))||inMaze(P.x,P.y)){for(let y=y0;y<=y0+10&&y<MH;y++)for(let x=x0;x<=x0+15&&x<MW;x++){if(!inMaze(x,y))continue;const d=Math.hypot(x-px,y-py);if(d>2.3){g.fillStyle=seen[x+','+y]?'#000b':'#000';g.fillRect(Math.round(x*16-cx),Math.round(y*16-cy),16,16)}}}
+ else for(let y=y0;y<=y0+10&&y<MH;y++)for(let x=x0;x<=x0+15&&x<MW;x++)if(inMaze(x,y)){g.fillStyle='#000';g.fillRect(Math.round(x*16-cx),Math.round(y*16-cy),16,16)}}
+function loop(t){update(t);render(t);requestAnimationFrame(loop)}requestAnimationFrame(loop);
+
+/* ================= input ================= */
+const KEYS={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'};
+function pressA(){if(!$('#pick').classList.contains('hidden')){choose(pi);return}if(!$('#boot').classList.contains('hidden')){if(!$('#wake').classList.contains('hidden'))wake();return}
+ if(!view.classList.contains('hidden')){closeView();return}if(!bag.classList.contains('hidden'))return;if(D&&!asking){adv();return}interact()}
+function pressB(){if(!view.classList.contains('hidden'))closeView();else if(!bag.classList.contains('hidden'))bag.classList.add('hidden');else if(D&&!asking)adv()}
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'){if(e.key==='Escape')e.target.blur();return}
+ if(!$('#pick').classList.contains('hidden')&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();pi=(pi+(e.key==='ArrowLeft'?3:1))%4;markPick();return}
+ if(KEYS[e.key]){e.preventDefault();held=KEYS[e.key];return}
+ if(['a','A','z','Z',' ','Enter'].includes(e.key)){e.preventDefault();if(!e.repeat)pressA()}
+ if(['b','B','x','X','Escape'].includes(e.key)){e.preventDefault();if(!e.repeat)pressB()}
+ if(e.key==='i'||e.key==='I'){if(bag.classList.contains('hidden')&&!busy())openBag();else bag.classList.add('hidden')}});
+document.addEventListener('keyup',e=>{if(KEYS[e.key]===held)held=null});
+document.querySelectorAll('[data-dir]').forEach(b=>{const on=e=>{e.preventDefault();ac();held=b.dataset.dir},off=()=>{if(held===b.dataset.dir)held=null};
+ b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointerleave',off);b.addEventListener('pointercancel',off);b.addEventListener('contextmenu',e=>e.preventDefault())});
+$('#bA').addEventListener('pointerdown',e=>{e.preventDefault();ac();pressA()});
+$('#bB').addEventListener('pointerdown',e=>{e.preventDefault();pressB()});
+$('#bBag').addEventListener('click',()=>{if(bag.classList.contains('hidden')&&!busy())openBag();else bag.classList.add('hidden')});
+$('#dlg').addEventListener('click',e=>{if(!e.target.closest('form'))pressA()});
+
+/* ================= boot ================= */
+const returning=nF()||nFr()||st.q.metChad;
+const lines=returning?['CON_OS v2.0','...','welcome back.','you are still in here.']:['CON_OS v2.0  booting...','loading THIS IS A BREAKUP ALBUM ... ok','scanning user ...','WARNING: unknown user detected INSIDE the machine.','it looks like a fan.'];
+let li=0;(function ty(){if(li<lines.length){$('#bt').textContent+=lines[li++]+'\n';setTimeout(ty,480)}else $('#wake').classList.remove('hidden')})();
+let pi=st.look||0;
+function markPick(){document.querySelectorAll('#picks button').forEach((b,i)=>b.classList.toggle('on',i===pi))}
+function showPick(){const box=$('#picks');box.innerHTML='';LOOKS.forEach((l,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Character style '+(i+1));const c=document.createElement('canvas');c.width=16;c.height=16;b.appendChild(c);box.appendChild(b);
+ const keep=g;g=c.getContext('2d');person(0,2,'down',0,l);g=keep;b.addEventListener('click',()=>{pi=i;choose(i)})});markPick();$('#pick').classList.remove('hidden')}
+function choose(i){st.look=i;PAL.you=LOOKS[i];save();sfx('win');$('#pick').classList.add('hidden');intro()}
+function wake(){ac();sfx('frag');$('#boot').classList.add('hidden');glitch();P.area=AREA[T[P.y][P.x]];$('#area').textContent=P.area;
+ if(st.look==null){showPick();return}intro()}
+function intro(){
+ if(!returning)setTimeout(()=>say('',['...ugh. Where am I?','Everything is pixels. Is this... the inside of a computer?','Someone is standing over there. Walk up and press A to talk.']),400)}
+$('#wake').onclick=wake;
+const msgs=['SYSTEM: still looking for you...','SYSTEM: unauthorized fan detected.','SYSTEM: please stop touching the files.'];let mi=0;
+setInterval(()=>{if(busy())return;glitch();if(Math.random()<.5)toast(msgs[mi++%3])},45000);
+let rs=false;$('#reset').onclick=e=>{if(!rs){rs=true;e.target.textContent='Tap again to confirm reset';setTimeout(()=>{rs=false;e.target.textContent='Reset progress'},3000);return}
+ try{localStorage.removeItem('ticc2')}catch(x){}location.reload()};
+hud();
+/* embed mode for contheartist.com */
+const EMB=/[?&]embed=1\b/.test(location.search);if(EMB)document.documentElement.classList.add('emb');
+addEventListener('message',e=>{if(!/^https:\/\/([a-z0-9-]+\.)*contheartist\.com$/.test(e.origin))return;const d=e.data;if(!d||d.type!=='cta-key')return;
+ if(d.rep&&d.down)return;document.dispatchEvent(new KeyboardEvent(d.down?'keydown':'keyup',{key:String(d.key||''),cancelable:true,bubbles:true}))});
+if(EMB){let lastH=0;const postH=()=>{const h=Math.ceil(document.documentElement.scrollHeight);if(Math.abs(h-lastH)>1){lastH=h;parent.postMessage({type:'cta-height',h},'*')}};new ResizeObserver(postH).observe(document.body);addEventListener('load',postH);setInterval(postH,1000)}
+}
+</script>
+</body>
+</html>
