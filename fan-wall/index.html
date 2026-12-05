@@ -5,18 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fan Wall</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&family=Londrina+Sketch&family=Londrina+Outline&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&family=Special+Elite&display=swap" rel="stylesheet">
 <style>
 /* VOICE: warm, grateful, community-first; CON's thank-you to the people at the shows
-   IDEA: a tour scrapbook wall: polaroids and sticky notes taped onto an airbrushed sky poster
+   IDEA: a tour scrapbook page: torn coloured paper, taped prints and typewritten notes on a notebook page
    PICTURE: the wall itself (polaroids + notes), with the upload card pinned above it
-   COLOUR and TYPE: sky blue field, white paper, album red, sticky-note yellow; Anton + Inter + Caveat
+   COLOUR and TYPE: sky blue field, ruled paper, torn yellow / blue / pink sheets, album red; Special Elite typewriter (Anton + Inter in the hero)
    LAYOUT: hero, upload card, then the masonry wall and collage download */
-:root{color-scheme:light dark;--sky1:light-dark(#2f7fe0,#0a1a3a);--sky2:light-dark(#9fd0ff,#1d3d78);--paper:#fffdf8;--ink:#141414;--red:#e0261d;--note:#fff1a8}
+:root{color-scheme:light dark;--sky1:light-dark(#2f7fe0,#0a1a3a);--sky2:light-dark(#9fd0ff,#1d3d78);--paper:#fffdf8;--ink:#141414;--red:#e0261d;--note:#fff06a;--tw:'Special Elite','Courier New',Courier,monospace}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;background:radial-gradient(120% 60% at 50% 0%,var(--sky2),var(--sky1) 70%) fixed}
 button,input,textarea{font:inherit}
+/* torn paper: JS adds .tls (a white core + a colour layer, each with a ragged clip-path) */
+.torn{position:relative;z-index:0}
+.tls{position:absolute;inset:0;z-index:-1;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(10,10,30,.3)) drop-shadow(0 9px 9px rgba(10,10,30,.2))}
+.tls i{position:absolute;inset:0}
+.tls .tw{background:#fbfaf6 url(grain.jpg)}
+.tls .tc{background-image:url(grain.jpg);background-blend-mode:multiply}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -38,36 +44,36 @@ button,input,textarea{font:inherit}
 
 <style>
 .wrap{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
-.card{position:relative;max-width:620px;margin:0 auto 54px;background:#f6f6f3 url(paper.jpg) -70px -260px/1100px auto;border-radius:0;padding:clamp(22px,4vw,34px);box-shadow:0 24px 60px rgba(10,30,80,.35);transform:rotate(.5deg)}
+.card{max-width:620px;margin:0 auto 54px;padding:clamp(30px,5vw,44px) clamp(20px,4vw,36px) clamp(26px,4vw,36px);transform:rotate(.5deg);font-family:var(--tw)}
 .tape{position:absolute;top:-13px;width:92px;height:30px;background:url(tape.png) center/100% 100% no-repeat;filter:drop-shadow(0 1px 1px rgba(0,0,0,.18))}
 .tape.l{left:18px;transform:rotate(-7deg)}.tape.r{right:18px;transform:rotate(6deg)}
+.card h2{display:inline-block;margin:0 0 20px -6px;padding:14px 22px 8px;font:400 clamp(28px,6.4vw,40px)/1 var(--tw);color:#22232a;transform:rotate(-2deg)}
 .tabs{display:flex;gap:8px;margin-bottom:18px}
-.tab{flex:1;min-height:48px;border:2px solid var(--ink);border-radius:99px;background:#fff;font-weight:800;cursor:pointer}
-.tab[aria-selected=true]{background:var(--ink);color:#fff}
+.tab{flex:1;min-height:48px;border:2px solid #22232a;border-radius:2px;background:#fff;color:#22232a;font:15px/1.1 var(--tw);padding:4px 6px 0;cursor:pointer}
+.tab[aria-selected=true]{background:#22232a;color:#fff}
 .tab:focus-visible,.btn:focus-visible,.drop:focus-within,input:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-label{display:block;font:19px/1.2 'Patrick Hand',cursive;letter-spacing:.05em;margin:0 0 6px}
+label{display:block;font:16px/1.3 var(--tw);margin:0 0 6px}
 .f{margin-bottom:14px}
-input[type=text],textarea{width:100%;font-size:16px;padding:12px 14px;border:2px solid #1a1a1a;border-radius:10px;background:#fff;color:var(--ink)}
+input[type=text],textarea{width:100%;font:16px/1.45 var(--tw);padding:13px 14px 9px;border:2px solid #22232a;border-radius:2px;background:#fff;color:var(--ink)}
 textarea{min-height:110px;resize:vertical}
-.count{float:right;font-weight:400;color:#666}
-.drop{position:relative;display:grid;place-items:center;text-align:center;min-height:170px;border:2px dashed #1a1a1a;border-radius:12px;background:#f4f8ff;cursor:pointer;padding:16px;overflow:hidden}
+.count{float:right;color:#666}
+.drop{position:relative;display:grid;place-items:center;text-align:center;min-height:170px;border:2px dashed #22232a;border-radius:2px;background:#e6f0ff;cursor:pointer;padding:16px;overflow:hidden}
 .drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
-.drop strong{display:block;font:24px/1 Anton,Impact,sans-serif;text-transform:uppercase}
+.drop strong{display:block;font:400 22px/1.2 var(--tw);text-transform:uppercase}
 .drop small{color:#555}
-.drop img{max-height:220px;max-width:100%;border-radius:6px}
-.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:0 0 16px}
+.drop img{max-height:220px;max-width:100%}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;margin:0 0 16px}
 .check input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--red)}
-.btn{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:52px;border:0;border-radius:99px;background:var(--red);color:#fff;font-weight:800;font-size:17px;cursor:pointer;box-shadow:0 8px 22px rgba(224,38,29,.4)}
+.btn{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:54px;padding-top:4px;border:0;border-radius:2px;background:#22232a;color:#fff;font:18px/1 var(--tw);letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 var(--red)}
 .btn:disabled{opacity:.5;cursor:not-allowed}
-.msg{margin:14px 0 0;padding:12px 14px;border-radius:10px;font-size:14px}
+.msg{margin:16px 0 0;padding:13px 14px 10px;font-size:14px;line-height:1.45;border:2px solid currentColor}
 .msg.ok{background:#e9f7ee;color:#14532d}.msg.bad{background:#fde8e7;color:#7f1d1d}
-.rules{margin:16px 0 0;font-size:13px;color:#555}
-.pv{font:20px/1.1 'Patrick Hand',cursive;color:var(--red);margin:0 0 12px}
+.rules{margin:18px 0 0;font-size:13px;line-height:1.5;color:#555}
 </style>
 <main class="wrap">
-  <section class="card" aria-labelledby="ph">
+  <section class="card torn" data-c="#fdfcf7" aria-labelledby="ph">
     <span class="tape l"></span><span class="tape r"></span>
-    <h2 id="ph" style="margin:0 0 12px;font:66px/.9 'Londrina Sketch',cursive;color:#1b1b1b;transform:rotate(-2deg)">pin something</h2>
+    <h2 id="ph" class="torn" data-c="#fff06a">pin something</h2>
     <div class="tabs" role="tablist">
       <button class="tab" role="tab" id="t-photo" aria-selected="true">Upload a photo</button>
       <button class="tab" role="tab" id="t-note" aria-selected="false">Share a thought</button>
@@ -93,52 +99,60 @@ textarea{min-height:110px;resize:vertical}
 
 <style>
 .bw{filter:drop-shadow(0 22px 40px rgba(10,30,80,.4))}
-.board{position:relative;padding:clamp(26px,5vw,52px) clamp(16px,4vw,46px) 64px calc(max(7%,63px) + clamp(12px,2.4vw,30px));background:#f6f6f3 url(paper.jpg) left top/max(100%,900px) auto repeat-y}
+.board{position:relative;font-family:var(--tw);padding:clamp(30px,5vw,56px) clamp(14px,4vw,46px) 64px calc(max(7%,63px) + clamp(10px,2.4vw,30px));background:#f6f6f3 url(paper.jpg) left top/max(100%,900px) auto repeat-y}
 .board h2,.facts,.shout span,.cap,.who,.note,#wcount{mix-blend-mode:multiply}
-.hw{font-family:'Patrick Hand',cursive;letter-spacing:.07em;color:#1b1b1b}
+.hw{font-family:var(--tw);color:#22232a}
 .bhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;align-items:start;margin:0 0 6px}
-.bhead h2{margin:0;font:clamp(72px,15vw,168px)/.82 'Londrina Sketch',cursive;color:#22232a;transform:rotate(-3deg);transform-origin:left bottom;white-space:nowrap}
-.facts{margin:18px 0 0;font:24px/1.35 'Patrick Hand',cursive;letter-spacing:.07em;color:#1b1b1b}
+.bhead h2{display:inline-block;margin:0 0 0 -8px;padding:.3em .42em .12em;font:400 clamp(38px,10.5vw,104px)/1 var(--tw);text-transform:uppercase;color:#22232a;transform:rotate(-3deg);transform-origin:left bottom;white-space:nowrap}
+.facts{margin:26px 0 0;font:clamp(15px,2.3vw,19px)/1.55 var(--tw);color:#22232a}
 .facts b{font-weight:400;white-space:nowrap}
-.dl{align-self:center;min-height:48px;padding:0 20px;border-radius:4px;border:2.5px solid #1b1b1b;background:#fff;color:#1b1b1b;font:20px/1 'Patrick Hand',cursive;letter-spacing:.06em;cursor:pointer;box-shadow:3px 3px 0 #1b1b1b;transform:rotate(2deg)}
+.dl{align-self:center;min-height:48px;padding:5px 18px 0;border-radius:2px;border:2px solid #22232a;background:#fff;color:#22232a;font:16px/1 var(--tw);cursor:pointer;box-shadow:3px 3px 0 #22232a;transform:rotate(2deg)}
 .dl:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
 .dl:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-.shout{display:flex;align-items:center;flex-wrap:wrap;gap:8px 22px;margin:26px 0 34px;font:clamp(40px,7.4vw,72px)/1 'Londrina Outline',cursive;letter-spacing:.05em;text-transform:uppercase;color:#1b1b1b}
+.shout{display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px;margin:30px 0 34px;font:clamp(22px,5.2vw,46px)/1 var(--tw);text-transform:uppercase;color:#22232a}
+.shout span{display:inline-block;padding:.5em .6em .3em;transform:rotate(1.5deg)}
 .stk{width:92px;height:auto;flex:none;filter:drop-shadow(0 4px 5px rgba(0,0,0,.3));transform:rotate(-8deg)}
-.stk.b{display:block;margin:6px 6px 0 auto;width:112px;transform:rotate(7deg)}
-.wall{columns:4 210px;column-gap:34px;padding-top:10px}
-.pin{position:relative;break-inside:avoid;margin:0 0 42px;display:inline-block;width:100%}
+.stk.b{display:block;margin:14px 6px 0 auto;width:112px;transform:rotate(7deg)}
+.sheet{margin:0 clamp(-22px,-2vw,-8px);padding:clamp(38px,5vw,56px) clamp(22px,3.4vw,40px) 12px;transform:rotate(-.6deg)}
+.wall{columns:4 200px;column-gap:34px;padding-top:6px;transform:rotate(.6deg)}
+.pin{position:relative;break-inside:avoid;margin:0 0 44px;display:inline-block;width:100%}
 .pin img,.pin .ph{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#dfe6ee}
-.pin .ph{display:grid;place-items:center;border:2px dashed #9aa6b8;background:rgba(236,239,243,.9);color:#7c8798;font:300 54px/1 Inter,sans-serif}
-.cap{font:25px/1.1 'Patrick Hand',cursive;letter-spacing:.07em;margin:10px 2px 0;color:#1b1b1b}
-.who{font:18px/1.2 'Patrick Hand',cursive;letter-spacing:.07em;margin:4px 2px 0;color:#1b1b1b}
+.pin .ph{display:grid;place-items:center;border:2px dashed #8f9bb0;background:rgba(246,248,251,.92);color:#7c8798;font:300 54px/1 Inter,sans-serif}
+.cap{font:17px/1.3 var(--tw);margin:12px 2px 0;color:#22232a}
+.who{font:14px/1.35 var(--tw);margin:5px 2px 0;color:#22232a}
 .who a{color:#1f3fb5;text-decoration:none}
 .pin img,.pin .ph{box-shadow:0 1px 1px rgba(0,0,0,.28),0 12px 16px -8px rgba(10,10,30,.5),0 3px 5px rgba(10,10,30,.16)}
+/* v0 taped print */
 .v0::before,.v0 .tp{content:"";position:absolute;width:88px;height:29px;z-index:1;background:url(tape.png) center/100% 100% no-repeat;filter:drop-shadow(0 1px 1px rgba(0,0,0,.18))}
 .v0::before{top:-11px;right:-26px;transform:rotate(38deg)}
 .v0 .tp{left:-34px;transform:rotate(36deg)}
-.v1 img,.v1 .ph{border:6px solid #111}
-.v2{background:#121212;padding:14px 30px 12px;box-shadow:0 1px 1px rgba(0,0,0,.3),0 14px 18px -8px rgba(10,10,30,.55);background-image:repeating-linear-gradient(#121212 0 8px,#f2f2f2 8px 22px,#121212 22px 30px),repeating-linear-gradient(#121212 0 8px,#f2f2f2 8px 22px,#121212 22px 30px);background-size:13px 100%,13px 100%;background-position:8px 0,calc(100% - 8px) 0;background-repeat:no-repeat}
-.v2 img,.v2 .ph{border-radius:12px;box-shadow:none}.v2 .ph{border-color:#666;background:#2a2a2a;color:#888}
-.v2 .cap,.v2 .who{color:#fff}.v2 .who a{color:#ffd24a}
-.v3 img,.v3 .ph{border:8px solid #fdfdfb;border-radius:16px}
-.note{font:27px/1.26 'Patrick Hand',cursive;letter-spacing:.07em;color:#1b1b1b;padding:0 2px}
-.note .who{font-size:19px;margin-top:6px}
-.n1{color:#1f3fb5}.n2{color:#cf2a22}
-.note.gh{color:#8a93a3}
+/* v1 instant-photo frame, tape on top */
+.v1{background:#fdfcf7 url(grain.jpg);padding:10px 10px 14px;box-shadow:0 1px 1px rgba(0,0,0,.28),0 12px 16px -8px rgba(10,10,30,.5),0 3px 5px rgba(10,10,30,.16)}
+.v1 img,.v1 .ph{box-shadow:none}
+.v1::before{content:"";position:absolute;left:50%;top:-14px;width:88px;height:29px;margin-left:-44px;z-index:1;background:url(tape.png) center/100% 100% no-repeat;transform:rotate(-4deg);filter:drop-shadow(0 1px 1px rgba(0,0,0,.18))}
+.v1 .cap,.v1 .who{mix-blend-mode:normal}
+/* v2 paper-clipped print */
+.v2::before{content:"";position:absolute;left:18px;top:-24px;width:24px;height:60px;z-index:1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 60'%3E%3Cpath d='M8 14v30a6 6 0 0 0 12 0V10a8 8 0 0 0-16 0v36' fill='none' stroke='%23868f99' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(1px 1px 0 rgba(255,255,255,.6)) drop-shadow(0 2px 1px rgba(0,0,0,.25))}
+/* v3 white-edge print */
+.v3 img,.v3 .ph{border:8px solid #fdfdfb}
+/* thoughts: typed on torn scraps */
+.note{font:18px/1.5 var(--tw);color:#22232a;padding:24px 18px 16px;overflow-wrap:anywhere}
+.note .who{font-size:14px;margin-top:10px}
+.note.gh{color:#6b7280}
+.note.gh .tls{opacity:.75}
 footer{text-align:center;color:#fff;font-size:13px;padding:10px 16px 30px;opacity:.9}
-@media(max-width:600px){.bhead{grid-template-columns:minmax(0,1fr)}.dl{justify-self:start}.wall{column-gap:20px}.stk{width:70px}}
+@media(max-width:600px){.bhead{grid-template-columns:minmax(0,1fr)}.dl{justify-self:start;margin-top:14px}.wall{column-gap:20px}.stk{width:70px}.sheet{margin:0 -2px 0 -30px}}
 </style>
   <div class="bw"><section class="board" aria-labelledby="wh">
     <div class="bhead">
-      <div><h2 id="wh">fan wall</h2>
+      <div><h2 id="wh" class="torn" data-c="#fff06a">Fan Wall</h2>
         <p class="facts">photos + thoughts<br>from the fam<br>approved by:<br><b>team CON THE ARTIST</b></p></div>
       <button class="dl" id="dl" disabled>download the collage</button>
     </div>
-    <p class="shout"><span>We were there.</span>
+    <p class="shout"><span class="torn" data-c="#ffe0ea">We were there.</span>
       <svg class="stk" viewBox="0 0 120 84" aria-hidden="true"><g stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke"><rect x="10" y="20" width="100" height="56" rx="8" fill="#1b1b1b"/><rect x="24" y="10" width="26" height="14" rx="3" fill="#1b1b1b"/><circle cx="62" cy="48" r="20" fill="#3a3a3a"/></g><circle cx="62" cy="48" r="20" fill="#3a3a3a"/><circle cx="62" cy="48" r="12" fill="#6f8fd8"/><circle cx="57" cy="43" r="4" fill="#fff" opacity=".7"/><rect x="88" y="28" width="14" height="8" rx="2" fill="#e0261d"/></svg></p>
-    <p id="wcount" class="hw" style="margin:-18px 0 24px;font-size:22px"></p>
-    <div id="wall"></div>
+    <p id="wcount" class="hw" style="margin:-14px 0 30px;font-size:16px"></p>
+    <div class="sheet torn" data-c="#cfe3ff"><div id="wall"></div></div>
     <svg class="stk b" viewBox="0 0 140 92" aria-hidden="true"><g stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke"><rect x="8" y="8" width="124" height="76" rx="8" fill="#1b1b1b"/></g><rect x="20" y="18" width="100" height="40" rx="4" fill="#f4e9c8"/><rect x="20" y="18" width="100" height="10" fill="#e0261d"/><circle cx="48" cy="42" r="10" fill="#1b1b1b"/><circle cx="92" cy="42" r="10" fill="#1b1b1b"/><circle cx="48" cy="42" r="4" fill="#f4e9c8"/><circle cx="92" cy="42" r="4" fill="#f4e9c8"/><path d="M38 84l8-16h48l8 16z" fill="#333"/></svg>
   </section></div>
 </main>
@@ -157,6 +171,32 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let mode='photo',fileData=null;const LIVE=/^https:\/\//.test(API);
 const tilt=i=>[-2,1.5,-1,2.2,-1.6,1][i%6];
+
+/* Torn paper edges: a ragged clip-path per layer, rebuilt when the piece changes size */
+let tornN=0;
+const rng=s=>()=>(s=(s*1664525+1013904223)>>>0)/4294967296;
+function ragged(w,h,inset,amp,r){
+  const pts=[],a=inset+amp;let d=0;
+  const wob=()=>{d+=(r()-.5)*amp*1.1;d*=.84;return d+(r()-.5)*amp*.55};
+  for(let x=a;x<=w-a;x+=5)pts.push([x,a+wob()]);
+  for(let y=a;y<=h-a;y+=5)pts.push([w-a-wob(),y]);
+  for(let x=w-a;x>=a;x-=5)pts.push([x,h-a-wob()]);
+  for(let y=h-a;y>=a;y-=5)pts.push([a+wob(),y]);
+  return 'polygon('+pts.map(p=>p[0].toFixed(1)+'px '+p[1].toFixed(1)+'px').join(',')+')';
+}
+function shape(el){
+  const L=el.querySelector(':scope>.tls'),w=el.offsetWidth,h=el.offsetHeight;if(!L||w<20||h<20)return;
+  const k=Math.min(w,h)>150?1:.6;
+  L.firstChild.style.clipPath=ragged(w,h,0,4*k,rng(L._s));
+  L.lastChild.style.clipPath=ragged(w,h,2.6*k,4*k,rng(L._s+11));
+}
+const tornRO=new ResizeObserver(es=>es.forEach(e=>shape(e.target)));
+function tear(el){
+  if(el.querySelector(':scope>.tls'))return;
+  const L=document.createElement('span');L.className='tls';L.setAttribute('aria-hidden','true');L.innerHTML='<i class="tw"></i><i class="tc"></i>';
+  L._s=(++tornN)*7919;L.lastChild.style.backgroundColor=el.dataset.c||'#fdfcf7';el.prepend(L);shape(el);tornRO.observe(el);
+}
+document.querySelectorAll('.torn').forEach(tear);
 
 /* Tabs */
 function setMode(m){mode=m;$('t-photo').setAttribute('aria-selected',m==='photo');$('t-note').setAttribute('aria-selected',m==='note');
@@ -216,11 +256,15 @@ function render(){
   $('wall').innerHTML=list.map((p,i)=>{
     const who=p.ph?'':`<div class="who">\u2014 ${esc(p.name||'')}${p.ig?` \u00b7 <a href="https://instagram.com/${encodeURIComponent(p.ig)}" target="_blank" rel="noopener">@${esc(p.ig)}</a>`:''}</div>`;
     if(p.type==='photo'){const v=pi++%4;return `<figure class="pin v${v}" style="transform:rotate(${tilt(i)}deg)">${p.ph?'<div class="ph">+</div>':`<img data-i="${i}" alt="Fan photo from ${esc(p.name||'a fan')}">`}${v===0?'<span class="tp"></span>':''}${p.cap?`<figcaption class="cap">${esc(p.cap)}</figcaption>`:''}${who}</figure>`}
-    return `<div class="pin note n${ni++%3}${p.ph?' gh':''}" style="transform:rotate(${tilt(i+1)*.6}deg)">\u201c${esc(p.text)}\u201d${who}</div>`;
+    return `<div class="pin note torn${p.ph?' gh':''}" data-c="${['#fff06a','#ffe0ea','#fdfcf7'][ni++%3]}" style="transform:rotate(${tilt(i+1)*.7}deg)">\u201c${esc(p.text)}\u201d${who}</div>`;
   }).join('');
-  $('wall').querySelectorAll('.v0 .tp').forEach(t=>{const m=t.parentElement.querySelector('img,.ph');t.style.top=(m.offsetTop+m.offsetHeight-25)+'px'});
+  $('wall').querySelectorAll('.torn').forEach(tear);
+  placeTape();
   $('wall').querySelectorAll('img[data-i]').forEach(im=>{const p=APPROVED[+im.dataset.i],s=p.img;if(p.alt)im.onerror=()=>{im.onerror=null;im.src=p.alt};if(/^(https:|data:image\/)/.test(s))im.src=s});
 }
+
+function placeTape(){$('wall').querySelectorAll('.v0 .tp').forEach(t=>{const m=t.parentElement.querySelector('img,.ph');t.style.top=(m.offsetTop+m.offsetHeight-50)+'px'})}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(placeTape);
 
 /* Collage download */
 async function collage(){
@@ -230,8 +274,8 @@ async function collage(){
   const W=cols*cw+(cols+1)*pad,H=top+rows*(chh+70)+pad*2;
   const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
   c.fillStyle='#f6f3e9';c.fillRect(0,0,W,H);c.fillStyle='rgba(70,110,200,.26)';for(let y=40;y<H;y+=40)c.fillRect(0,y,W,2);c.fillStyle='rgba(224,38,29,.4)';c.fillRect(24,0,3,H);
-  try{await document.fonts.load('80px Anton')}catch(e){}
-  c.fillStyle='#1b1b1b';c.textAlign='center';c.font='84px Anton';c.fillText('FAN WALL',W/2,110);c.font='800 30px Inter';c.fillText('CON THE ARTIST  ·  contheartist.com',W/2,160);
+  try{await document.fonts.load('80px "Special Elite"')}catch(e){}
+  c.fillStyle='#1b1b1b';c.textAlign='center';c.font='84px "Special Elite", monospace';c.fillText('FAN WALL',W/2,118);c.font='28px "Special Elite", monospace';c.fillText('CON THE ARTIST  ·  contheartist.com',W/2,160);
   imgs.forEach((im,i)=>{const x=pad+(i%cols)*(cw+pad),y=top+Math.floor(i/cols)*(chh+70);c.save();c.translate(x+cw/2,y+chh/2);c.rotate(tilt(i)*Math.PI/180);c.shadowColor='rgba(10,30,80,.35)';c.shadowBlur=24;c.fillStyle='#fff';c.fillRect(-cw/2-10,-chh/2-10,cw+20,chh+50);c.shadowColor='transparent';c.fillStyle='rgba(160,190,100,.9)';c.fillRect(-60,-chh/2-26,120,32);
     const s=Math.max(cw/im.width,chh/im.height),sw=cw/s,sh=chh/s;c.drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,-cw/2,-chh/2,cw,chh);c.restore()});
   const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.9));
