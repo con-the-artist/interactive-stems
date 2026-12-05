@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MIDNIGHT CRUISE game screen" width="360" height="720" viewBox="0 0 360 720" style="display:block">
+<defs>
+<pattern id="tuft1" width="22" height="40" patternUnits="userSpaceOnUse"><rect width="22" height="40" fill="#5a1a1f"/><rect x="0" width="2" height="40" fill="#3e1014"/><rect x="2" width="6" height="40" fill="#fff" opacity=".05"/></pattern>
+<pattern id="carpet1" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#1a1214"/><rect width="1" height="1" fill="#000" opacity=".25"/></pattern>
+<linearGradient id="glass1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e293b"/><stop offset=".45" stop-color="#1e293b" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity=".22"/><stop offset=".56" stop-color="#1e293b" stop-opacity=".6"/><stop offset="1" stop-color="#1e293b"/></linearGradient>
+<linearGradient id="chrome1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6b7280"/><stop offset=".3" stop-color="#f8fafc"/><stop offset=".55" stop-color="#9ca3af"/><stop offset=".8" stop-color="#e5e7eb"/><stop offset="1" stop-color="#4b5563"/></linearGradient>
+<radialGradient id="disc1" cx=".35" cy=".35" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#c7d2fe"/><stop offset=".55" stop-color="#fbcfe8"/><stop offset=".75" stop-color="#a5f3fc"/><stop offset="1" stop-color="#cbd5e1"/></radialGradient>
+<linearGradient id="streak1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffb347" stop-opacity="0"/><stop offset=".5" stop-color="#ffb347" stop-opacity=".28"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></linearGradient>
+<linearGradient id="trail1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".35"/></linearGradient>
+<filter id="sh1" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="3" dy="6" stdDeviation="5" flood-color="#000" flood-opacity=".55"/></filter>
+<filter id="gl1" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="3"/></filter>
+<clipPath id="body1"><rect x="22" y="12" width="316" height="696" rx="78"/></clipPath>
+</defs>
+<rect width="360" height="720" fill="#16161a"/>
+<rect x="176" y="0" width="8" height="720" fill="#fff" opacity=".06"/>
+<rect x="18" y="8" width="324" height="704" rx="82" fill="url(#chrome1)"/>
+<rect x="22" y="12" width="316" height="696" rx="78" fill="#0b0b0d"/>
+<g clip-path="url(#body1)">
+<path d="M40 30 Q180 0 320 30 L300 118 Q180 104 60 118 Z" fill="url(#glass1)"/>
+<path d="M58 118 Q180 104 302 118 L306 196 Q180 184 54 196 Z" fill="#3b2416"/>
+<path d="M58 118 Q180 104 302 118" fill="none" stroke="url(#chrome1)" stroke-width="3"/>
+<path d="M54 196 Q180 184 306 196" fill="none" stroke="url(#chrome1)" stroke-width="2.5"/>
+<rect x="138" y="130" width="84" height="22" rx="3" fill="#050505" stroke="url(#chrome1)" stroke-width="1.5"/>
+
+<rect x="132" y="162" width="96" height="10" rx="5" fill="#000" stroke="url(#chrome1)" stroke-width="1.5"/>
+<rect x="140" y="165.5" width="80" height="3" rx="1.5" fill="#5eead4" filter="url(#gl1)"/><rect x="140" y="165.5" width="80" height="3" rx="1.5" fill="#5eead4" opacity=".9"/>
+
+<circle cx="250" cy="152" r="13" fill="#0a0a0a" stroke="url(#chrome1)" stroke-width="1.5"/>
+<circle cx="282" cy="152" r="13" fill="#0a0a0a" stroke="url(#chrome1)" stroke-width="1.5"/>
+<rect x="30" y="196" width="26" height="430" fill="#3e1014"/><rect x="304" y="196" width="26" height="430" fill="#3e1014"/>
+<rect x="34" y="300" width="18" height="60" rx="6" fill="#5a1a1f"/><rect x="308" y="300" width="18" height="60" rx="6" fill="#5a1a1f"/>
+<rect x="38" y="380" width="4" height="22" rx="2" fill="url(#chrome1)"/><rect x="318" y="380" width="4" height="22" rx="2" fill="url(#chrome1)"/>
+<rect x="22" y="196" width="10" height="430" fill="url(#glass1)" opacity=".8"/><rect x="328" y="196" width="10" height="430" fill="url(#glass1)" opacity=".8"/>
+<rect x="56" y="196" width="248" height="430" fill="url(#carpet1)"/>
+<rect x="56" y="232" width="248" height="96" rx="14" fill="url(#tuft1)"/><rect x="56" y="232" width="248" height="20" rx="10" fill="#3e1014"/>
+<rect x="56" y="490" width="248" height="104" rx="14" fill="url(#tuft1)"/><rect x="56" y="574" width="248" height="20" rx="10" fill="#3e1014"/>
+<g opacity=".5"><circle cx="104" cy="214" r="44" fill="none" stroke="#d6c7a8" stroke-width="4"/><circle cx="104" cy="214" r="34" fill="none" stroke="url(#chrome1)" stroke-width="1.5"/><path d="M60 214 H148 M104 214 V258" stroke="#d6c7a8" stroke-width="3"/><circle cx="104" cy="214" r="9" fill="url(#chrome1)"/></g>
+<path d="M54 626 Q180 614 306 626 L320 690 Q180 712 40 690 Z" fill="url(#glass1)"/>
+<path d="M54 626 Q180 614 306 626" fill="none" stroke="#ef4444" stroke-width="2"/>
+<path d="M54 626 Q180 614 306 626" fill="none" stroke="#ef4444" stroke-width="6" opacity=".5" filter="url(#gl1)"/>
+
+
+
+
+
+</g>
+<rect x="22" y="12" width="316" height="696" rx="78" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="2"/>
+</svg>
