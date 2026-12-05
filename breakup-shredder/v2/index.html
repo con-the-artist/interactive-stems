@@ -246,15 +246,15 @@ let R,comp,bloom,scene,cam;
 const LW=1.0,HL=26;
 const lx=l=>((opt.lefty?4-l:l)-2)*LW;
 function tex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
-function fitCam(){const a=W/H;if(a<1){cam.fov=60;cam.position.set(0,5.6,7.4);cam.lookAt(0,0,-7)}else{cam.fov=46;cam.position.set(0,3.5,5.6);cam.lookAt(0,0,-8.5)}cam.aspect=a;cam.updateProjectionMatrix()}
+function fitCam(){const a=W/H;if(a<1){cam.fov=58;cam.position.set(0,6.4,8.6);cam.lookAt(0,0,-5.5)}else{cam.fov=44;cam.position.set(0,4.7,7.6);cam.lookAt(0,-.4,-6.5)}cam.aspect=a;cam.updateProjectionMatrix()}
 const M={};let hwMat,railMats=[],frets=[],keyCaps=[],gems=[],tails=[],beats=[],flames=[],spots=[],sparks,sparkData=[],ledMat,crowd;
 function initGL(){
   R=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});R.setPixelRatio(Math.min(touchy?1.5:2,devicePixelRatio||1));R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
-  scene=new THREE.Scene();scene.background=new THREE.Color('#06040a');scene.fog=new THREE.Fog('#06040a',18,40);
+  scene=new THREE.Scene();scene.background=new THREE.Color('#06040a');scene.fog=new THREE.Fog('#06040a',22,42);
   cam=new THREE.PerspectiveCamera(46,1,.1,200);
   scene.add(new THREE.HemisphereLight('#8a7aa8','#120a10',.55));
   const key=new THREE.DirectionalLight('#ffffff',1.6);key.position.set(2,8,6);scene.add(key);
-  const rim=new THREE.PointLight('#ff6a3a',30,20);rim.position.set(0,2,-10);scene.add(rim);
+  const rim=new THREE.PointLight('#ff6a3a',60,40);rim.position.set(0,9,-26);scene.add(rim);
   // highway
   const hwTex=tex(512,1024,(g,w,h)=>{const gr=g.createLinearGradient(0,0,w,0);gr.addColorStop(0,'#08060a');gr.addColorStop(.08,'#1c1418');gr.addColorStop(.5,'#241a1c');gr.addColorStop(.92,'#1c1418');gr.addColorStop(1,'#08060a');g.fillStyle=gr;g.fillRect(0,0,w,h);
     for(let i=0;i<1400;i++){g.strokeStyle=`rgba(${120+Math.random()*60},${80+Math.random()*40},${60},${Math.random()*.05})`;g.lineWidth=Math.random()*2;const x=Math.random()*w;g.beginPath();g.moveTo(x,0);g.bezierCurveTo(x+Math.random()*8-4,h*.3,x+Math.random()*8-4,h*.6,x+Math.random()*6-3,h);g.stroke()}
@@ -300,9 +300,9 @@ function initGL(){
   sparks=new THREE.Points(sg,new THREE.PointsMaterial({size:.09,vertexColors:true,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,toneMapped:false}));scene.add(sparks);for(let i=0;i<N;i++){sparkData.push({life:0,v:new THREE.Vector3()});pos[i*3+1]=-99}
   // stage: LED wall, spotlights, crowd lights
   const led=tex(1024,384,(g,w,h)=>{g.fillStyle='#000';g.fillRect(0,0,w,h);g.fillStyle='#ff2d55';g.font='bold 120px Teko, sans-serif';g.textAlign='center';g.fillText('THIS IS A',w/2,150);g.fillText('BREAKUP ALBUM',w/2,290);g.fillStyle='rgba(0,0,0,.45)';for(let y=0;y<h;y+=6)g.fillRect(0,y,w,3);for(let x=0;x<w;x+=6)g.fillRect(x,0,3,h)});
-  ledMat=new THREE.MeshBasicMaterial({map:led,color:new THREE.Color(1.4,1.4,1.4),toneMapped:false});const wall=new THREE.Mesh(new THREE.PlaneGeometry(44,16.5),ledMat);wall.position.set(0,10,-48);scene.add(wall);
+  ledMat=new THREE.MeshBasicMaterial({map:led,color:new THREE.Color(1.4,1.4,1.4),toneMapped:false,fog:false});const wall=new THREE.Mesh(new THREE.PlaneGeometry(52,19.5),ledMat);wall.position.set(0,13,-50);scene.add(wall);
   const coneG=new THREE.ConeGeometry(3,34,32,1,true);coneG.translate(0,-17,0);
-  for(let i=0;i<8;i++){const m=new THREE.MeshBasicMaterial({color:i%2?'#ff3a5a':'#ffb347',transparent:true,opacity:.07,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});const c=new THREE.Mesh(coneG,m);c.position.set(-21+i*6,22,-40);scene.add(c);spots.push(c)}
+  for(let i=0;i<8;i++){const m=new THREE.MeshBasicMaterial({color:i%2?'#ff3a5a':'#ffb347',transparent:true,opacity:.07,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false});const c=new THREE.Mesh(coneG,m);c.position.set(-21+i*6,22,-40);scene.add(c);spots.push(c)}
   const cp=new Float32Array(900*3);for(let i=0;i<900;i++){const s=Math.random()<.5?-1:1;cp[i*3]=s*(4+Math.random()*22);cp[i*3+1]=Math.random()*2.5-.5;cp[i*3+2]=-8-Math.random()*36}
   const cg=new THREE.BufferGeometry();cg.setAttribute('position',new THREE.BufferAttribute(cp,3));crowd=new THREE.Points(cg,new THREE.PointsMaterial({size:.12,color:new THREE.Color(1.6,1.5,1.3),transparent:true,opacity:.6,blending:THREE.AdditiveBlending,depthWrite:false,toneMapped:false}));scene.add(crowd);
   comp=new EffectComposer(R);comp.addPass(new RenderPass(scene,cam));bloom=new UnrealBloomPass(new THREE.Vector2(256,256),.85,.55,.78);comp.addPass(bloom);comp.addPass(new OutputPass());
@@ -435,6 +435,7 @@ function pollPad(){const gps=navigator.getGamepads?navigator.getGamepads():[];fo
 
 /* ---------- render ---------- */
 let lastHud={};
+function autoplay(t){if(location.hash!=='#autoplay')return;for(let k=G.next;k<G.notes.length;k++){const n=G.notes[k];if(n.t>t+.005)break;if(!n.hit&&!n.miss&&Math.abs(n.t-t)<.03){held=[0,0,0,0,0];for(const l of n.lanes)held[l]=1;hitNote(n,t)}}if(!G.sus&&G.notes[G.lastHitIdx]&&t-G.lastHit>.12)held=[0,0,0,0,0];if(G.sp>=.5&&!G.spOn)activateSP()}
 function hud(force){const set=(k,v,f)=>{if(force||lastHud[k]!==v){lastHud[k]=v;f(v)}};const t=G.pt;
   set('score',G.score,v=>$('score').textContent=v.toLocaleString());set('streak',G.streak,v=>$('streak').textContent=v+' note streak');
   const m=G.mult;set('mult',m+'|'+G.spOn,()=>{const n=$('multN');n.textContent=m+'x';n.style.color=G.spOn?'#46e8ff':['#fff','#ffb02e','#25d63a','#c45bff'][Math.min(3,Math.floor(G.streak/10))];$('multArc').style.stroke=G.spOn?'#46e8ff':'#ffb02e'});
@@ -446,7 +447,7 @@ let lastF=performance.now(),clock=0;
 function frame(){requestAnimationFrame(frame);const tn=performance.now(),dt=Math.min(.05,(tn-lastF)/1000);lastF=tn;clock+=dt;pollPad();
   const playing=G&&(scr==='play'||scr==='pause'||(scr==='results'&&false));
   let t=clock;
-  if(G&&!G.paused&&(scr==='play')){t=now();G.pt=t;if(!G.over){judge();
+  if(G&&!G.paused&&(scr==='play')){t=now();G.pt=t;if(!G.over){autoplay(t);judge();
       if(G.sus){const n=G.sus.n;if(t>=G.sus.end)G.sus=null;else if(n.lanes.every(l=>held[l])){G.susAcc=(G.susAcc||0)+25*G.mult*dt/G.beat;const w=Math.floor(G.susAcc);G.score+=w;G.susAcc-=w;if(Math.random()<.5)for(const l of n.lanes)spark(lx(l),.35,0,COL[l],1,2)}else G.sus=null}
       if(G.spOn){G.sp-=dt/(G.beat*32);if(G.sp<=0){G.sp=0;G.spOn=false;G.mult=multOf()}}
       if(t>G.c.dur+.8){G.over=true;results()}}
