@@ -309,14 +309,14 @@ import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 
 const BASE=location.pathname.includes('/v2/')?'../':'';
-const SONGS=[['somethingbeautiful','Something Beautiful','Guitar + Keys'],['sorrwhy','SORRWHY','Guitar'],['deleteyou','Delete You','Guitar'],['wyg',"Where's Your Girlfriend",'Guitar'],['rym','Read Your Mind','Guitar'],['socold','So Cold','Guitar'],['thisisthesound','This Is The Sound','Guitar + Keys'],['dirtylaundry','Dirty Laundry','Keys'],['dogcatcher','Dog Catcher','Guitar'],['onlyyou','Only You','Guitar + Keys'],['hmd','Hand Me Down','Guitar'],['crazy','Crazy','Guitar + Keys'],['thelastsong','The Last Song','Guitar'],['spidersong','Spider Song','Acoustic'],['royl','Rest Of Your Life','Guitar']];
+const SONGS=[['hmd','Hand Me Down','Guitar']];
 const DIFFS=[['easy','Rookie','Easy','#3dff7a'],['medium','Regular','Medium','#ffd23f'],['hard','Hero','Hard','#ff3ebf'],['beat','Beat check','A note on every beat. Use it to test if the game is in sync for you.','#46e8ff']];
 const COL=['#3dff7a','#ff3ebf','#ffd23f','#2de2ff','#ff9f43'],KEYL=['A','S','D','F','G'];
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem('bs_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('bs_'+k,JSON.stringify(v))}catch(e){}}};
 const touchy=matchMedia('(pointer:coarse)').matches;
 const opt={mode:store.get('mode',touchy?'tap':'strum'),speed:store.get('speed',1),nofail:store.get('nofail',0),lefty:store.get('lefty',0),cal:store.get('cal',0)};
-let CH=null,diff='medium',selSong=store.get('song',0),scr='title';
+let CH=null,diff='medium',selSong=0,scr='title';
 const stageEl=$('stage'),cv=$('gl');
 const inFrame=window!==window.parent;
 
@@ -400,12 +400,12 @@ function spark(x,y,z,c,n,up){const col=new THREE.Color(c);const P=sparks.geometr
 function stepSparks(dt){const P=sparks.geometry.attributes.position;for(let i=0;i<sparkData.length;i++){const d=sparkData[i];if(d.life<=0)continue;d.life-=dt;d.v.y-=9*dt;P.array[i*3]+=d.v.x*dt;P.array[i*3+1]+=d.v.y*dt;P.array[i*3+2]+=d.v.z*dt;if(d.life<=0)P.array[i*3+1]=-99}P.needsUpdate=true;sparks.geometry.attributes.color.needsUpdate=true}
 
 /* ---------- menus ---------- */
-fetch(BASE+'charts.json?v=5').then(r=>r.json()).then(j=>{CH=j;for(const k in CH){const c=CH[k],b=60/c.bpm,a=[];for(let i=Math.ceil((1.5-c.offset)/b);c.offset+i*b<c.dur-1;i++)a.push([+(c.offset+i*b).toFixed(3),1<<[0,1,2,1][((i%4)+4)%4],0]);c.diff.beat=a}renderSet()}).catch(()=>{$('pressStart').textContent='Could not load — refresh to try again'});
+fetch(BASE+'charts.json?v=6').then(r=>r.json()).then(j=>{CH=j;for(const k in CH){const c=CH[k],b=60/c.bpm,a=[];for(let i=Math.ceil((1.5-c.offset)/b);c.offset+i*b<c.dur-1;i++)a.push([+(c.offset+i*b).toFixed(3),1<<[0,1,2,1][((i%4)+4)%4],0]);c.diff.beat=a}renderSet()}).catch(()=>{$('pressStart').textContent='Could not load — refresh to try again'});
 function rating(sid){const n=CH[sid].diff.expert;return Math.max(1,Math.min(5,Math.round(n.length/CH[sid].dur*1.1)))}
 function renderSet(){$('songs').innerHTML=SONGS.map(([sid,t,p],i)=>{const r=rating(sid);p=CH[sid].label||p;const dl=DIFFS.slice(0,3).map(([k,l])=>{const hs=store.get(`hs_${sid}_${k}`,null);return `<span class="dl${hs?' on':''}" title="${l}${hs?': '+hs.score:''}">${l[0]}</span>`}).join('');
   return `<li data-i="${i}" class="${i===selSong?'sel':''}"><span class="n">${i+1}</span><span><div class="t">${t}${CH[sid].v===3?' <span style="font:800 11px Barlow;letter-spacing:.08em;background:#46e8ff;color:#001;border-radius:4px;padding:2px 6px;vertical-align:middle">NEW HITS</span>':''}</div><div class="p">${p} · <span class="dots">${'●'.repeat(r)}</span><span style="opacity:.25">${'●'.repeat(5-r)}</span></div></span><span class="r">${dl}</span></li>`}).join('')}
 $('songs').addEventListener('click',e=>{const li=e.target.closest('li');if(!li)return;selSong=+li.dataset.i;store.set('song',selSong);openDiff()});
-function openDiff(){const [sid,t,p]=SONGS[selSong];$('dfSong').textContent=t;$('dfPart').textContent=`Song ${selSong+1} of 15 · you play: ${CH[sid].label||p}`;diff=store.get('diff_'+sid,store.get('lastdiff','medium'));if(diff==='expert'||!CH[sid].diff[diff])diff='medium';
+function openDiff(){const [sid,t,p]=SONGS[selSong];$('dfSong').textContent=t;$('dfPart').textContent=`Song ${selSong+1} of ${SONGS.length} · you play: ${CH[sid].label||p}`;diff=store.get('diff_'+sid,store.get('lastdiff','medium'));if(diff==='expert'||!CH[sid].diff[diff])diff='medium';
   $('diffs').innerHTML=DIFFS.map(([k,l,s,c])=>{const hs=store.get(`hs_${sid}_${k}`,null);const n=CH[sid].diff[k].length;return `<button data-d="${k}" class="${k===diff?'sel':''}"><span class="bolt">${k==='beat'?'♪':'⚡'.repeat(k==='easy'?1:k==='medium'?2:3)}</span><span><div class="nm">${l}</div><div class="sub">${s} · ${n} notes</div></span><span class="best">${hs?`<span style="color:#ffcc33">${'★'.repeat(hs.stars)}</span><br>${hs.score.toLocaleString()}`:'—'}</span></button>`}).join('');scr='diff';show('diff')}
 $('diffs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;diff=b.dataset.d;store.set('lastdiff',diff);store.set('diff_'+SONGS[selSong][0],diff);firstHelp()});
 $('dfBack').onclick=goSet;
@@ -445,7 +445,7 @@ let G=null,held=[0,0,0,0,0];
 async function start(i){
   ensureCtx();let [sid,title,part]=SONGS[i];part=CH[sid].label||part;scr='loading';show('loading');$('ldT').textContent=title;
   try{if(!cache[sid]){let a=0,b=0;const up=()=>$('ldP').textContent=`Loading the band… ${((a+b)/1048576).toFixed(1)} MB`;
-      const [x,y]=await Promise.all([load(`${BASE}audio/${sid}-band.mp3?v=4`,n=>{a=n;up()}),load(`${BASE}audio/${sid}-guitar.mp3?v=4`,n=>{b=n;up()})]);cache={[sid]:[x,y]}}}
+      const [x,y]=await Promise.all([load(`${BASE}audio/${sid}-band.mp3?v=6`,n=>{a=n;up()}),load(`${BASE}audio/${sid}-guitar.mp3?v=6`,n=>{b=n;up()})]);cache={[sid]:[x,y]}}}
   catch(e){$('ldP').textContent='Could not load this song. Check your connection and try again.';setTimeout(goSet,2500);return}
   const [bandBuf,gtrBuf]=cache[sid];const c=CH[sid],beat=60/c.bpm;let dec=c.pk?peakT(bandBuf,60)-c.pk:0;if(Math.abs(dec)>.12)dec=0;window.__dec=dec;
   const notes=c.diff[diff].map(n=>[n[0],(n[1]&15)|(n[1]&16?8:0),n[2]]).map(([t,m,s],k)=>({t,m,s,k,lanes:[0,1,2,3,4].filter(l=>m>>l&1),hit:0,miss:0,sp:-1,hopo:0,dropped:0,hitAt:0}));
@@ -504,7 +504,7 @@ addEventListener('keydown',e=>{
   if(scr==='title'&&(e.code==='Enter'||e.code==='Space')){e.preventDefault();goMode();return}
   if(scr==='mode'){const m=e.code==='Digit1'||e.code==='KeyS'?'strum':e.code==='Digit2'||e.code==='KeyN'?'tap':e.code==='Enter'?opt.mode:null;if(m){e.preventDefault();opt.mode=m;store.set('mode',m);segs();goSet()}return}
   if(scr==='setlist'&&e.code==='Enter'){e.preventDefault();openDiff();return}
-  if(scr==='setlist'&&(e.code==='ArrowDown'||e.code==='ArrowUp')){e.preventDefault();selSong=(selSong+(e.code==='ArrowDown'?1:14))%15;renderSet();document.querySelector('.songs li.sel')?.scrollIntoView({block:'nearest'});return}
+  if(scr==='setlist'&&(e.code==='ArrowDown'||e.code==='ArrowUp')){e.preventDefault();selSong=(selSong+(e.code==='ArrowDown'?1:SONGS.length-1))%SONGS.length;renderSet();document.querySelector('.songs li.sel')?.scrollIntoView({block:'nearest'});return}
   if(scr==='diff'&&(e.code==='ArrowDown'||e.code==='ArrowUp')){e.preventDefault();const i=DIFFS.findIndex(d=>d[0]===diff);diff=DIFFS[(i+(e.code==='ArrowDown'?1:3))%4][0];for(const b of $('diffs').children)b.classList.toggle('sel',b.dataset.d===diff);return}
   if(scr==='diff'&&e.code==='Enter'){e.preventDefault();store.set('lastdiff',diff);store.set('diff_'+SONGS[selSong][0],diff);firstHelp();return}
   if(scr==='diff'&&e.code==='Escape'){goSet();return}
