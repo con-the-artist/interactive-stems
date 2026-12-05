@@ -435,7 +435,7 @@ function pollPad(){const gps=navigator.getGamepads?navigator.getGamepads():[];fo
 
 /* ---------- render ---------- */
 let lastHud={};
-function autoplay(t){if(location.hash!=='#autoplay')return;for(let k=G.next;k<G.notes.length;k++){const n=G.notes[k];if(n.t>t+.005)break;if(!n.hit&&!n.miss&&Math.abs(n.t-t)<.03){held=[0,0,0,0,0];for(const l of n.lanes)held[l]=1;hitNote(n,t)}}if(!G.sus&&G.notes[G.lastHitIdx]&&t-G.lastHit>.12)held=[0,0,0,0,0];if(G.sp>=.5&&!G.spOn)activateSP()}
+function autoplay(t){if(location.hash!=='#autoplay')return;for(let k=G.next;k<G.notes.length;k++){const n=G.notes[k];if(n.t>t+.005)break;if(!n.hit&&!n.miss&&t-n.t>=-.004&&t-n.t<G.win*.9){held=[0,0,0,0,0];for(const l of n.lanes)held[l]=1;hitNote(n,t)}}if(!G.sus&&G.notes[G.lastHitIdx]&&t-G.lastHit>.12)held=[0,0,0,0,0];if(G.sp>=.5&&!G.spOn)activateSP()}
 function hud(force){const set=(k,v,f)=>{if(force||lastHud[k]!==v){lastHud[k]=v;f(v)}};const t=G.pt;
   set('score',G.score,v=>$('score').textContent=v.toLocaleString());set('streak',G.streak,v=>$('streak').textContent=v+' note streak');
   const m=G.mult;set('mult',m+'|'+G.spOn,()=>{const n=$('multN');n.textContent=m+'x';n.style.color=G.spOn?'#46e8ff':['#fff','#ffb02e','#25d63a','#c45bff'][Math.min(3,Math.floor(G.streak/10))];$('multArc').style.stroke=G.spOn?'#46e8ff':'#ffb02e'});
