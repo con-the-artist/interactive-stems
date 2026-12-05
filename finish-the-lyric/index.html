@@ -43,7 +43,7 @@ html.emb body{min-height:0;background:transparent;padding:16px 10px 24px}
 .save{width:min(100%,420px);background:var(--paper);border:3px solid var(--line);border-radius:10px;padding:14px;text-align:left;display:grid;gap:10px}
 .save label{font-family:"Press Start 2P",monospace;font-size:9px}
 .save input{font:inherit;font-size:24px;padding:8px 12px;border:3px solid var(--line);border-radius:6px;background:#fff;color:#121a2e;min-height:48px;width:100%}
-.avs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.avs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .avs button{padding:4px;background:var(--win);border:3px solid var(--line);border-radius:6px;min-height:52px;display:grid;place-items:center}
 .avs button .av{width:100%;height:auto;aspect-ratio:1;border:0}
 .avs button[aria-pressed=true]{background:var(--yel);outline:3px solid var(--red);outline-offset:1px}
@@ -182,7 +182,13 @@ const AVS=[
  {skin:"#f6d7c8",hair:"#c8452c",style:"bob",bg:"#f6d23a",shirt:"#e0443e"},
  {skin:"#99613b",hair:"#ff7ab8",style:"bun",bg:"#2f6fe0",earring:1,shirt:"#ffffff"},
  {skin:"#5a3520",hair:"#e0443e",style:"beanie",bg:"#ffb0a6",beard:"#2a1a12",shirt:"#121a2e"},
- {skin:"#efd0ae",hair:"#3d7be0",style:"spiky",bg:"#121a2e",glasses:1,shirt:"#f6d23a"}
+ {skin:"#efd0ae",hair:"#3d7be0",style:"spiky",bg:"#121a2e",glasses:1,shirt:"#f6d23a"},
+ {skin:"#e8c4a2",hair:"#5a3a22",style:"short",bg:"#9fc2fb",beard:"#b8916e",shirt:"#6b7a99"},
+ {skin:"#8a5a36",hair:"#1b1410",style:"buzz",bg:"#f6d23a",shirt:"#e0443e"},
+ {skin:"#f1cfb5",hair:"#d9b25a",style:"cap",cap:"#e0443e",bg:"#4b8df0",shirt:"#ffffff"},
+ {skin:"#6b4026",hair:"#141016",style:"curlytop",bg:"#ff8a7a",shirt:"#2f6fe0"},
+ {skin:"#d6a77a",hair:"#3a2618",style:"sidepart",bg:"#121a2e",shirt:"#f6d23a"},
+ {skin:"#f0c8a8",hair:"#b5542c",style:"short",bg:"#a8c0e6",beard:"#b5542c",shirt:"#2a2f45"}
 ];
 function avatarSVG(i){
   const a=AVS[(i|0)%AVS.length];const P={};const set=(x,y,c)=>{if(x>=0&&x<16&&y>=0&&y<16)P[x+","+y]=c};
@@ -203,8 +209,12 @@ function avatarSVG(i){
     if(a.style==="spiky"){if(top&&y>=3)set(x,y,H);if(y===2&&x>=4&&x<=11)set(x,y,H);if(y===1&&x>=4&&x<=11&&x%2===0)set(x,y,H)}
     else if(a.style==="beanie"){if(y>=2&&y<=5&&x>=3&&x<=12)set(x,y,H);if(y===5&&x>=3&&x<=12)set(x,y,"#ffffff")}
     else if(a.style==="afro"){if(top)set(x,y,H)}
+    else if(a.style==="buzz"){if(top&&y>=3)set(x,y,H)}
+    else if(a.style==="cap"){if(y>=2&&y<=4&&x>=4&&x<=11)set(x,y,a.cap);if(y===5&&x>=4&&x<=13)set(x,y,a.cap);if(y===3&&x===8)set(x,y,"#ffffff");if(y>=6&&y<=7&&(x===4||x===11)&&face(x,y))set(x,y,H)}
+    else if(a.style==="curlytop"){if(top)set(x,y,H);if(y===1&&x>=5&&x<=10&&x%2===1)set(x,y,H);if(y===2&&x>=4&&x<=11)set(x,y,H)}
+    else if(a.style==="sidepart"){if(top)set(x,y,H);if(y===6&&x>=4&&x<=7)set(x,y,H);if(y===3&&x===9)set(x,y,a.skin)}
     else if(top)set(x,y,H);
-    if((a.style==="short"||a.style==="bun"||a.style==="bob"||a.style==="long"||a.style==="braids")&&y>=5&&y<=7&&(x===4||x===11)&&face(x,y))set(x,y,H);
+    if((a.style==="short"||a.style==="sidepart"||a.style==="curlytop"||a.style==="bun"||a.style==="bob"||a.style==="long"||a.style==="braids")&&y>=5&&y<=7&&(x===4||x===11)&&face(x,y))set(x,y,H);
   }
   // features
   const D="#121a2e";set(6,9,D);set(9,9,D);set(7,12,"#b5473f");set(8,12,"#b5473f");
