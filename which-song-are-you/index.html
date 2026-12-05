@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which Song Are You?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: honest, warm, a little cheeky, never cruel to the ex
+   IDEA: a scrapbook page taped onto an airbrushed sky poster (Airbrush Poster look)
+   PICTURE: the quiz card itself, with a blurred giant title glowing behind it
+   COLOUR and TYPE: sky blue field, white paper, sharp album red; Anton poster caps + Inter + Caveat scribbles
+   LAYOUT: one centred column, question card is the hero, result becomes a taped polaroid */
+:root{color-scheme:light dark;--sky1:light-dark(#2f7fe0,#0a1a3a);--sky2:light-dark(#9fd0ff,#1d3d78);--paper:light-dark(#fffdf8,#f3efe6);--ink:#141414;--red:#e0261d;--white:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;background:radial-gradient(120% 70% at 50% 0%,var(--sky2),var(--sky1) 70%) fixed}
+button{font:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;text-align:center;padding:clamp(28px,5vw,56px) 16px 8px;overflow:hidden}
+.ghost{position:absolute;left:50%;top:6px;transform:translateX(-50%);font:clamp(80px,17vw,220px)/.9 Anton,Impact,sans-serif;color:#fff;opacity:.55;filter:blur(14px);white-space:nowrap;pointer-events:none;user-select:none}
+.hero h1{position:relative;margin:0;font:clamp(40px,8vw,84px)/1 Anton,Impact,sans-serif;color:#fff;text-transform:uppercase;letter-spacing:.01em;text-shadow:0 6px 30px rgba(10,30,80,.35);text-wrap:balance}
+.hero h1 span{color:var(--red)}
+.byline{position:relative;margin:10px 0 0;color:#fff;font-weight:800;font-size:14px;white-space:nowrap}
+.byline em{font-style:normal;color:#fff;opacity:.85;font-weight:600}
+</style>
+<header class="hero">
+  <div class="ghost" aria-hidden="true">HEARTBREAK</div>
+  <h1>Which song are <span>you?</span></h1>
+  <p class="byline">THIS IS A BREAKUP ALBUM <em>by</em> CON THE ARTIST</p>
+</header>
+
+<style>
+.stage{max-width:640px;margin:0 auto;padding:18px 16px 56px}
+.card{position:relative;background:var(--paper);border-radius:6px;padding:clamp(22px,4vw,36px);box-shadow:0 2px 0 rgba(0,0,0,.05),0 24px 60px rgba(10,30,80,.35);transform:rotate(-.6deg)}
+.tape{position:absolute;top:-14px;width:110px;height:30px;background:rgba(255,255,255,.65);box-shadow:0 1px 3px rgba(0,0,0,.12);backdrop-filter:blur(2px)}
+.tape.l{left:18px;transform:rotate(-7deg)}.tape.r{right:18px;transform:rotate(6deg)}
+.prog{display:flex;align-items:center;gap:12px;margin-bottom:18px;font-weight:800;font-size:14px}
+.bar{flex:1;height:8px;background:#e9e4da;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--red);transition:width .35s ease}
+.q{margin:0 0 20px;font:clamp(26px,5vw,36px)/1.08 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em;text-wrap:balance}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;text-align:left;background:#fff;border:2px solid #1a1a1a;border-radius:10px;padding:12px 14px;font-weight:600;font-size:16px;color:var(--ink);transition:transform .12s,background .12s,box-shadow .12s;box-shadow:3px 3px 0 #1a1a1a}
+.opt b{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px}
+.opt:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--red)}
+.opt:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.opt.pick{background:var(--red);color:#fff;border-color:var(--red)}
+.opt.pick b{background:#fff;color:var(--red)}
+.nav{display:flex;justify-content:space-between;margin-top:18px}
+.ghostbtn{background:none;border:0;color:#555;font-weight:600;padding:10px 4px;min-height:44px}
+.ghostbtn:disabled{visibility:hidden}
+.note{font:22px/1.1 Caveat,cursive;color:var(--red);margin:0 0 6px}
+.intro p{margin:0 0 14px}
+.big{display:inline-block;background:var(--red);color:#fff;border:0;border-radius:99px;padding:15px 30px;min-height:48px;font-weight:800;font-size:17px;box-shadow:0 8px 22px rgba(224,38,29,.4);text-decoration:none}
+.big:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.slide{animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+</style>
+<main class="stage">
+  <section class="card" id="card" aria-live="polite">
+    <span class="tape l"></span><span class="tape r"></span>
+    <div class="intro" id="intro">
+      <p class="note">20 questions. 15 songs. One of them is you.</p>
+      <p>Answer honestly. Nobody's judging (except maybe your group chat). At the end you'll get your song from <strong>THIS IS A BREAKUP ALBUM</strong>, the story behind it, and a card to share.</p>
+      <button class="big" id="start">Take the quiz</button>
+    </div>
+  </section>
+</main>
+
+<style>
+.res{text-align:center}
+.res .num{font:700 15px Inter;letter-spacing:.02em;color:var(--red)}
+.res h2{margin:4px 0 6px;font:clamp(44px,10vw,76px)/1 Anton,Impact,sans-serif;text-transform:uppercase;text-wrap:balance}
+.res .sub{font:26px/1.1 Caveat,cursive;color:#333;margin:0 0 16px}
+.res .why{text-align:left;margin:0 0 16px}
+.quote{text-align:left;border-left:4px solid var(--red);padding:4px 0 4px 14px;margin:0 0 22px;font-style:italic;color:#333}
+.quote small{display:block;font-style:normal;font-weight:800;margin-top:6px;color:var(--ink);white-space:nowrap}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.alt{background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:99px;padding:13px 22px;min-height:48px;font-weight:800}
+.alt:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.runners{margin:24px 0 0;padding-top:16px;border-top:1px dashed #bbb;text-align:left;font-size:14px}
+.runners h3{margin:0 0 8px;font-size:14px}
+.row{display:flex;align-items:center;gap:10px;margin:6px 0}
+.row span{flex:0 0 150px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .m{flex:1;height:8px;background:#eee;border-radius:99px;overflow:hidden}
+.row .m i{display:block;height:100%;background:var(--ink)}
+.row em{flex:none;font-style:normal;width:40px;text-align:right}
+.shot{display:none;margin:18px auto 0;max-width:260px;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.shot.on{display:block}
+.hint{font-size:13px;color:#555;margin:8px 0 0}
+footer{text-align:center;color:#fff;font-size:13px;padding:0 16px 30px;opacity:.9}
+@media(max-width:600px){.row span{flex-basis:120px}}
+</style>
+<footer>Made for fans of <span style="white-space:nowrap">CON THE ARTIST</span> · contheartist.com</footer>
+
+<script>
+{
+const S={
+SB:{n:1,t:"Something Beautiful",sub:"you're the opening credits",why:"You don't skip the intro. You're the person who sees a beginning in every ending, already noticing the light coming through, even when everything else is still loading.",q:"I needed an intro to the album."},
+SW:{n:2,t:"SORRWHY?",sub:"you replay the moment you didn't fight",why:"You knew how you felt. You even said it. But when it counted, you watched it go. Now you're stuck between an apology and a question you can't stop asking yourself.",q:"I am trying to spell “sorry,” but I cannot get past the “why?”"},
+DY:{n:3,t:"Delete You.",sub:"error: file cannot be deleted",why:"Every smell, song, movie and good meal leads back to them. You've tried to move on, clear the cache, empty the trash, and the memory keeps restoring itself anyway.",q:"Have you ever had a problem deleting a file off your computer… Yeh same, except with my ex."},
+WG:{n:4,t:"Where's Your Girlfriend",sub:"everyone asks about them first",why:"Your name got tangled up with someone else's. Now every hangout turns into “wait, where are they?” and you're figuring out who you are when it's just you.",q:"This is the start of my breakup songs era."},
+RM:{n:5,t:"Read Your Mind",sub:"ignorance is bliss, turned up loud",why:"Part of you wants to know what they really thought. A bigger part is glad you can't. You'd rather keep the volume up and the questions down. Pure Y2K energy.",q:"This is my “Blur – Song 2” or tribute to my love for Y2K."},
+SC:{n:6,t:"So Cold",sub:"you felt the temperature drop",why:"You noticed the exact moment the warmth left the room. You're still working out how someone who loved you could turn so cold, and you're carrying it with real grace.",q:"This is my ode to The Killers and Kings of Leon."},
+TS:{n:7,t:"This Is The Sound",sub:"chaos, in the best way",why:"You don't do heartbreak quietly. It pushes, pulls, speeds up and slows down, then explodes into something loud and alive. You turn the pain into a mosh pit.",q:"Yeah, rock n roll ain't dead."},
+DL:{n:8,t:"Dirty Laundry",sub:"you miss the little things",why:"It's not the big moments you miss. It's the mess, the chores, the laundry basket. You find beauty in the ordinary, and that's what makes it hit so hard.",q:"This might be my fav track on the album."},
+DC:{n:9,t:"Dog Catcher",sub:"chased, caught, then let go",why:"They made you feel chosen, like you finally belonged somewhere. Then once they had you, they let go. You're learning some people just want to know they can catch you.",q:"I feel like a mutt who got tossed aside."},
+OY:{n:10,t:"Only You",sub:"grateful even for the fights",why:"You know love isn't perfect. You'd rather argue with the right person than smile with the wrong one. Messy, honest, and all in.",q:"If I was going to smile, cry, love, or break… then it would only be for her."},
+HM:{n:11,t:"Hand Me Down",sub:"once someone's favourite sweater",why:"You live in the nostalgia: night walks, sunrise streets, feeling infinite. Even when it ended for the right reasons, there's a quiet ache about being passed along.",q:"We've all felt like someone else's hand me down sweater at one point or another… this is just what it sounds like."},
+CR:{n:12,t:"Crazy",sub:"you still want them (and you know it)",why:"Highs, lows, push and pull. Is it crazy to still want someone who put you through it? Kinda. You're honest about it, and that's why your friends love you.",q:"This song almost didn't make the album, but it's standing out as a fav amongst friends."},
+LS:{n:13,t:"The Last Song",sub:"you're over it, with love",why:"You've said everything you needed to say. No bitterness, just a thank you to who they were, and the door closing softly behind you. You're ready to move on.",q:"This is my “I'm over her” song."},
+SP:{n:14,t:"Spider Song",sub:"you wish them well, honestly",why:"Just you, a guitar and a quiet living room. You've let go gently and you genuinely want them to be okay. That's rare, and it's beautiful.",q:"This is about wishing someone well."},
+RL:{n:15,t:"Rest Of Your Life",sub:"don't play it safe",why:"You're done living by the rules. Make mistakes, start the band, leave what looks good on paper. You walk out of the breakup and straight into who you're meant to be.",q:"Make mistakes, go give yourself a try, don't play it safe."}
+};
+const Q=[
+["It's 2am and you can't sleep. You're…",[["Scrolling old photos of you two","HM DY"],["Rehearsing what you should've said","SW CR"],["Writing it all down in your notes app","LS SB"],["Blasting something loud, windows down","TS RL"]]],
+["Someone at a party asks where your other half is. You…",[["Say “they're good” and change the subject","WG SC"],["Tell the whole story, no filter","TS CR"],["Laugh it off. You're doing fine","RL SP"],["Suddenly really need a drink refill","WG DY"]]],
+["You find their hoodie in your closet.",[["Wear it. Obviously.","HM CR"],["Wash it and fold it like old times","DL OY"],["Drop it at their door with a kind note","SP LS"],["Straight to the donation bin","DY RL"]]],
+["Pick a texture.",[["A worn-in vintage sweater","HM DL"],["A cold window in January","SC SW"],["Static on an old TV","DY RM"],["Fresh paint on a blank canvas","SB RL"]]],
+["What hurt the most?",[["How easy they made leaving look","DC SC"],["How easily I let it go","SW HM"],["Never knowing what they really thought","RM CR"],["Everyone else's questions","WG DY"]]],
+["Your breakup soundtrack is mostly…",[["Just a voice and an acoustic guitar","SP HM"],["Loud guitars, sweaty and chaotic","TS RM"],["Strings. The cinematic kind.","RL SB"],["A trumpet that makes you cry in the kitchen","DL OY"]]],
+["Honest moment: would you get back together?",[["In a heartbeat. I know, I know.","CR OY"],["Maybe, if they came after me first","DC SW"],["No, but I'll always love who they were","LS SP"],["Absolutely not. New chapter.","RL DY"]]],
+["Your love language in the relationship was…",[["Acts of service. I did the laundry.","DL OY"],["Quality time. Aimless night walks.","HM SB"],["Words. I said what I felt.","SW LS"],["The chase. I loved the chase.","DC RM"]]],
+["The thing you weirdly miss most is…",[["The arguments. At least we were talking.","OY CR"],["Their mess all over the place","DL DY"],["Feeling like I belonged to someone","DC WG"],["Honestly? Nothing. I miss me.","RL LS"]]],
+["Where do you go to clear your head?",[["A long drive with no destination","OY SW"],["Your old street at sunrise","HM SB"],["A packed basement show","TS RM"],["The living room floor with a guitar","SP DL"]]],
+["How did it end?",[["Slowly. They just got colder.","SC RM"],["They chased me, then let me go","DC CR"],["I didn't fight for it","SW WG"],["It ran its course. We both knew.","LS HM"]]],
+["Your ex texts “hey.” You…",[["Reply instantly, regret it instantly","CR DC"],["Leave it on read. Character development.","RL LS"],["Screenshot it to the group chat","WG TS"],["Type, delete, type, delete","DY SW"]]],
+["Pick a Y2K treasure.",[["A flip phone and a burned CD","RM DY"],["A skateboard covered in stickers","RL TS"],["A mixtape with their handwriting on it","HM OY"],["A disposable camera, never developed","SB DL"]]],
+["Your friends would call your post-breakup era…",[["Unhinged but iconic","TS CR"],["Quietly healing","SP LS"],["Pretending everything's fine","RM WG"],["Ice cold. Nobody gets in.","SC DY"]]],
+["If you could say one thing to them now, it'd be…",[["“Thank you for everything.”","LS SP"],["“Why didn't I fight for us?”","SW CR"],["“How did you get so cold?”","SC DC"],["“If I had to fight with anyone, I'm glad it was you.”","OY DL"]]],
+["Pick a time of day.",[["Sunrise","HM RL"],["The first second a song kicks in","SB OY"],["3am","CR SC"],["Golden hour, windows open","SP DL"]]],
+["Biggest lesson so far?",[["Don't play it safe. Make mistakes.","RL TS"],["You can't delete people. You carry them.","DY HM"],["Know who you are on your own","WG LS"],["Some people just want to know they can catch you","DC RM"]]],
+["The memory that keeps popping up is…",[["Every song and every smell, all of it","DY SB"],["A certain kitchen and a laundry basket","DL SC"],["A fight that still ended in “I love you”","OY CR"],["The moment I watched it end and did nothing","SW DC"]]],
+["If your heartbreak were a movie, it'd be…",[["A neon-lit night-drive thriller","SC RM"],["A coming-of-age story","HM RL"],["A messy rom-com with no tidy ending","CR WG"],["A quiet indie film, happy-sad ending","SP LS"]]],
+["Pick the closing scene.",[["Credits roll over swelling strings","RL SB"],["Lights out while the last song plays","LS TS"],["A spider crosses the floor and you let it be","SP DC"],["You finally hit “Empty Trash”","DY SW"]]]
+];
+const K=Object.keys(S),cnt={};K.forEach(k=>cnt[k]=0);
+Q.forEach(q=>q[1].forEach(o=>o[1].split(' ').forEach(k=>cnt[k]++)));
+const card=document.getElementById('card'),L='ABCD';
+let i=0,ans=[];
+const tape='<span class="tape l"></span><span class="tape r"></span>';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function show(){
+  const [t,os]=Q[i];
+  card.innerHTML=tape+`<div class="slide"><div class="prog"><span>${i+1} / ${Q.length}</span><div class="bar"><i style="width:${(i/Q.length)*100}%"></i></div></div>
+  <h2 class="q">${esc(t)}</h2><div class="opts">${os.map((o,j)=>`<button class="opt${ans[i]===j?' pick':''}" data-j="${j}"><b>${L[j]}</b>${esc(o[0])}</button>`).join('')}</div>
+  <div class="nav"><button class="ghostbtn" id="back" ${i?'':'disabled'}>← Back</button><span></span></div></div>`;
+  card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.j,b));
+  document.getElementById('back').onclick=()=>{i--;show()};
+  requestAnimationFrame(()=>{const f=card.querySelector('.bar i');if(f)f.style.width=((i+1)/Q.length*100)+'%'});
+}
+function pick(j,b){
+  ans[i]=j;card.querySelectorAll('.opt').forEach(x=>x.classList.remove('pick'));b.classList.add('pick');
+  setTimeout(()=>{i++;i<Q.length?show():result()},260);
+}
+function score(){
+  const s={};K.forEach(k=>s[k]=0);
+  ans.forEach((j,qi)=>Q[qi][1][j][1].split(' ').forEach((k,w)=>s[k]+=(w?1:1.15)));
+  return K.map(k=>[k,s[k]/cnt[k]]).sort((a,b)=>b[1]-a[1]);
+}
+const url=t=>'https://open.spotify.com/search/'+encodeURIComponent('CON THE ARTIST '+t.replace(/[?.]/g,''));
+let cur;
+function result(){
+  const r=score(),k=r[0][0],s=S[k];cur=s;const top=r[0][1]||1;
+  card.innerHTML=tape+`<div class="res slide">
+  <div class="num">TRACK ${s.n} OF 15</div><h2>${esc(s.t)}</h2><p class="sub">${esc(s.sub)}</p>
+  <p class="why">${esc(s.why)}</p>
+  <blockquote class="quote">“${esc(s.q)}”<small>— CON THE ARTIST</small></blockquote>
+  <div class="acts"><a class="big" href="${url(s.t)}" target="_blank" rel="noopener">Listen now</a><button class="alt" id="save">Save my card</button><button class="alt" id="again">Retake</button></div>
+  <img class="shot" id="shot" alt="Your song card"><p class="hint" id="hint" hidden></p>
+  <div class="runners"><h3>Your close calls</h3>${r.slice(1,4).map(([kk,v])=>`<div class="row"><span>${esc(S[kk].t)}</span><div class="m"><i style="width:${Math.round(v/top*100)}%"></i></div><em>${Math.round(v/top*100)}%</em></div>`).join('')}</div></div>`;
+  document.getElementById('again').onclick=()=>{i=0;ans=[];show()};
+  document.getElementById('save').onclick=saveCard;
+  card.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function wrap(c,txt,x,y,max,lh){const w=txt.split(' ');let line='';for(const word of w){const t=line?line+' '+word:word;if(c.measureText(t).width>max&&line){c.fillText(line,x,y);line=word;y+=lh}else line=t}c.fillText(line,x,y);return y}
+async function drawCard(s){
+  try{await document.fonts.load('120px Anton');await document.fonts.load('60px Caveat')}catch(e){}
+  const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+  const g=c.createRadialGradient(W/2,0,100,W/2,300,1700);g.addColorStop(0,'#bfe2ff');g.addColorStop(1,'#2f7fe0');c.fillStyle=g;c.fillRect(0,0,W,H);
+  c.save();c.filter='blur(22px)';c.globalAlpha=.5;c.fillStyle='#fff';c.font='260px Anton';c.textAlign='center';c.fillText('HEARTBREAK',W/2,330);c.restore();
+  c.textAlign='center';c.fillStyle='#fff';c.font='64px Anton';c.fillText('WHICH SONG ARE YOU?',W/2,230);
+  c.save();c.translate(W/2,1000);c.rotate(-.02);c.shadowColor='rgba(10,30,80,.35)';c.shadowBlur=60;c.shadowOffsetY=24;c.fillStyle='#fffdf8';c.fillRect(-420,-560,840,1100);c.restore();
+  c.fillStyle='rgba(255,255,255,.7)';c.save();c.translate(260,450);c.rotate(-.12);c.fillRect(-90,-22,180,44);c.restore();c.save();c.translate(820,450);c.rotate(.1);c.fillRect(-90,-22,180,44);c.restore();
+  c.fillStyle='#141414';c.font='800 40px Inter';c.fillText("I'M",W/2,580);
+  c.fillStyle='#e0261d';c.font='800 34px Inter';c.fillText('TRACK '+s.n+' OF 15',W/2,640);
+  c.fillStyle='#141414';let sz=150;c.font=sz+'px Anton';const T=s.t.toUpperCase();while(c.measureText(T).width>720&&sz>70){sz-=6;c.font=sz+'px Anton'}c.fillText(T,W/2,640+sz+20);
+  let y=640+sz+110;c.fillStyle='#333';c.font='64px Caveat';y=wrap(c,s.sub,W/2,y,700,70);
+  c.fillStyle='#141414';c.font='38px Inter';y=wrap(c,s.why,W/2,y+90,680,54);
+  c.fillStyle='#e0261d';c.fillRect(W/2-60,1500,120,8);
+  c.fillStyle='#fff';c.font='54px Anton';c.fillText('THIS IS A BREAKUP ALBUM',W/2,1700);
+  c.font='800 40px Inter';c.fillText('CON THE ARTIST  ·  contheartist.com',W/2,1770);
+  return cv;
+}
+async function saveCard(){
+  const s=cur,cv=await drawCard(s),img=document.getElementById('shot'),hint=document.getElementById('hint');
+  const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
+  const name='My CON THE ARTIST song - '+s.t.replace(/[^A-Za-z0-9 ]/g,'')+'.png';
+  let ok=false;
+  try{const d=window.claude&&await window.claude.use('downloads');if(d){await d.save({filename:name,data:blob});ok=true}}catch(e){}
+  if(!ok){try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove()}catch(e){}}
+  img.src=cv.toDataURL('image/png');img.classList.add('on');
+  hint.hidden=false;hint.textContent=ok?'Saved! Post it to your story and tag @contheartist.':'If it didn’t download, press and hold the card (or right-click) to save it, then share it to your story.';
+}
+document.getElementById('start').onclick=()=>show();
+}
+</script>
+</body>
+</html>
