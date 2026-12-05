@@ -576,7 +576,7 @@ function draw(t,dt,playing){
       for(const l of n.lanes){const g=gems[gi++];g.visible=true;g.position.set(lx(l),0,z);g.scale.setScalar(1);const u=g.userData,spn=n.sp>=0&&!G.spBroken[n.sp];
         u.c.material=n.miss?M.miss:spn?M.spCap:M.cap[l];u.b.material=n.miss?M.miss:M.base[l];u.inn.visible=true;u.d.visible=true;u.r.visible=!!n.hopo&&!n.miss}}}
   for(;gi<gems.length;gi++)gems[gi].visible=false;for(;ti<tails.length;ti++)tails[ti].visible=false;
-  stepSparks(dt);bloom.strength=sp?1.0:.75}
+  stepSparks(dt);const glow=sp?1:G?Math.min(1,G.sp/.5)*.8:0;for(const m of M.cap)m.emissiveIntensity=.05+.5*glow;bloom.strength=.3+.6*glow}
 await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]);
 initGL();segs();relayLanes();frets[4].g.visible=false;keyCaps[4].kp.visible=false;flames[4].visible=false;requestAnimationFrame(frame);
 new ResizeObserver(size).observe(stageEl);addEventListener('load',postH);
