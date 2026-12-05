@@ -293,6 +293,57 @@ function wireSave(g){
     catch(err){$("er").textContent="Couldn't save right now — try again.";$("svb").disabled=false}};
 }
 
+/* ---------- story card: 1080x1920 image to post to Instagram Stories ---------- */
+function roundRect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+async function storyCard(g){
+  try{await document.fonts.ready}catch(e){}
+  const W=1080,H=1920,cv=document.createElement("canvas");cv.width=W;cv.height=H;const c=cv.getContext("2d");
+  const ink="#121a2e",red="#e0443e",blue="#4b8df0";
+  // backdrop
+  const gr=c.createLinearGradient(0,0,0,H);gr.addColorStop(0,"#2f6fe0");gr.addColorStop(.55,"#7fb2ff");gr.addColorStop(1,"#cfdcf0");c.fillStyle=gr;c.fillRect(0,0,W,H);
+  c.fillStyle="rgba(255,255,255,.18)";for(let y=40;y<H;y+=60)for(let x=(y/60%2)*30+20;x<W;x+=60)c.fillRect(x,y,6,6);
+  c.textAlign="center";c.fillStyle="#fff";c.font='54px "Press Start 2P", monospace';c.fillText("FINISH THE",W/2,230);c.fillText("LYRIC",W/2,310);
+  c.font='26px "Press Start 2P", monospace';c.fillStyle="#ffe58a";c.fillText("THIS IS A BREAKUP ALBUM",W/2,380);
+  // window
+  const X=90,Y=470,WW=900,WH=1080;c.fillStyle=ink;roundRect(c,X+16,Y+16,WW,WH,28);c.fill();
+  c.fillStyle="#a8c0e6";roundRect(c,X,Y,WW,WH,28);c.fill();c.lineWidth=7;c.strokeStyle=ink;c.stroke();
+  c.save();roundRect(c,X,Y,WW,WH,28);c.clip();c.fillStyle=red;c.fillRect(X,Y,WW,96);c.restore();
+  c.beginPath();c.moveTo(X,Y+96);c.lineTo(X+WW,Y+96);c.stroke();
+  c.textAlign="left";c.fillStyle="#fff";c.font='24px "Press Start 2P", monospace';c.fillText(g.won?"YOU_DID_IT.exe":"MY_SCORE.exe",X+34,Y+60);
+  [["#7fe08b",0],["#f6d23a",1],["#e0443e",2]].forEach(([col,i])=>{c.beginPath();c.arc(X+WW-150+i*52,Y+48,15,0,7);c.fillStyle=col;c.fill();c.lineWidth=5;c.strokeStyle=ink;c.stroke()});
+  // avatar
+  c.textAlign="center";
+  if(g.avatar!=null){const img=new Image();img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(avatarSVG(g.avatar).replace('class="av"','xmlns="http://www.w3.org/2000/svg" width="160" height="160"'));await img.decode().catch(()=>{});c.imageSmoothingEnabled=false;c.fillStyle=ink;c.fillRect(W/2-92,Y+150,184,184);c.drawImage(img,W/2-84,Y+158,168,168)}
+  const ny=g.avatar!=null?Y+400:Y+200;
+  if(g.name){c.fillStyle=ink;c.font='64px "VT323", monospace';c.fillText(g.name,W/2,ny)}
+  if(g.ig){c.fillStyle="#3b4a6b";c.font='40px "VT323", monospace';c.fillText("@"+g.ig,W/2,ny+44)}
+  c.font='30px "Press Start 2P", monospace';c.fillStyle=ink;c.fillText("SCORE",W/2,ny+(g.ig?120:90));
+  c.font='120px "Press Start 2P", monospace';c.fillStyle=red;c.fillText(g.score.toLocaleString(),W/2,ny+240);
+  c.font='70px "VT323", monospace';c.fillStyle=ink;c.fillText(`${g.right} / 20 lyrics right`,W/2,ny+330);
+  // progress blocks
+  const bw=66,gap=12,startX=(W-(10*bw+9*gap))/2;
+  for(let i=0;i<20;i++){const bx=startX+(i%10)*(bw+gap),by=ny+390+Math.floor(i/10)*48;c.fillStyle=i<g.res.length?(g.res[i]?blue:red):"#eef3fc";c.fillRect(bx,by,bw,30);c.lineWidth=6;c.strokeStyle=ink;c.strokeRect(bx,by,bw,30)}
+  // footer
+  c.fillStyle="#fff";c.font='34px "Press Start 2P", monospace';c.fillText("CAN YOU BEAT ME?",W/2,1700);
+  c.font='46px "VT323", monospace';c.fillStyle=ink;c.fillText("contheartist.com/finish-the-lyric",W/2,1780);
+  c.font='28px "Press Start 2P", monospace';c.fillStyle=red;c.fillText("CON THE ARTIST",W/2,1850);
+  return await new Promise(res=>cv.toBlob(res,"image/png"));
+}
+async function shareStory(g,btn){
+  const old=btn.textContent;btn.disabled=true;btn.textContent="MAKING CARD…";
+  try{
+    const blob=await storyCard(g);const file=new File([blob],"finish-the-lyric-score.png",{type:"image/png"});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      try{await navigator.share({files:[file]});btn.textContent="SHARED!";}catch(e){btn.textContent=old}
+    }else{
+      const url=URL.createObjectURL(blob);
+      $("shareOut").innerHTML=`<img src="${url}" alt="Your Finish the Lyric score card" style="width:min(100%,240px);border:3px solid var(--line);border-radius:8px;display:block;margin:0 auto 8px"><p class="hint" style="margin:0">On your phone: press and hold the card to save it, then add it to your Instagram story.</p><a class="go" href="${url}" download="finish-the-lyric-score.png" style="display:inline-block;margin-top:10px;text-decoration:none">DOWNLOAD CARD</a>`;
+      btn.textContent=old;
+    }
+  }catch(e){btn.textContent=old}
+  btn.disabled=false;
+}
+
 /* state */
 const ALL=DATA.flatMap((s,si)=>s[1].map((_,li)=>[si,li]));
 let mode="easy",best=store.get("best",0),deck=[],G=null,timer=null;
@@ -357,9 +408,13 @@ function over(){stopClip();
    <div class="badge">${won?"YOU<br>DID IT":"GAME<br>OVER"}</div>${prog()}
    <div class="card"><div class="px">FINISH THE LYRIC${isBest?" · NEW BEST":""}</div><div class="score">${s.toLocaleString()}</div><div>${G.right} / 20 lyrics right · Medium</div><div class="px" style="margin-top:12px">THIS IS A BREAKUP ALBUM<br>CON THE ARTIST</div></div>
    ${G.score>0?saveForm(G):""}
-   <p class="hint">Screenshot your card and tag @contheartist</p>
+   <button class="go" id="shr" style="background:var(--red);color:#fff">SHARE TO MY STORY</button>
+   <div id="shareOut" style="text-align:center"></div>
+   <p class="hint">Tag @contheartist when you post it</p>
    <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"><button class="go" id="ag">PLAY AGAIN</button><button class="go" id="hm" style="background:var(--paper);color:var(--ink)">MENU</button></div></div>`;
   if($("sv"))wireSave({score:G.score,right:G.right});
+  const sg={score:G.score,right:G.right,res:G.res.slice(),won};
+  $("shr").onclick=()=>shareStory({...sg,name:lastMine&&lastMine.score===sg.score?lastMine.name:"",avatar:lastMine&&lastMine.score===sg.score?lastMine.avatar:null,ig:lastMine&&lastMine.score===sg.score?lastMine.ig:""},$("shr"));
   $("ag").onclick=()=>{ctx();G={hearts:3,score:0,streak:0,right:0,total:0,res:[]};ask()};$("hm").onclick=home;
 }
 document.addEventListener("keydown",e=>{if(!G)return;if(e.key==="Enter"&&$("nx")&&document.activeElement!==$("nx")){$("nx").click();return}
