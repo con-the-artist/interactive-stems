@@ -21,6 +21,33 @@ button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible{outline:3px dashed var(--red);outline-offset:3px}
 .px{font-family:"Press Start 2P",ui-monospace,monospace}
 html.emb body{min-height:0;background:transparent;padding:16px 10px 24px}
+/* scoreboard + avatars */
+.stage-wrap{display:grid;grid-template-columns:minmax(0,720px) minmax(0,330px);gap:28px;align-items:start;justify-content:center;width:min(100%,1080px)}
+@media(max-width:980px){.stage-wrap{grid-template-columns:minmax(0,720px)}}
+.side{width:100%}
+.side .body{padding:16px}
+.lb{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.lb li{display:grid;grid-template-columns:28px 34px minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--paper);border:3px solid var(--line);border-radius:6px;padding:5px 8px;font-size:21px}
+.lb li .rk{font-family:"Press Start 2P",monospace;font-size:10px;text-align:center}
+.lb li:nth-child(1){background:#ffe58a;color:#121a2e}.lb li:nth-child(2){background:#e6ecf7;color:#121a2e}.lb li:nth-child(3){background:#f3c9a6;color:#121a2e}
+.lb li .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb li a.ig{color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.lb li a.ig:hover{color:var(--red)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.opt-l{font-family:"VT323",monospace!important;font-size:18px!important;color:var(--soft)}
+.lb li .sc{font-family:"Press Start 2P",monospace;font-size:10px;white-space:nowrap}
+.lb li.me{outline:3px dashed var(--red);outline-offset:2px}
+.av{width:30px;height:30px;display:block;border:2px solid var(--line);border-radius:4px;image-rendering:pixelated}
+.lb-empty{color:var(--soft);font-size:20px;text-align:center;padding:18px 6px}
+.lb-note{margin:10px 0 0;color:var(--soft);font-size:17px;text-align:center}
+.save{width:min(100%,420px);background:var(--paper);border:3px solid var(--line);border-radius:10px;padding:14px;text-align:left;display:grid;gap:10px}
+.save label{font-family:"Press Start 2P",monospace;font-size:9px}
+.save input{font:inherit;font-size:24px;padding:8px 12px;border:3px solid var(--line);border-radius:6px;background:#fff;color:#121a2e;min-height:48px;width:100%}
+.avs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.avs button{padding:4px;background:var(--win);border:3px solid var(--line);border-radius:6px;min-height:52px;display:grid;place-items:center}
+.avs button .av{width:100%;height:auto;aspect-ratio:1;border:0}
+.avs button[aria-pressed=true]{background:var(--yel);outline:3px solid var(--red);outline-offset:1px}
+.err{color:var(--red);font-size:19px;min-height:22px;margin:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -44,10 +71,16 @@ html.emb body{min-height:0;background:transparent;padding:16px 10px 24px}
 @keyframes blink{50%{background:var(--paper)}}
 .snd{background:var(--paper);border:2px solid var(--line);border-radius:4px;font-family:"Press Start 2P",monospace;font-size:8px;padding:6px 8px;min-height:30px;color:var(--ink)}
 </style>
+<div class="stage-wrap">
 <main class="win" aria-label="Finish the Lyric game">
  <div class="tb px"><b id="tt">FINISH_THE_LYRIC.exe</b><button class="snd" id="snd" aria-pressed="true">SOUND ON</button><span class="dots"><i></i><i></i><i></i></span></div>
  <div class="body" id="stage"></div>
 </main>
+<aside class="win side" aria-label="High scores">
+ <div class="tb px"><b>HIGH_SCORES.exe</b><span class="dots"><i></i><i></i><i></i></span></div>
+ <div class="body"><ol class="lb" id="lb"><li class="lb-empty" style="display:block;border:0;background:none">Loading scores…</li></ol><p class="lb-note" id="lbNote"></p></div>
+</aside>
+</div>
 
 <style>
 .start{display:grid;justify-items:center;text-align:center;gap:18px;padding:10px 0 6px}
@@ -138,6 +171,128 @@ const sfx={
 const sndBtn=()=>{$("snd").textContent=sfxOn?"SOUND ON":"SOUND OFF";$("snd").setAttribute("aria-pressed",sfxOn)};
 $("snd").onclick=()=>{sfxOn=!sfxOn;if(!sfxOn)stopClip();store.set("sfx",sfxOn);sndBtn();if(sfxOn){ctx();sfx.right()}};sndBtn();
 
+/* ---------- avatars: 10 pixel portraits, many skin tones, hair styles and colours ---------- */
+const AVS=[
+ {skin:"#f2d1b3",hair:"#6b4226",style:"short",bg:"#4b8df0",glasses:1,shirt:"#e0443e"},
+ {skin:"#7a4a2a",hair:"#1b1410",style:"afro",bg:"#ffd84a",shirt:"#2f6fe0"},
+ {skin:"#c98e5e",hair:"#141016",style:"long",bg:"#ff8a7a",earring:1,shirt:"#121a2e"},
+ {skin:"#4d2c1a",hair:"#2a1a12",style:"braids",bg:"#9fc2fb",shirt:"#f6d23a"},
+ {skin:"#e9bf9c",hair:"#f3d36b",style:"long",bg:"#e0443e",shirt:"#4b8df0"},
+ {skin:"#b98559",hair:"#1d1a18",style:"short",bg:"#7fb2ff",beard:1,shirt:"#2a2f45"},
+ {skin:"#f6d7c8",hair:"#c8452c",style:"bob",bg:"#f6d23a",shirt:"#e0443e"},
+ {skin:"#99613b",hair:"#ff7ab8",style:"bun",bg:"#2f6fe0",earring:1,shirt:"#ffffff"},
+ {skin:"#5a3520",hair:"#e0443e",style:"beanie",bg:"#ffb0a6",beard:"#2a1a12",shirt:"#121a2e"},
+ {skin:"#efd0ae",hair:"#3d7be0",style:"spiky",bg:"#121a2e",glasses:1,shirt:"#f6d23a"}
+];
+function avatarSVG(i){
+  const a=AVS[(i|0)%AVS.length];const P={};const set=(x,y,c)=>{if(x>=0&&x<16&&y>=0&&y<16)P[x+","+y]=c};
+  const face=(x,y)=>((x-7.5)/3.7)**2+((y-8.6)/4.3)**2<=1;
+  for(let y=0;y<16;y++)for(let x=0;x<16;x++)set(x,y,a.bg);
+  for(let y=14;y<16;y++)for(let x=2;x<14;x++)set(x,y,a.shirt);
+  for(let y=12;y<15;y++)for(let x=6;x<10;x++)set(x,y,a.skin);
+  // hair behind the face
+  const H=a.hair;
+  if(a.style==="long"||a.style==="braids")for(let y=4;y<15;y++){for(const x of[3,4,11,12])set(x,y,a.style==="braids"&&(x+y)%2?"#5a3b2a":H)}
+  if(a.style==="afro")for(let y=0;y<13;y++)for(let x=0;x<16;x++)if(((x-7.5)/6.6)**2+((y-6)/6)**2<=1)set(x,y,H);
+  if(a.style==="bob")for(let y=4;y<12;y++)for(const x of[3,4,11,12])set(x,y,H);
+  if(a.style==="bun")for(let y=0;y<4;y++)for(let x=5;x<11;x++)if(((x-7.5)/2.4)**2+((y-1.8)/1.7)**2<=1)set(x,y,H);
+  for(let y=0;y<16;y++)for(let x=0;x<16;x++)if(face(x,y))set(x,y,a.skin);
+  // hair on top
+  for(let y=0;y<16;y++)for(let x=0;x<16;x++){
+    const top=((x-7.5)/4.3)**2+((y-6.2)/4.6)**2<=1&&y<=5;
+    if(a.style==="spiky"){if(top&&y>=3)set(x,y,H);if(y===2&&x>=4&&x<=11)set(x,y,H);if(y===1&&x>=4&&x<=11&&x%2===0)set(x,y,H)}
+    else if(a.style==="beanie"){if(y>=2&&y<=5&&x>=3&&x<=12)set(x,y,H);if(y===5&&x>=3&&x<=12)set(x,y,"#ffffff")}
+    else if(a.style==="afro"){if(top)set(x,y,H)}
+    else if(top)set(x,y,H);
+    if((a.style==="short"||a.style==="bun"||a.style==="bob"||a.style==="long"||a.style==="braids")&&y>=5&&y<=7&&(x===4||x===11)&&face(x,y))set(x,y,H);
+  }
+  // features
+  const D="#121a2e";set(6,9,D);set(9,9,D);set(7,12,"#b5473f");set(8,12,"#b5473f");
+  if(a.glasses){for(const x of[5,6,9,10])set(x,8,D);for(const x of[5,7,8,10])set(x,9,D);set(5,10,D);set(6,10,D);set(9,10,D);set(10,10,D)}
+  if(a.beard)for(let y=11;y<=13;y++)for(let x=4;x<=11;x++)if(face(x,y)&&!(y===12&&(x===7||x===8)))set(x,y,typeof a.beard==="string"?a.beard:H);
+  if(a.earring){set(3,11,"#f6d23a");set(12,11,"#f6d23a")}
+  let s="";for(const k in P){const[x,y]=k.split(",");if(P[k]!=="#00000000")s+=`<rect x="${x}" y="${y}" width="1.05" height="1.05" fill="${P[k]}"/>`}
+  return `<svg class="av" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">${s}</svg>`;
+}
+
+/* ---------- PG name check ---------- */
+const BAD=JSON.parse(atob("WyJhc3Nob2xlIiwgImJhc3RhcmQiLCAiYmRzbSIsICJiZWFuZXIiLCAiYmlhdGNoIiwgImJpdGNoIiwgImJsb3dqb2IiLCAiYm9sbG9jayIsICJib25lciIsICJidGNoIiwgImNvY2siLCAiY3VudCIsICJkaWxkbyIsICJkdW1iYXNzIiwgImVyZWN0aW9uIiwgImZhZ2dvdCIsICJmYWdvdCIsICJmY2siLCAiZmV0aXNoIiwgImZ1Y2siLCAiZnVrIiwgImdvZGRhbW4iLCAiaGFuZGpvYiIsICJoZWlsIiwgImhpdGxlciIsICJpbmNlc3QiLCAiamFja2FzcyIsICJqaWdhYm9vIiwgImppaGFkIiwgImppenoiLCAia2lsbHlvdXJzZWxmIiwgImtrayIsICJtaWxmIiwgIm1vbGVzdCIsICJtdXJkZXIiLCAibmF6aSIsICJuaWdhIiwgIm5pZ2ciLCAibmlnZ2EiLCAibmlnZ2VyIiwgIm5pcHBsZSIsICJvcmdhc20iLCAicGFlZG8iLCAicGVkbyIsICJwZW5pcyIsICJwaHVrIiwgInBvcmNobW9ua2V5IiwgInBvcm4iLCAicHVzc3kiLCAicmFnaGVhZCIsICJyYXBpc3QiLCAicmVjdHVtIiwgInJldGFyZCIsICJyaW1qb2IiLCAic2FuZG5pZ2dlciIsICJzZW1lbiIsICJzaDF0IiwgInNoZW1hbGUiLCAic2hpdCIsICJzaHl0IiwgInNrYW5rIiwgInNsdXQiLCAic29kb215IiwgInNwZXJtIiwgInN1aWNpZGUiLCAic3dhc3Rpa2EiLCAidGVycm9yaXN0IiwgInRob3QiLCAidGl0dHkiLCAidG93ZWxoZWFkIiwgInRyYW5ueSIsICJ0d2F0IiwgInZhZ2luYSIsICJ2dWx2YSIsICJ3YW5rIiwgIndldGJhY2siLCAid2hpdGVwb3dlciIsICJ3aGl0ZXByaWRlIiwgIndob3JlIiwgIn5hbmFsIiwgIn5hbnVzIiwgIn5hcnNlIiwgIn5hc3MiLCAifmF6eiIsICJ+Ymxvb2R5IiwgIn5ib29iIiwgIn5ib29icyIsICJ+YnVnZ2VyIiwgIn5idXR0IiwgIn5jaGluayIsICJ+Y29vbiIsICJ+Y3JhcCIsICJ+Y3JpcHBsZSIsICJ+Y3VtIiwgIn5jdW1taW5nIiwgIn5kYW1uIiwgIn5kaWNrIiwgIn5kaWUiLCAifmRpayIsICJ+ZHVtYiIsICJ+ZHlrZSIsICJ+ZmFnIiwgIn5mYXQiLCAifmdhcmJhZ2UiLCAifmdvb2siLCAifmd5cHBvIiwgIn5neXBzeSIsICJ+aGF0ZSIsICJ+aGVlYiIsICJ+aG9lIiwgIn5ob21vIiwgIn5ob3JueSIsICJ+aWRpb3QiLCAifmlzaXMiLCAifmtpa2UiLCAifmtpbGwiLCAifmt5cyIsICJ+bGVzYm8iLCAifmxvc2VyIiwgIn5taWRnZXQiLCAifm1vbmciLCAifm5ha2VkIiwgIn5uZWdybyIsICJ+bnVkZSIsICJ+cGFraSIsICJ+cGlzcyIsICJ+cGlzc2VkIiwgIn5wb3JubyIsICJ+cHJpY2siLCAifnF1ZWVyIiwgIn5yYXBlIiwgIn5zZXgiLCAifnNleHkiLCAifnNwYXoiLCAifnNwaWMiLCAifnNwaWNrIiwgIn5zcG9vayIsICJ+c3R1cGlkIiwgIn5zdWNrcyIsICJ+dGl0cyIsICJ+dHJhc2giLCAifnVnbHkiLCAifnlpZCJd"));
+const RESERVED=["contheartist","con the artist","official","admin","moderator","claude"];
+function cleanName(raw){
+  const name=String(raw||"").replace(/\s+/g," ").trim();
+  if(name.replace(/^@/,"").length<2)return{ok:false,msg:"Pick a name with at least 2 characters."};
+  if(name.length>16)return{ok:false,msg:"Keep it to 16 characters or less."};
+  if(!/^@?[A-Za-z0-9 _.\-']+$/.test(name))return{ok:false,msg:"Letters, numbers, spaces, _ . - only."};
+  const flat=name.replace(/^@/,"").toLowerCase().replace(/[0@4]/g,m=>({"0":"o","@":"a","4":"a"}[m])).replace(/1|!|\|/g,"i").replace(/3/g,"e").replace(/5|\$/g,"s").replace(/7/g,"t").replace(/8/g,"b").replace(/9/g,"g");
+  const squash=flat.replace(/[^a-z]/g,"");const dedup=squash.replace(/(.)\1+/g,"$1");
+  const words=flat.split(/[^a-z]+/).filter(Boolean);const wordsD=words.map(w=>w.replace(/(.)\1+/g,"$1"));
+  const NOPE={ok:false,msg:"Let's keep it PG — try another name."};
+  for(const b of BAD){
+    if(b[0]==="~"){const w=b.slice(1);if(words.includes(w)||words.includes(w+"s")||wordsD.includes(w)||squash===w||squash===w+"s")return NOPE}
+    else{const bd=b.replace(/(.)\1+/g,"$1");if(squash.includes(b)||(bd.length>=4&&dedup.includes(bd)))return NOPE}
+  }
+  if(RESERVED.some(x=>squash.includes(x.replace(/\s/g,""))))return{ok:false,msg:"That name is taken — try another."};
+  return{ok:true,name};
+}
+
+function cleanIG(raw){
+  const v=String(raw||"").trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i,"").replace(/^@/,"").replace(/\/.*$/,"").replace(/\?.*$/,"");
+  if(!v)return{ok:true,ig:""};
+  if(!/^[A-Za-z0-9._]{1,30}$/.test(v))return{ok:false,msg:"That Instagram handle doesn't look right."};
+  const c=cleanName(v.length<2?v+"_":v.slice(0,16));
+  if(!c.ok&&c.msg.includes("PG"))return{ok:false,msg:"Let's keep the Instagram handle PG too."};
+  if(/contheartist/i.test(v.replace(/[._]/g,"")))return{ok:false,msg:"That Instagram handle is taken — use your own."};
+  return{ok:true,ig:v.toLowerCase()};
+}
+
+/* ---------- scoreboard storage ---------- */
+/* LIVE board: set SCORE_API to the shared database (see notes). Until then, scores are kept on this device only. */
+const SCORE_API=null; // e.g. {url:"https://xxxx.supabase.co",key:"public-anon-key"}
+const MAX_SCORE=20*600;
+const board={
+  async top(){
+    if(SCORE_API){const r=await fetch(`${SCORE_API.url}/rest/v1/scores?select=name,avatar,score,right_count,instagram&order=score.desc,created_at.asc&limit=10`,{headers:{apikey:SCORE_API.key,Authorization:"Bearer "+SCORE_API.key}});if(!r.ok)throw new Error("load");return (await r.json()).map(x=>({name:x.name,avatar:x.avatar,score:x.score,right:x.right_count,ig:x.instagram||""}))}
+    return store.get("lb",[]).sort((a,b)=>b.score-a.score).slice(0,10);
+  },
+  async add(e){
+    if(SCORE_API){const r=await fetch(`${SCORE_API.url}/rest/v1/scores`,{method:"POST",headers:{apikey:SCORE_API.key,Authorization:"Bearer "+SCORE_API.key,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({name:e.name,avatar:e.avatar,score:e.score,right_count:e.right,instagram:e.ig||null})});if(!r.ok)throw new Error("save");return}
+    const l=store.get("lb",[]);l.push(e);l.sort((a,b)=>b.score-a.score);store.set("lb",l.slice(0,50));
+  }
+};
+const IGI=`<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" style="vertical-align:-1px"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>`;
+let lastMine=null;
+async function drawBoard(){
+  const el=$("lb");
+  try{
+    const rows=await board.top();
+    el.innerHTML=rows.length?rows.map((x,i)=>`<li class="${lastMine&&x.name===lastMine.name&&x.score===lastMine.score?"me":""}"><span class="rk">${i+1}</span>${avatarSVG(x.avatar)}${x.ig&&/^[a-z0-9._]{1,30}$/.test(x.ig)?`<a class="nm ig" href="https://www.instagram.com/${esc(x.ig)}/" target="_blank" rel="noopener noreferrer" title="@${esc(x.ig)} on Instagram">${esc(x.name)} <span aria-hidden="true">${IGI}</span><span class="vh">(opens Instagram)</span></a>`:`<span class="nm">${esc(x.name)}</span>`}<span class="sc">${Number(x.score).toLocaleString()}</span></li>`).join(""):`<li class="lb-empty" style="display:block;border:0;background:none">No scores yet. Be the first!</li>`;
+  }catch(e){el.innerHTML=`<li class="lb-empty" style="display:block;border:0;background:none">Scores can't load right now.</li>`}
+  $("lbNote").textContent=SCORE_API?"Top 10 · all time":"Your top scores on this device";
+}
+function saveForm(g){
+  let pick=store.get("avatar",0);
+  return `<form class="save" id="sv"><label for="nm">ADD YOUR SCORE TO THE BOARD</label>
+   <input id="nm" maxlength="16" autocomplete="nickname" placeholder="Your name or @handle" value="${esc(store.get("name",""))}">
+   <label for="ig">INSTAGRAM <span class="opt-l">(optional — your name links to it)</span></label>
+   <input id="ig" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="@yourhandle" value="${esc(store.get("ig",""))}">
+   <label>PICK YOUR AVATAR</label>
+   <div class="avs" role="group" aria-label="Avatar">${AVS.map((_,i)=>`<button type="button" data-a="${i}" aria-pressed="${i===pick}" aria-label="Avatar ${i+1}">${avatarSVG(i)}</button>`).join("")}</div>
+   <p class="err" id="er" aria-live="polite"></p>
+   <button class="go" id="svb">SAVE SCORE</button></form>`;
+}
+function wireSave(g){
+  let pick=store.get("avatar",0);
+  $("sv").querySelectorAll(".avs button").forEach(b=>b.onclick=()=>{pick=+b.dataset.a;$("sv").querySelectorAll(".avs button").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+  $("sv").onsubmit=async e=>{e.preventDefault();
+    const c=cleanName($("nm").value);if(!c.ok){$("er").textContent=c.msg;return}
+    const ig=cleanIG($("ig").value);if(!ig.ok){$("er").textContent=ig.msg;return}
+    if(!(g.score>0&&g.score<=MAX_SCORE)){$("er").textContent="Score something first!";return}
+    $("svb").disabled=true;$("er").textContent="";
+    try{const entry={name:c.name,avatar:pick,score:g.score,right:g.right,ig:ig.ig};store.set("ig",ig.ig?"@"+ig.ig:"");await board.add(entry);store.set("name",c.name);store.set("avatar",pick);lastMine=entry;
+      $("sv").outerHTML=`<p class="hint">Saved! You're on the board as <b>${esc(c.name)}</b>.</p>`;sfx.right();drawBoard()}
+    catch(err){$("er").textContent="Couldn't save right now — try again.";$("svb").disabled=false}};
+}
+
 /* state */
 const ALL=DATA.flatMap((s,si)=>s[1].map((_,li)=>[si,li]));
 let mode="easy",best=store.get("best",0),deck=[],G=null,timer=null;
@@ -201,8 +356,10 @@ function over(){stopClip();
   $("stage").innerHTML=`<div class="over">
    <div class="badge">${won?"YOU<br>DID IT":"GAME<br>OVER"}</div>${prog()}
    <div class="card"><div class="px">FINISH THE LYRIC${isBest?" · NEW BEST":""}</div><div class="score">${s.toLocaleString()}</div><div>${G.right} / 20 lyrics right · Medium</div><div class="px" style="margin-top:12px">THIS IS A BREAKUP ALBUM<br>CON THE ARTIST</div></div>
+   ${G.score>0?saveForm(G):""}
    <p class="hint">Screenshot your card and tag @contheartist</p>
    <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"><button class="go" id="ag">PLAY AGAIN</button><button class="go" id="hm" style="background:var(--paper);color:var(--ink)">MENU</button></div></div>`;
+  if($("sv"))wireSave({score:G.score,right:G.right});
   $("ag").onclick=()=>{ctx();G={hearts:3,score:0,streak:0,right:0,total:0,res:[]};ask()};$("hm").onclick=home;
 }
 document.addEventListener("keydown",e=>{if(!G)return;if(e.key==="Enter"&&$("nx")&&document.activeElement!==$("nx")){$("nx").click();return}
@@ -210,6 +367,7 @@ document.addEventListener("keydown",e=>{if(!G)return;if(e.key==="Enter"&&$("nx")
 /* embedded on contheartist.com: report height, accept forwarded keys */
 if(document.documentElement.classList.contains("emb")){let lastH=0;const postH=()=>{const h=Math.ceil(document.documentElement.scrollHeight);if(Math.abs(h-lastH)>1){lastH=h;parent.postMessage({type:'cta-height',h},'*')}};new ResizeObserver(postH).observe(document.body);addEventListener('load',postH);setInterval(postH,1000)}
 addEventListener('message',e=>{if(!/^https:\/\/([a-z0-9-]+\.)*contheartist\.com$/.test(e.origin))return;const d=e.data;if(!d||d.type!=='cta-key'||!d.down||d.rep)return;dispatchEvent(new KeyboardEvent('keydown',{key:String(d.key||''),cancelable:true}))});
+drawBoard();setInterval(drawBoard,30000);
 home();
 }
 </script>
