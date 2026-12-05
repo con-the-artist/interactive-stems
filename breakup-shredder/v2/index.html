@@ -246,7 +246,7 @@ import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 
 const BASE=location.pathname.includes('/v2/')?'../':'';
 const SONGS=[['somethingbeautiful','Something Beautiful','Guitar + Keys'],['sorrwhy','SORRWHY','Guitar'],['deleteyou','Delete You','Guitar'],['wyg',"Where's Your Girlfriend",'Guitar'],['rym','Read Your Mind','Guitar'],['socold','So Cold','Guitar'],['thisisthesound','This Is The Sound','Guitar + Keys'],['dirtylaundry','Dirty Laundry','Keys'],['dogcatcher','Dog Catcher','Guitar'],['onlyyou','Only You','Guitar + Keys'],['hmd','Hand Me Down','Guitar'],['crazy','Crazy','Guitar + Keys'],['thelastsong','The Last Song','Guitar'],['spidersong','Spider Song','Acoustic'],['royl','Rest Of Your Life','Guitar']];
-const DIFFS=[['easy','Easy','3 colours · great for first-timers','#25d63a'],['medium','Medium','4 colours','#ffd21f'],['hard','Hard','All 5 colours + chords','#ff8a1c'],['expert','Expert','Every note. Good luck.','#ff2d3a']];
+const DIFFS=[['easy','Easy','3 colours · great for first-timers','#25d63a'],['medium','Medium','4 colours','#ffd21f'],['hard','Hard','All 5 colours + chords','#ff8a1c'],['beat','Beat check','A note on every beat. Use it to test if the game is in sync for you.','#46e8ff']];
 const COL=['#25d63a','#ff2d3a','#ffd21f','#2a86ff','#ff8a1c'],KEYL=['A','S','D','F','G'];
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem('bs_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('bs_'+k,JSON.stringify(v))}catch(e){}}};
@@ -336,12 +336,12 @@ function spark(x,y,z,c,n,up){const col=new THREE.Color(c);const P=sparks.geometr
 function stepSparks(dt){const P=sparks.geometry.attributes.position;for(let i=0;i<sparkData.length;i++){const d=sparkData[i];if(d.life<=0)continue;d.life-=dt;d.v.y-=9*dt;P.array[i*3]+=d.v.x*dt;P.array[i*3+1]+=d.v.y*dt;P.array[i*3+2]+=d.v.z*dt;if(d.life<=0)P.array[i*3+1]=-99}P.needsUpdate=true;sparks.geometry.attributes.color.needsUpdate=true}
 
 /* ---------- menus ---------- */
-fetch(BASE+'charts.json?v=4').then(r=>r.json()).then(j=>{CH=j;renderSet()}).catch(()=>{$('pressStart').textContent='Could not load — refresh to try again'});
+fetch(BASE+'charts.json?v=5').then(r=>r.json()).then(j=>{CH=j;for(const k in CH){const c=CH[k],b=60/c.bpm,a=[];for(let i=Math.ceil((1.5-c.offset)/b);c.offset+i*b<c.dur-1;i++)a.push([+(c.offset+i*b).toFixed(3),1<<[0,1,2,1][((i%4)+4)%4],0]);c.diff.beat=a}renderSet()}).catch(()=>{$('pressStart').textContent='Could not load — refresh to try again'});
 function rating(sid){const n=CH[sid].diff.expert;return Math.max(1,Math.min(5,Math.round(n.length/CH[sid].dur*1.1)))}
-function renderSet(){$('songs').innerHTML=SONGS.map(([sid,t,p],i)=>{const r=rating(sid);p=CH[sid].label||p;const dl=DIFFS.map(([k,l])=>{const hs=store.get(`hs_${sid}_${k}`,null);return `<span class="dl${hs?' on':''}" title="${l}${hs?': '+hs.score:''}">${l[0]}</span>`}).join('');
+function renderSet(){$('songs').innerHTML=SONGS.map(([sid,t,p],i)=>{const r=rating(sid);p=CH[sid].label||p;const dl=DIFFS.slice(0,3).map(([k,l])=>{const hs=store.get(`hs_${sid}_${k}`,null);return `<span class="dl${hs?' on':''}" title="${l}${hs?': '+hs.score:''}">${l[0]}</span>`}).join('');
   return `<li data-i="${i}" class="${i===selSong?'sel':''}"><span class="n">${i+1}</span><span><div class="t">${t}${CH[sid].v===3?' <span style="font:800 11px Barlow;letter-spacing:.08em;background:#46e8ff;color:#001;border-radius:4px;padding:2px 6px;vertical-align:middle">NEW HITS</span>':''}</div><div class="p">${p} · <span class="dots">${'●'.repeat(r)}</span><span style="opacity:.25">${'●'.repeat(5-r)}</span></div></span><span class="r">${dl}</span></li>`}).join('')}
 $('songs').addEventListener('click',e=>{const li=e.target.closest('li');if(!li)return;selSong=+li.dataset.i;store.set('song',selSong);openDiff()});
-function openDiff(){const [sid,t,p]=SONGS[selSong];$('dfSong').textContent=t;$('dfPart').textContent=`Song ${selSong+1} of 15 · you play: ${CH[sid].label||p}`;diff=store.get('diff_'+sid,store.get('lastdiff','medium'));
+function openDiff(){const [sid,t,p]=SONGS[selSong];$('dfSong').textContent=t;$('dfPart').textContent=`Song ${selSong+1} of 15 · you play: ${CH[sid].label||p}`;diff=store.get('diff_'+sid,store.get('lastdiff','medium'));if(diff==='expert'||!CH[sid].diff[diff])diff='medium';
   $('diffs').innerHTML=DIFFS.map(([k,l,s,c])=>{const hs=store.get(`hs_${sid}_${k}`,null);const n=CH[sid].diff[k].length;return `<button data-d="${k}" class="${k===diff?'sel':''}"><span class="bar" style="background:${c};box-shadow:0 0 14px ${c}"></span><span><div class="nm">${l}</div><div class="sub">${s} · ${n} notes</div></span><span class="best">${hs?`<span style="color:#ffcc33">${'★'.repeat(hs.stars)}</span><br>${hs.score.toLocaleString()}`:'—'}</span></button>`}).join('');scr='diff';show('diff')}
 $('diffs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;diff=b.dataset.d;store.set('lastdiff',diff);store.set('diff_'+SONGS[selSong][0],diff);firstHelp()});
 $('dfBack').onclick=goSet;
@@ -389,7 +389,7 @@ async function start(i){
   c.sp.forEach(([a,b],pi)=>{for(const n of notes)if(n.t>=a&&n.t<b)n.sp=pi});
   const base=notes.reduce((s,n)=>s+50*n.lanes.length+(n.s?25*n.s/beat:0),0);
   G={sid,title,part,c,beat,notes,next:0,score:0,streak:0,best:0,mult:1,rock:.5,sp:0,spOn:false,spBroken:{},hitN:0,total:notes.length,base,
-     look:(diff==='easy'?1.95:diff==='medium'?1.65:diff==='hard'?1.38:1.15)/opt.speed,win:diff==='expert'||diff==='hard'?.08:.095,
+     look:(diff==='easy'?1.95:diff==='medium'||diff==='beat'?1.65:diff==='hard'?1.38:1.15)/opt.speed,win:diff==='expert'||diff==='hard'?.08:.095,
      dec,sus:null,lastHit:-9,lastHitIdx:-1,lastHopoHit:-9,paused:false,over:false,failed:false,pt:-2};
   stopSrc();const lead=2.4;t0=ac.currentTime+lead;master.gain.value=.9;
   bandSrc=ac.createBufferSource();bandSrc.buffer=bandBuf;gtrSrc=ac.createBufferSource();gtrSrc.buffer=gtrBuf;gtrGain=ac.createGain();
