@@ -315,8 +315,8 @@ add({x:36,y:5,npc:'mom',name:"CON'S MOM",draw(X,Y,t){person(X,Y,this.dir,0,PAL.m
  say("CON'S MOM",[tips[momTip++%3]])}});
 let andreTip=0;
 add({x:25,y:19,npc:'andre',name:'ANDRE',draw(X,Y,t){person(X,Y,this.dir,0,PAL.andre)},act(){
- if(!st.q.metAndre){st.q.metAndre=1;save();say('ANDRE',["Oh hey. Don't mind the camera. I'm Andre.","I shoot all of Con's behind-the-scenes stuff. Got sucked in here mid-shoot.","Here, take this. One of my favourites from tour."],()=>{find('p2');show('p2')});return}
- const tips=["Something's off about one of the walls in the RECYCLE BIN. It looks weird in my footage.","MAZE.EXE is the worst lighting I've ever shot in. Hug the walls and check every dead end.","There's an 8-bit version of the album playing in here. Hit SOUND up top if you need quiet.","Con's mom has the best photos in the CAMERA ROLL. Way better than mine. Don't tell her I said that."];
+ if(!st.q.metAndre){st.q.metAndre=1;save();say('ANDRE',["Oh hey. Don't mind the camera. I'm Andre.","I'm Con's tour manager. I also shoot all of his behind-the-scenes stuff. Got sucked in here mid-shoot.","Here, take this. One of my favourites from tour."],()=>{find('p2');show('p2')});return}
+ const tips=["Something's off about one of the walls in the RECYCLE BIN. It looks weird in my footage.","MAZE.EXE is the worst lighting I've ever shot in. Hug the walls and check every dead end.","There's an 8-bit version of the album playing in here. Hit SOUND up top if you need quiet.","Con's mom has the best photos in the CAMERA ROLL. Way better than mine. Don't tell her I said that.","Tour manager tip: always know where the exit is. Here, it's the FIREWALL up north."];
  say('ANDRE',[tips[andreTip++%tips.length]])}});
 add({x:11,y:26,npc:'bot',name:'TRASH BOT',draw(X,Y,t){bot(X,Y,t)},act(){
  if(st.q.demo){say('TRASH BOT',['BEEP. FILE RESTORED. HAVE A NICE DAY. BOOP.']);return}
