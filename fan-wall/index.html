@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fan Wall</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&family=Londrina+Sketch&family=Londrina+Outline&family=Patrick+Hand&display=swap" rel="stylesheet">
 <style>
 /* VOICE: warm, grateful, community-first; CON's thank-you to the people at the shows
    IDEA: a tour scrapbook wall: polaroids and sticky notes taped onto an airbrushed sky poster
@@ -38,14 +38,14 @@ button,input,textarea{font:inherit}
 
 <style>
 .wrap{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
-.card{position:relative;max-width:620px;margin:0 auto 44px;background:var(--paper);border-radius:6px;padding:clamp(22px,4vw,34px);box-shadow:0 24px 60px rgba(10,30,80,.35);transform:rotate(.5deg)}
-.tape{position:absolute;top:-14px;width:110px;height:30px;background:rgba(255,255,255,.7);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.card{position:relative;max-width:620px;margin:0 auto 54px;background:#fbfbf9 repeating-linear-gradient(transparent 0 32px,rgba(90,150,220,.4) 32px 33.5px);border-radius:0;padding:clamp(22px,4vw,34px);box-shadow:0 24px 60px rgba(10,30,80,.35);transform:rotate(.5deg)}
+.tape{position:absolute;top:-12px;width:74px;height:26px;background:rgba(200,204,84,.78)}
 .tape.l{left:18px;transform:rotate(-7deg)}.tape.r{right:18px;transform:rotate(6deg)}
 .tabs{display:flex;gap:8px;margin-bottom:18px}
 .tab{flex:1;min-height:48px;border:2px solid var(--ink);border-radius:99px;background:#fff;font-weight:800;cursor:pointer}
 .tab[aria-selected=true]{background:var(--ink);color:#fff}
 .tab:focus-visible,.btn:focus-visible,.drop:focus-within,input:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-label{display:block;font-weight:600;font-size:14px;margin:0 0 6px}
+label{display:block;font:19px/1.2 'Patrick Hand',cursive;letter-spacing:.05em;margin:0 0 6px}
 .f{margin-bottom:14px}
 input[type=text],textarea{width:100%;font-size:16px;padding:12px 14px;border:2px solid #1a1a1a;border-radius:10px;background:#fff;color:var(--ink)}
 textarea{min-height:110px;resize:vertical}
@@ -62,12 +62,12 @@ textarea{min-height:110px;resize:vertical}
 .msg{margin:14px 0 0;padding:12px 14px;border-radius:10px;font-size:14px}
 .msg.ok{background:#e9f7ee;color:#14532d}.msg.bad{background:#fde8e7;color:#7f1d1d}
 .rules{margin:16px 0 0;font-size:13px;color:#555}
-.pv{font:20px/1.1 Caveat,cursive;color:var(--red);margin:0 0 12px}
+.pv{font:20px/1.1 'Patrick Hand',cursive;color:var(--red);margin:0 0 12px}
 </style>
 <main class="wrap">
   <section class="card" aria-labelledby="ph">
     <span class="tape l"></span><span class="tape r"></span>
-    <h2 id="ph" style="margin:0 0 12px;font:30px/1 Anton,Impact,sans-serif;text-transform:uppercase">Pin something</h2>
+    <h2 id="ph" style="margin:0 0 12px;font:66px/.9 'Londrina Sketch',cursive;color:#1b1b1b;transform:rotate(-2deg)">pin something</h2>
     <div class="tabs" role="tablist">
       <button class="tab" role="tab" id="t-photo" aria-selected="true">Upload a photo</button>
       <button class="tab" role="tab" id="t-note" aria-selected="false">Share a thought</button>
@@ -76,8 +76,8 @@ textarea{min-height:110px;resize:vertical}
       <div class="f" id="photoField">
         <label for="file">Your photo</label>
         <div class="drop" id="drop">
-          <input type="file" id="file" accept="image/jpeg,image/png,image/webp,image/heic">
-          <div id="dropInner"><strong>Tap to upload</strong><small>or drag it here · JPG or PNG, up to 10 MB</small></div>
+          <input type="file" id="file" accept="image/jpeg,image/png,image/webp">
+          <div id="dropInner"><strong>Tap to upload</strong><small>or drag it here · JPG or PNG</small></div>
         </div>
       </div>
       <div class="f"><label for="msg"><span id="msgLabel">Caption (optional)</span> <span class="count" id="count">0 / 280</span></label>
@@ -93,52 +93,57 @@ textarea{min-height:110px;resize:vertical}
 
 <style>
 .bw{filter:drop-shadow(0 22px 40px rgba(10,30,80,.4))}
-.board{position:relative;padding:clamp(34px,5vw,60px) clamp(16px,4vw,52px) 110px clamp(22px,5vw,76px);background-color:#f6f3e9;
-background-image:linear-gradient(90deg,transparent 0 clamp(12px,3vw,50px),rgba(224,38,29,.4) clamp(12px,3vw,50px) calc(clamp(12px,3vw,50px) + 2px),transparent calc(clamp(12px,3vw,50px) + 2px)),repeating-linear-gradient(transparent 0 31px,rgba(70,110,200,.26) 31px 32px),linear-gradient(112deg,rgba(255,255,255,.55) 0 11%,transparent 11.2% 29%,rgba(0,0,0,.035) 29.2% 43%,transparent 43.2% 61%,rgba(255,255,255,.5) 61.2% 74%,rgba(0,0,0,.03) 74.2% 88%,transparent 88.2%),linear-gradient(200deg,transparent 0 22%,rgba(0,0,0,.03) 22.2% 37%,rgba(255,255,255,.45) 37.2% 55%,transparent 55.2% 78%,rgba(0,0,0,.035) 78.2%);
-clip-path:polygon(0% 7px,4% 3px,8% 2px,12% 4px,16% 0px,20% 0px,24% 9px,28% 0px,32% 7px,36% 9px,40% 0px,44% 9px,48% 3px,52% 0px,56% 0px,60% 2px,64% 2px,68% 0px,72% 3px,76% 0px,80% 9px,84% 2px,88% 0px,92% 9px,96% 0px,100% 3px,100% calc(100% - 5px),96% calc(100% - 5px),92% calc(100% - 10px),88% calc(100% - 0px),84% calc(100% - 10px),80% calc(100% - 10px),76% calc(100% - 2px),72% calc(100% - 0px),68% calc(100% - 3px),64% calc(100% - 0px),60% calc(100% - 10px),56% calc(100% - 3px),52% calc(100% - 8px),48% calc(100% - 2px),44% calc(100% - 3px),40% calc(100% - 10px),36% calc(100% - 0px),32% calc(100% - 10px),28% calc(100% - 8px),24% calc(100% - 10px),20% calc(100% - 5px),16% calc(100% - 3px),12% calc(100% - 0px),8% calc(100% - 10px),4% calc(100% - 10px),0% calc(100% - 5px))}
-.wash{position:absolute;width:150px;height:30px;background:repeating-linear-gradient(135deg,rgba(150,180,90,.9) 0 6px,rgba(172,200,112,.9) 6px 12px);z-index:2}
-.wash.a{top:18px;right:-26px;transform:rotate(38deg)}.wash.b{bottom:26px;left:-30px;transform:rotate(40deg)}
-.bhead{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin:0 0 30px}
-.bhead h2{margin:0;font:600 clamp(52px,9vw,84px)/.9 Caveat,cursive;color:#1b1b1b;border-bottom:3px double #1b1b1b;padding:0 6px 4px;transform:rotate(-2deg)}
-.bhead p{margin:10px 0 0;font:600 24px/1.1 Caveat,cursive;color:#333}
-.pen{margin-left:auto;background:#1f3fb5;color:#fff;font:22px/1 Anton,Impact,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:16px 62px 16px 18px;clip-path:polygon(0 0,100% 50%,0 100%);transform:rotate(-4deg);white-space:nowrap}
-.dl{min-height:48px;padding:0 20px;border-radius:99px;border:2px solid #1b1b1b;background:#fff;color:#1b1b1b;font-weight:800;cursor:pointer;box-shadow:3px 3px 0 #1b1b1b}
+.board{position:relative;padding:clamp(28px,5vw,54px) clamp(16px,4vw,46px) 64px clamp(36px,8vw,96px);background-color:#fbfbf9;
+background-image:linear-gradient(90deg,transparent 0 clamp(22px,5vw,62px),rgba(226,60,60,.55) clamp(22px,5vw,62px) calc(clamp(22px,5vw,62px) + 2px),transparent calc(clamp(22px,5vw,62px) + 2px)),repeating-linear-gradient(transparent 0 33px,rgba(90,150,220,.5) 33px 34.5px),
+linear-gradient(118deg,rgba(0,0,0,.05) 0 7%,rgba(255,255,255,.7) 7.2% 15%,transparent 15.2% 26%,rgba(0,0,0,.045) 26.2% 34%,rgba(255,255,255,.6) 34.2% 47%,transparent 47.2% 58%,rgba(0,0,0,.05) 58.2% 66%,rgba(255,255,255,.65) 66.2% 79%,rgba(0,0,0,.04) 79.2% 90%,transparent 90.2%),
+linear-gradient(205deg,transparent 0 12%,rgba(0,0,0,.04) 12.2% 24%,rgba(255,255,255,.55) 24.2% 39%,transparent 39.2% 52%,rgba(0,0,0,.045) 52.2% 63%,rgba(255,255,255,.5) 63.2% 80%,rgba(0,0,0,.035) 80.2%),
+linear-gradient(72deg,rgba(255,255,255,.4) 0 18%,rgba(0,0,0,.03) 18.2% 33%,transparent 33.2% 61%,rgba(0,0,0,.035) 61.2% 74%,rgba(255,255,255,.45) 74.2%)}
+.hw{font-family:'Patrick Hand',cursive;letter-spacing:.07em;color:#1b1b1b}
+.bhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;align-items:start;margin:0 0 6px}
+.bhead h2{margin:0;font:clamp(72px,15vw,168px)/.82 'Londrina Sketch',cursive;color:#1b1b1b;transform:rotate(-3deg);transform-origin:left bottom;white-space:nowrap}
+.facts{margin:18px 0 0;font:24px/1.35 'Patrick Hand',cursive;letter-spacing:.07em;color:#1b1b1b}
+.facts b{font-weight:400;white-space:nowrap}
+.dl{align-self:center;min-height:48px;padding:0 20px;border-radius:4px;border:2.5px solid #1b1b1b;background:#fff;color:#1b1b1b;font:20px/1 'Patrick Hand',cursive;letter-spacing:.06em;cursor:pointer;box-shadow:3px 3px 0 #1b1b1b;transform:rotate(2deg)}
 .dl:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
 .dl:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-.wall{columns:4 220px;column-gap:30px;padding-top:18px}
-.pin{position:relative;break-inside:avoid;margin:0 0 40px;display:inline-block;width:100%}
-.pol{background:#fdfcf7;padding:10px 10px 14px;box-shadow:0 10px 22px rgba(20,20,40,.28),0 1px 0 rgba(0,0,0,.08)}
-.pol img,.pol .ph{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#dfe6ee}
-.pol .ph{display:grid;place-items:center;border:2px dashed #9aa6b8;background:#eef1f4;color:#7c8798;font:300 54px/1 Inter,sans-serif}
-.cap{font:600 24px/1.05 Caveat,cursive;margin:10px 4px 0;color:#1b1b1b}
-.who{font:800 12px/1.3 Inter,sans-serif;margin:6px 4px 0;color:#1b1b1b}
-.who a{color:var(--red);text-decoration:none}
-.v0::before,.v2::before,.v2::after,.n2::before{content:"";position:absolute;width:96px;height:26px;z-index:1;background:repeating-linear-gradient(135deg,rgba(150,180,90,.9) 0 6px,rgba(172,200,112,.9) 6px 12px)}
-.v0::before,.n2::before{top:-13px;left:50%;margin-left:-48px;transform:rotate(-4deg)}
-.v2::before{top:-10px;left:-30px;transform:rotate(-42deg);background:rgba(255,255,255,.75);box-shadow:0 1px 3px rgba(0,0,0,.15)}
-.v2::after{bottom:-10px;right:-30px;transform:rotate(-42deg);background:rgba(255,255,255,.75);box-shadow:0 1px 3px rgba(0,0,0,.15)}
-.v1::before{content:"";position:absolute;top:-22px;left:18px;width:22px;height:56px;z-index:1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 60'%3E%3Cpath d='M8 14v30a6 6 0 0 0 12 0V10a8 8 0 0 0-16 0v36' fill='none' stroke='%239aa3ad' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center/contain;transform:rotate(8deg)}
-.v3::before{content:"";position:absolute;top:-9px;left:50%;margin-left:-9px;width:18px;height:18px;border-radius:50%;z-index:1;background:radial-gradient(circle at 35% 30%,#ff8f88,var(--red) 55%,#8f120c);box-shadow:0 5px 6px rgba(0,0,0,.35)}
-.note{font:600 26px/1.12 Caveat,cursive;color:#1b1b1b;padding:20px 16px 14px;box-shadow:0 10px 20px rgba(20,20,40,.22)}
-.n0{background:var(--note)}
-.n1{background:#fff repeating-linear-gradient(transparent 0 27px,rgba(70,110,200,.3) 27px 28px);box-shadow:none;filter:drop-shadow(0 8px 10px rgba(20,20,40,.25));padding-bottom:26px;clip-path:polygon(0 0,100% 0,100% 94%,93% 100%,86% 95%,78% 100%,70% 94%,61% 99%,52% 94%,44% 100%,35% 95%,27% 100%,18% 94%,9% 99%,0 95%)}
-.n2{background:#1f3fb5;color:#fff}.n2 .who{color:#fff}.n2 .who a{color:#ffd7d4}
-.stamp{position:absolute;right:clamp(14px,4vw,48px);bottom:22px;width:104px;height:104px;transform:rotate(-14deg);opacity:.55;pointer-events:none}
-.badge{position:absolute;left:clamp(40px,12vw,150px);bottom:30px;width:74px;height:74px;border-radius:50%;background:#fff;border:3px solid #1b1b1b;display:grid;place-items:center;text-align:center;font:15px/1 Anton,Impact,sans-serif;color:#1b1b1b;transform:rotate(9deg);box-shadow:0 6px 12px rgba(0,0,0,.25);pointer-events:none}
-.badge b{color:var(--red);font-size:20px;display:block}
+.shout{display:flex;align-items:center;flex-wrap:wrap;gap:8px 22px;margin:26px 0 34px;font:clamp(40px,7.4vw,72px)/1 'Londrina Outline',cursive;letter-spacing:.05em;text-transform:uppercase;color:#1b1b1b}
+.stk{width:92px;height:auto;flex:none;filter:drop-shadow(0 4px 5px rgba(0,0,0,.3));transform:rotate(-8deg)}
+.stk.b{display:block;margin:6px 6px 0 auto;width:112px;transform:rotate(7deg)}
+.wall{columns:4 210px;column-gap:34px;padding-top:10px}
+.pin{position:relative;break-inside:avoid;margin:0 0 42px;display:inline-block;width:100%}
+.pin img,.pin .ph{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#dfe6ee}
+.pin .ph{display:grid;place-items:center;border:2px dashed #9aa6b8;background:rgba(238,241,244,.85);color:#7c8798;font:300 54px/1 Inter,sans-serif}
+.cap{font:25px/1.1 'Patrick Hand',cursive;letter-spacing:.07em;margin:10px 2px 0;color:#1b1b1b}
+.who{font:18px/1.2 'Patrick Hand',cursive;letter-spacing:.07em;margin:4px 2px 0;color:#1b1b1b}
+.who a{color:#1f3fb5;text-decoration:none}
+.v0 img,.v0 .ph{box-shadow:0 8px 16px rgba(20,20,40,.3)}
+.v0::before,.v0::after{content:"";position:absolute;width:58px;height:24px;z-index:1;background:rgba(200,204,84,.8)}
+.v0::before{top:-9px;right:-16px;transform:rotate(36deg)}
+.v0::after{top:calc(100% - 9px);left:-18px;transform:rotate(34deg);top:auto;bottom:calc(100% - 100%);display:none}
+.v0 .tp{position:absolute;left:-18px;width:58px;height:24px;background:rgba(200,204,84,.8);transform:rotate(34deg);z-index:1}
+.v1 img,.v1 .ph{border:6px solid #111;box-shadow:0 8px 16px rgba(20,20,40,.3)}
+.v2{background:#121212;padding:14px 30px 12px;box-shadow:0 10px 18px rgba(20,20,40,.35);background-image:repeating-linear-gradient(#121212 0 8px,#f2f2f2 8px 22px,#121212 22px 30px),repeating-linear-gradient(#121212 0 8px,#f2f2f2 8px 22px,#121212 22px 30px);background-size:13px 100%,13px 100%;background-position:8px 0,calc(100% - 8px) 0;background-repeat:no-repeat}
+.v2 img,.v2 .ph{border-radius:12px}.v2 .ph{border-color:#666;background:#2a2a2a;color:#888}
+.v2 .cap,.v2 .who{color:#fff}.v2 .who a{color:#ffd24a}
+.v3 img,.v3 .ph{border:8px solid #fff;border-radius:16px;box-shadow:0 8px 16px rgba(20,20,40,.32)}
+.note{font:27px/1.26 'Patrick Hand',cursive;letter-spacing:.07em;color:#1b1b1b;padding:0 2px}
+.note .who{font-size:19px;margin-top:6px}
+.n1{color:#1f3fb5}.n2{color:#cf2a22}
+.note.gh{color:#8a93a3}
 footer{text-align:center;color:#fff;font-size:13px;padding:10px 16px 30px;opacity:.9}
-@media(max-width:600px){.pen{margin-left:0}.wall{column-gap:18px}}
+@media(max-width:600px){.bhead{grid-template-columns:minmax(0,1fr)}.dl{justify-self:start}.wall{column-gap:20px}.stk{width:70px}}
 </style>
   <div class="bw"><section class="board" aria-labelledby="wh">
-    <span class="wash a"></span><span class="wash b"></span>
     <div class="bhead">
-      <div><h2 id="wh">the fan wall</h2><p id="wcount"></p></div>
-      <div class="pen">We were there</div>
-      <button class="dl" id="dl" disabled>Download the collage</button>
+      <div><h2 id="wh">fan wall</h2>
+        <p class="facts">photos + thoughts<br>from the fam<br>approved by:<br><b>team CON THE ARTIST</b></p></div>
+      <button class="dl" id="dl" disabled>download the collage</button>
     </div>
+    <p class="shout"><span>We were there.</span>
+      <svg class="stk" viewBox="0 0 120 84" aria-hidden="true"><g stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke"><rect x="10" y="20" width="100" height="56" rx="8" fill="#1b1b1b"/><rect x="24" y="10" width="26" height="14" rx="3" fill="#1b1b1b"/><circle cx="62" cy="48" r="20" fill="#3a3a3a"/></g><circle cx="62" cy="48" r="20" fill="#3a3a3a"/><circle cx="62" cy="48" r="12" fill="#6f8fd8"/><circle cx="57" cy="43" r="4" fill="#fff" opacity=".7"/><rect x="88" y="28" width="14" height="8" rx="2" fill="#e0261d"/></svg></p>
+    <p id="wcount" class="hw" style="margin:-18px 0 24px;font-size:22px"></p>
     <div id="wall"></div>
-    <div class="badge"><span>I WAS<b>&hearts;</b>THERE</span></div>
-    <svg class="stamp" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="sp" d="M50 50m-36 0a36 36 0 1 1 72 0a36 36 0 1 1-72 0"/></defs><circle cx="50" cy="50" r="47" fill="none" stroke="#1f3fb5" stroke-width="2"/><circle cx="50" cy="50" r="27" fill="none" stroke="#1f3fb5" stroke-width="1.5"/><text font-family="Inter,sans-serif" font-weight="800" font-size="9.5" fill="#1f3fb5" letter-spacing="1.5"><textPath href="#sp">FAN MAIL &#183; CON THE ARTIST &#183; FAN MAIL &#183;</textPath></text><text x="50" y="47" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="11" fill="#1f3fb5">APPROVED</text><text x="50" y="60" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="7" fill="#1f3fb5">BY CON</text></svg>
+    <svg class="stk b" viewBox="0 0 140 92" aria-hidden="true"><g stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke"><rect x="8" y="8" width="124" height="76" rx="8" fill="#1b1b1b"/></g><rect x="20" y="18" width="100" height="40" rx="4" fill="#f4e9c8"/><rect x="20" y="18" width="100" height="10" fill="#e0261d"/><circle cx="48" cy="42" r="10" fill="#1b1b1b"/><circle cx="92" cy="42" r="10" fill="#1b1b1b"/><circle cx="48" cy="42" r="4" fill="#f4e9c8"/><circle cx="92" cy="42" r="4" fill="#f4e9c8"/><path d="M38 84l8-16h48l8 16z" fill="#333"/></svg>
   </section></div>
 </main>
 <footer>Fan Wall · <span class="nw">CON THE ARTIST</span> · contheartist.com</footer>
@@ -147,13 +152,14 @@ footer{text-align:center;color:#fff;font-size:13px;padding:10px 16px 30px;opacit
 /* Approved posts. CON approves each one, then it gets added here.
    {type:"photo", img:"<image url or data uri>", cap:"", name:"", ig:""}
    {type:"note", text:"", name:"", ig:""} */
+const API = '__API__';
 const APPROVED = [];
 </script>
 <script>
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let mode='photo',fileData=null;
+let mode='photo',fileData=null;const LIVE=/^https:\/\//.test(API);
 const tilt=i=>[-2,1.5,-1,2.2,-1.6,1][i%6];
 
 /* Tabs */
@@ -165,11 +171,15 @@ function setMode(m){mode=m;$('t-photo').setAttribute('aria-selected',m==='photo'
 $('t-photo').onclick=()=>setMode('photo');$('t-note').onclick=()=>setMode('note');
 
 /* Photo picker */
+const DROP0=$('dropInner').innerHTML;
 function takeFile(f){
   if(!f)return;
-  if(!/^image\//.test(f.type)){say('bad','That file isn’t a photo. Try a JPG or PNG.');return}
-  if(f.size>10*1024*1024){say('bad','That photo is over 10 MB. Try a smaller one.');return}
-  const r=new FileReader();r.onload=()=>{fileData=r.result;$('dropInner').innerHTML='<img alt="Your photo preview"><small style="display:block;margin-top:8px">Tap to change</small>';$('dropInner').querySelector('img').src=fileData};r.readAsDataURL(f);
+  if(!/^image\//.test(f.type)){say('bad','That file isn\u2019t a photo. Try a JPG or PNG.');return}
+  if(f.size>25*1024*1024){say('bad','That photo is too big. Try a smaller one.');return}
+  const u=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);let q=.85,d=c.toDataURL('image/jpeg',q);while(d.length>2600000&&q>.4){q-=.15;d=c.toDataURL('image/jpeg',q)}URL.revokeObjectURL(u);fileData=d;$('out').innerHTML='';$('dropInner').innerHTML='<img alt="Your photo preview"><small style="display:block;margin-top:8px">Tap to change</small>';$('dropInner').querySelector('img').src=d};
+  im.onerror=()=>{URL.revokeObjectURL(u);say('bad','That photo couldn\u2019t be opened. Try a JPG or PNG.')};
+  im.src=u;
 }
 $('file').onchange=e=>takeFile(e.target.files[0]);
 ['dragover','drop'].forEach(ev=>$('drop').addEventListener(ev,e=>{e.preventDefault();if(ev==='drop')takeFile(e.dataTransfer.files[0])}));
@@ -180,40 +190,46 @@ const BAD=['fuck','shit','bitch','cunt','dick','pussy','asshole','bastard','slut
 const clean=t=>{const s=' '+t.toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ')+' ';const n=s.replace(/ /g,'');return !BAD.some(w=>w.includes(' ')?s.includes(' '+w+' '):n.includes(w))};
 
 function say(k,t){$('out').innerHTML=`<p class="msg ${k}">${esc(t)}</p>`}
-$('form').onsubmit=e=>{
+$('form').onsubmit=async e=>{
   e.preventDefault();
   const name=$('name').value.trim(),msg=$('msg').value.trim(),ig=$('ig').value.trim().replace(/^@/,'');
   if(mode==='photo'&&!fileData)return say('bad','Add a photo first.');
   if(mode==='note'&&msg.length<3)return say('bad','Write a thought first.');
-  if(!name)return say('bad','Add your name so CON knows who to thank.');
-  if(ig&&!/^[A-Za-z0-9._]{1,30}$/.test(ig))return say('bad','That Instagram handle doesn’t look right. Letters, numbers, dots and underscores only.');
-  if(!clean(name+' '+msg+' '+ig))return say('bad','Let’s keep it kind. Please reword your post and try again.');
-  if(!$('ok').checked)return say('bad','Tick the box to say you’re cool with it being shared.');
-  /* Preview build: there is no inbox connected yet, so nothing is sent from here.
-     On contheartist.com this step hands the post to the site's approval form. */
-  say('ok','Preview only: nothing was sent. On contheartist.com this button sends your post to CON’s approval inbox, and it shows up here once he approves it.');
+  if(!name)return say('bad','Add your name so we know who to thank.');
+  if(ig&&!/^[A-Za-z0-9._]{1,30}$/.test(ig))return say('bad','That Instagram handle doesn\u2019t look right. Letters, numbers, dots and underscores only.');
+  if(!clean(name+' '+msg+' '+ig))return say('bad','Let\u2019s keep it kind. Please reword your post and try again.');
+  if(!$('ok').checked)return say('bad','Tick the box to say you\u2019re cool with it being shared.');
+  if(!LIVE)return say('ok','Preview only: nothing was sent.');
+  const btn=$('send');btn.disabled=true;btn.textContent='Sending\u2026';$('out').innerHTML='';
+  try{
+    const body={type:mode,name,ig,text:msg,consent:true,website:''};if(mode==='photo')body.image=fileData;
+    const j=await fetch(API,{method:'POST',body:JSON.stringify(body)}).then(r=>r.json());
+    if(j.ok){$('form').reset();fileData=null;$('dropInner').innerHTML=DROP0;$('count').textContent='0 / 280';say('ok','Got it, thank you! Someone from CON THE ARTIST\u2019s team will review your post. Check back in 48 hours to see it on the wall.')}
+    else say('bad',j.error||'That didn\u2019t send. Please try again.');
+  }catch(err){say('bad','That didn\u2019t send. Check your connection and try again.')}
+  btn.disabled=false;btn.textContent='Send for approval';
 };
 
 /* Wall */
 const PH=[{type:'photo',ph:1,cap:'your photo here'},{type:'note',ph:1,text:'your favourite lyric goes here'},{type:'photo',ph:1,cap:'you + CON'},{type:'note',ph:1,text:'that show we\u2019ll never forget'},{type:'photo',ph:1,cap:'front row memories'},{type:'note',ph:1,text:'tell us which song is yours'}];
 function render(){
-  const n=APPROVED.length,ph=APPROVED.filter(p=>p.type==='photo').length,list=n?APPROVED:PH;
-  $('wcount').textContent=n?`${n} post${n>1?'s':''} from the fam`:'fresh page. be the first one on it.';
+  const n=APPROVED.length,ph=APPROVED.filter(p=>p.type==='photo').length,list=APPROVED.concat(PH.slice(0,Math.max(0,6-n)));
+  $('wcount').textContent=n?`${n} post${n>1?'s':''} so far`:'fresh page. be the first one on it.';
   $('dl').disabled=!ph;let pi=0,ni=0;
   $('wall').className='wall';
   $('wall').innerHTML=list.map((p,i)=>{
-    const who=p.ph?'':`<div class="who">${esc(p.name||'')}${p.ig?` \u00b7 <a href="https://instagram.com/${encodeURIComponent(p.ig)}" target="_blank" rel="noopener">@${esc(p.ig)}</a>`:''}</div>`;
-    return p.type==='photo'
-      ?`<figure class="pin pol v${pi++%4}" style="transform:rotate(${tilt(i)}deg)">${p.ph?'<div class="ph">+</div>':`<img data-i="${i}" alt="Fan photo from ${esc(p.name||'a fan')}">`}${p.cap?`<figcaption class="cap">${esc(p.cap)}</figcaption>`:''}${who}</figure>`
-      :`<div class="pin note n${ni++%3}" style="transform:rotate(${tilt(i+1)}deg)">${esc(p.text)}${who}</div>`;
+    const who=p.ph?'':`<div class="who">\u2014 ${esc(p.name||'')}${p.ig?` \u00b7 <a href="https://instagram.com/${encodeURIComponent(p.ig)}" target="_blank" rel="noopener">@${esc(p.ig)}</a>`:''}</div>`;
+    if(p.type==='photo'){const v=pi++%4;return `<figure class="pin v${v}" style="transform:rotate(${tilt(i)}deg)">${p.ph?'<div class="ph">+</div>':`<img data-i="${i}" alt="Fan photo from ${esc(p.name||'a fan')}">`}${v===0?'<span class="tp"></span>':''}${p.cap?`<figcaption class="cap">${esc(p.cap)}</figcaption>`:''}${who}</figure>`}
+    return `<div class="pin note n${ni++%3}${p.ph?' gh':''}" style="transform:rotate(${tilt(i+1)*.6}deg)">\u201c${esc(p.text)}\u201d${who}</div>`;
   }).join('');
-  $('wall').querySelectorAll('img[data-i]').forEach(im=>{const s=APPROVED[+im.dataset.i].img;if(/^(https:|data:image\/)/.test(s))im.src=s});
+  $('wall').querySelectorAll('.v0 .tp').forEach(t=>{const m=t.parentElement.querySelector('img,.ph');t.style.top=(m.offsetTop+m.offsetHeight-14)+'px'});
+  $('wall').querySelectorAll('img[data-i]').forEach(im=>{const p=APPROVED[+im.dataset.i],s=p.img;if(p.alt)im.onerror=()=>{im.onerror=null;im.src=p.alt};if(/^(https:|data:image\/)/.test(s))im.src=s});
 }
 
 /* Collage download */
 async function collage(){
   const pics=APPROVED.filter(p=>p.type==='photo');if(!pics.length)return;
-  const imgs=await Promise.all(pics.map(p=>new Promise(r=>{const im=new Image();im.crossOrigin='anonymous';im.onload=()=>r(im);im.onerror=()=>r(null);im.src=p.img}))).then(a=>a.filter(Boolean));
+  const imgs=await Promise.all(pics.map(p=>new Promise(r=>{const im=new Image();im.crossOrigin='anonymous';im.onload=()=>r(im);im.onerror=()=>r(null);im.src=p.alt||p.img}))).then(a=>a.filter(Boolean));if(!imgs.length)return;
   const cols=Math.min(4,Math.ceil(Math.sqrt(imgs.length))),rows=Math.ceil(imgs.length/cols),cw=360,chh=450,pad=40,top=200;
   const W=cols*cw+(cols+1)*pad,H=top+rows*(chh+70)+pad*2;
   const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
@@ -228,8 +244,10 @@ async function collage(){
 }
 $('dl').onclick=collage;
 render();
+/* Approved posts come from the approval service */
+(async()=>{if(!LIVE)return;try{const j=await fetch(API).then(r=>r.json());APPROVED.length=0;(j.posts||[]).forEach(p=>{if(p.type==='photo'){if(/^[\w-]{10,}$/.test(p.f||''))APPROVED.push({type:'photo',img:'https://drive.google.com/thumbnail?id='+p.f+'&sz=w1000',alt:'https://lh3.googleusercontent.com/d/'+p.f+'=w1000',cap:p.text,name:p.name,ig:p.ig})}else APPROVED.push({type:'note',text:p.text,name:p.name,ig:p.ig})});render()}catch(e){}})();
 /* ?embed: on contheartist.com the site's own upload form sits above this wall, so hide this one */
-if(/[?&]embed=1\b/.test(location.search)){document.querySelector('.card').remove();document.querySelector('.hero').remove();document.querySelector('footer').remove();document.querySelector('.wrap').style.padding='40px 14px 50px'}
+if(/[?&]embed=1\b/.test(location.search)){document.querySelector('.hero').remove();if(!LIVE)document.querySelector('.card').remove();document.querySelector('footer').remove();document.querySelector('.wrap').style.padding='40px 14px 50px'}
 
 /* embedded on contheartist.com: report height to the page */
 if(/[?&]embed=1\b/.test(location.search)){let lastH=0;const postH=()=>{const h=Math.ceil(document.documentElement.scrollHeight);if(Math.abs(h-lastH)>1){lastH=h;parent.postMessage({type:'cta-height',h},'*')}};new ResizeObserver(postH).observe(document.body);addEventListener('load',postH);setInterval(postH,1000)}
