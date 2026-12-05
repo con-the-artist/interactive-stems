@@ -275,7 +275,7 @@ function initGL(){
   M.ring=new THREE.MeshBasicMaterial({color:new THREE.Color(3,3,3),toneMapped:false});
   M.spCap=new THREE.MeshPhysicalMaterial({color:'#e9fdff',emissive:'#46e8ff',emissiveIntensity:1.6,roughness:.1,clearcoat:1});
   M.miss=new THREE.MeshStandardMaterial({color:'#3a3540',roughness:.6});
-  M.hit=COL.map(c=>new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(3.2).addScalar(.9),toneMapped:false,transparent:true}));
+  M.hit=COL.map(c=>new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(1.7).addScalar(.45),toneMapped:false,transparent:true}));
   const gBase=new THREE.CylinderGeometry(.38,.42,.14,40),gCap=new THREE.CylinderGeometry(.33,.36,.1,40),gIn=new THREE.CylinderGeometry(.16,.16,.04,32),gDot=new THREE.CylinderGeometry(.09,.09,.03,24),gRing=new THREE.TorusGeometry(.36,.035,10,48);
   for(let i=0;i<150;i++){const g=new THREE.Group();const b=new THREE.Mesh(gBase,M.base[0]);b.position.y=.07;const c=new THREE.Mesh(gCap,M.cap[0]);c.position.y=.17;const inn=new THREE.Mesh(gIn,M.dark);inn.position.y=.235;const d=new THREE.Mesh(gDot,M.dot);d.position.y=.25;const r=new THREE.Mesh(gRing,M.ring);r.rotation.x=Math.PI/2;r.position.y=.2;
     g.add(b,c,inn,d,r);g.userData={b,c,inn,d,r};g.visible=false;scene.add(g);gems.push(g)}
@@ -301,8 +301,8 @@ function initGL(){
   // stage: LED wall, spotlights, crowd lights
   const led=tex(1024,384,(g,w,h)=>{g.fillStyle='#000';g.fillRect(0,0,w,h);g.fillStyle='#ff2d55';g.font='bold 120px Teko, sans-serif';g.textAlign='center';g.fillText('THIS IS A',w/2,150);g.fillText('BREAKUP ALBUM',w/2,290);g.fillStyle='rgba(0,0,0,.45)';for(let y=0;y<h;y+=6)g.fillRect(0,y,w,3);for(let x=0;x<w;x+=6)g.fillRect(x,0,3,h)});
   ledMat=new THREE.MeshBasicMaterial({map:led,color:new THREE.Color(1.4,1.4,1.4),toneMapped:false,fog:false});const wall=new THREE.Mesh(new THREE.PlaneGeometry(52,19.5),ledMat);wall.position.set(0,13,-50);scene.add(wall);
-  const coneG=new THREE.ConeGeometry(3,34,32,1,true);coneG.translate(0,-17,0);
-  for(let i=0;i<8;i++){const m=new THREE.MeshBasicMaterial({color:i%2?'#ff3a5a':'#ffb347',transparent:true,opacity:.07,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false});const c=new THREE.Mesh(coneG,m);c.position.set(-21+i*6,22,-40);scene.add(c);spots.push(c)}
+  const coneG=new THREE.ConeGeometry(3.4,34,32,1,true);coneG.translate(0,-17,0);const beamA=tex(4,256,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#fff');gr.addColorStop(.6,'#444');gr.addColorStop(1,'#000');g.fillStyle=gr;g.fillRect(0,0,w,h)});beamA.colorSpace=THREE.NoColorSpace;
+  for(let i=0;i<8;i++){const m=new THREE.MeshBasicMaterial({color:i%2?'#ff3a5a':'#ffb347',alphaMap:beamA,transparent:true,opacity:.07,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false});const c=new THREE.Mesh(coneG,m);c.position.set(-21+i*6,22,-40);scene.add(c);spots.push(c)}
   const cp=new Float32Array(900*3);for(let i=0;i<900;i++){const s=Math.random()<.5?-1:1;cp[i*3]=s*(4+Math.random()*22);cp[i*3+1]=Math.random()*2.5-.5;cp[i*3+2]=-8-Math.random()*36}
   const cg=new THREE.BufferGeometry();cg.setAttribute('position',new THREE.BufferAttribute(cp,3));crowd=new THREE.Points(cg,new THREE.PointsMaterial({size:.12,color:new THREE.Color(1.6,1.5,1.3),transparent:true,opacity:.6,blending:THREE.AdditiveBlending,depthWrite:false,toneMapped:false}));scene.add(crowd);
   comp=new EffectComposer(R);comp.addPass(new RenderPass(scene,cam));bloom=new UnrealBloomPass(new THREE.Vector2(256,256),.85,.55,.78);comp.addPass(bloom);comp.addPass(new OutputPass());
@@ -459,12 +459,12 @@ function draw(t,dt,playing){
   hwMat.map.offset.y=((t*speed)/((HL+4)/3))%1;hwMat.emissiveIntensity+=((sp?.22:0)-hwMat.emissiveIntensity)*.1;for(const m of railMats){m.emissive.set(sp?'#46e8ff':'#ff7a2a');m.emissiveIntensity=sp?1.2:.15+(G?Math.max(0,G.rock-.6):0)}
   // stage
   const bt=G?G.beat:.5,off=G?G.c.offset:0,ph=((t-off)/bt%1+1)%1,pulse=Math.exp(-ph*6);
-  spots.forEach((s,i)=>{s.rotation.z=Math.sin(clock*.6+i)*.35;s.rotation.x=.25+Math.sin(clock*.4+i*2)*.15;s.material.opacity=.05+.07*pulse;s.material.color.set(sp?'#46e8ff':i%2?'#ff3a5a':'#ffb347')});
+  spots.forEach((s,i)=>{s.rotation.z=Math.sin(clock*.6+i)*.35;s.rotation.x=.25+Math.sin(clock*.4+i*2)*.15;s.material.opacity=.06+.08*pulse;s.material.color.set(sp?'#46e8ff':i%2?'#ff3a5a':'#ffb347')});
   ledMat.color.setScalar(.8+.9*pulse);crowd.material.opacity=.35+.4*(G?G.rock:.5)+.2*pulse;crowd.position.y=Math.sin(clock*8)*.05*(G?G.rock:.5);
   // beat lines
   let bi=0;if(G){let k=Math.ceil((t-off)/bt);for(;bi<beats.length;k++){const z=-(off+k*bt-t)*speed;if(z<-HL)break;const b=beats[bi++];b.visible=true;b.position.set(0,.025,z);b.material=k%4===0?M.bar:M.beat}}for(;bi<beats.length;bi++)beats[bi].visible=false;
   // frets
-  for(let l=0;l<5;l++){const f=frets[l],dn=held[l]&&(playing||scr==='calib');f.pad.position.y+=((dn?.1:.02)-f.pad.position.y)*.4;f.pm.emissiveIntensity=dn?1.4:0;f.rm.emissiveIntensity=.5+f.flash*4+(dn?.6:0);f.light.intensity=f.flash*14+(dn?2:0);
+  for(let l=0;l<5;l++){const f=frets[l],dn=held[l]&&(playing||scr==='calib');f.pad.position.y+=((dn?.1:.02)-f.pad.position.y)*.4;f.pm.emissiveIntensity=dn?1.4:0;f.rm.emissiveIntensity=.5+f.flash*2.4+(dn?.6:0);f.light.intensity=f.flash*6+(dn?1.5:0);
     keyCaps[l].km.color.setScalar(dn?1.6:1);keyCaps[l].kp.scale.setScalar(dn?.92:1);
     flames[l].material.opacity=Math.max(0,f.flash*1.2-.1);flames[l].scale.set(1+f.flash*.3,1.2+f.flash*1.6,1);f.flash=Math.max(0,f.flash-dt*4.5)}
   if(G&&G.sus)for(const l of G.sus.n.lanes){frets[l].flash=Math.max(frets[l].flash,.55+Math.random()*.2)}
