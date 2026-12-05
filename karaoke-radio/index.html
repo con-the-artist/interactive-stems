@@ -117,6 +117,13 @@ html[data-d="pinkcrt"] #frame .lyr .ln.nx{color:#ffc4dc!important;opacity:.85}
 html[data-d="pinkcrt"] #frame .lyr .sec{color:#ffc4dc}
 html[data-d="pinkcrt"] #frame .scene{opacity:.12}
 html[data-d="pinkcrt"] #frame .lyr .ln.nx.nx{font-size:clamp(20px,3.4vw,52px)!important;line-height:1.1!important}
+
+html[data-d="pinkcrt"] #frame .lyr .ln.nx{display:none!important}
+html[data-d="pinkcrt"] #frame .lyr .ln.words:not(.nx){animation:lnIn .32s cubic-bezier(.2,.8,.2,1) both}
+html[data-d="pinkcrt"] #frame .lyr .sec{animation:lnIn .32s ease-out both}
+html[data-d="pinkcrt"] #frame .lyr .ln .wd{transition:color .12s linear,text-shadow .12s linear}
+@keyframes lnIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){html[data-d="pinkcrt"] #frame .lyr .ln.words{animation:none}}
 </style>
 </head>
 <body>
