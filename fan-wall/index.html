@@ -38,8 +38,8 @@ button,input,textarea{font:inherit}
 
 <style>
 .wrap{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
-.card{position:relative;max-width:620px;margin:0 auto 54px;background:#fbfbf9 repeating-linear-gradient(transparent 0 32px,rgba(90,150,220,.4) 32px 33.5px);border-radius:0;padding:clamp(22px,4vw,34px);box-shadow:0 24px 60px rgba(10,30,80,.35);transform:rotate(.5deg)}
-.tape{position:absolute;top:-12px;width:74px;height:26px;background:rgba(200,204,84,.78)}
+.card{position:relative;max-width:620px;margin:0 auto 54px;background:#f6f6f3 url(paper.jpg) -70px -260px/1100px auto;border-radius:0;padding:clamp(22px,4vw,34px);box-shadow:0 24px 60px rgba(10,30,80,.35);transform:rotate(.5deg)}
+.tape{position:absolute;top:-13px;width:92px;height:30px;background:url(tape.png) center/100% 100% no-repeat;filter:drop-shadow(0 1px 1px rgba(0,0,0,.18))}
 .tape.l{left:18px;transform:rotate(-7deg)}.tape.r{right:18px;transform:rotate(6deg)}
 .tabs{display:flex;gap:8px;margin-bottom:18px}
 .tab{flex:1;min-height:48px;border:2px solid var(--ink);border-radius:99px;background:#fff;font-weight:800;cursor:pointer}
@@ -93,14 +93,11 @@ textarea{min-height:110px;resize:vertical}
 
 <style>
 .bw{filter:drop-shadow(0 22px 40px rgba(10,30,80,.4))}
-.board{position:relative;padding:clamp(28px,5vw,54px) clamp(16px,4vw,46px) 64px clamp(36px,8vw,96px);background-color:#fbfbf9;
-background-image:linear-gradient(90deg,transparent 0 clamp(22px,5vw,62px),rgba(226,60,60,.55) clamp(22px,5vw,62px) calc(clamp(22px,5vw,62px) + 2px),transparent calc(clamp(22px,5vw,62px) + 2px)),repeating-linear-gradient(transparent 0 33px,rgba(90,150,220,.5) 33px 34.5px),
-linear-gradient(118deg,rgba(0,0,0,.05) 0 7%,rgba(255,255,255,.7) 7.2% 15%,transparent 15.2% 26%,rgba(0,0,0,.045) 26.2% 34%,rgba(255,255,255,.6) 34.2% 47%,transparent 47.2% 58%,rgba(0,0,0,.05) 58.2% 66%,rgba(255,255,255,.65) 66.2% 79%,rgba(0,0,0,.04) 79.2% 90%,transparent 90.2%),
-linear-gradient(205deg,transparent 0 12%,rgba(0,0,0,.04) 12.2% 24%,rgba(255,255,255,.55) 24.2% 39%,transparent 39.2% 52%,rgba(0,0,0,.045) 52.2% 63%,rgba(255,255,255,.5) 63.2% 80%,rgba(0,0,0,.035) 80.2%),
-linear-gradient(72deg,rgba(255,255,255,.4) 0 18%,rgba(0,0,0,.03) 18.2% 33%,transparent 33.2% 61%,rgba(0,0,0,.035) 61.2% 74%,rgba(255,255,255,.45) 74.2%)}
+.board{position:relative;padding:clamp(26px,5vw,52px) clamp(16px,4vw,46px) 64px calc(max(7%,63px) + clamp(12px,2.4vw,30px));background:#f6f6f3 url(paper.jpg) left top/max(100%,900px) auto repeat-y}
+.board h2,.facts,.shout span,.cap,.who,.note,#wcount{mix-blend-mode:multiply}
 .hw{font-family:'Patrick Hand',cursive;letter-spacing:.07em;color:#1b1b1b}
 .bhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;align-items:start;margin:0 0 6px}
-.bhead h2{margin:0;font:clamp(72px,15vw,168px)/.82 'Londrina Sketch',cursive;color:#1b1b1b;transform:rotate(-3deg);transform-origin:left bottom;white-space:nowrap}
+.bhead h2{margin:0;font:clamp(72px,15vw,168px)/.82 'Londrina Sketch',cursive;color:#22232a;transform:rotate(-3deg);transform-origin:left bottom;white-space:nowrap}
 .facts{margin:18px 0 0;font:24px/1.35 'Patrick Hand',cursive;letter-spacing:.07em;color:#1b1b1b}
 .facts b{font-weight:400;white-space:nowrap}
 .dl{align-self:center;min-height:48px;padding:0 20px;border-radius:4px;border:2.5px solid #1b1b1b;background:#fff;color:#1b1b1b;font:20px/1 'Patrick Hand',cursive;letter-spacing:.06em;cursor:pointer;box-shadow:3px 3px 0 #1b1b1b;transform:rotate(2deg)}
@@ -112,20 +109,19 @@ linear-gradient(72deg,rgba(255,255,255,.4) 0 18%,rgba(0,0,0,.03) 18.2% 33%,trans
 .wall{columns:4 210px;column-gap:34px;padding-top:10px}
 .pin{position:relative;break-inside:avoid;margin:0 0 42px;display:inline-block;width:100%}
 .pin img,.pin .ph{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#dfe6ee}
-.pin .ph{display:grid;place-items:center;border:2px dashed #9aa6b8;background:rgba(238,241,244,.85);color:#7c8798;font:300 54px/1 Inter,sans-serif}
+.pin .ph{display:grid;place-items:center;border:2px dashed #9aa6b8;background:rgba(236,239,243,.9);color:#7c8798;font:300 54px/1 Inter,sans-serif}
 .cap{font:25px/1.1 'Patrick Hand',cursive;letter-spacing:.07em;margin:10px 2px 0;color:#1b1b1b}
 .who{font:18px/1.2 'Patrick Hand',cursive;letter-spacing:.07em;margin:4px 2px 0;color:#1b1b1b}
 .who a{color:#1f3fb5;text-decoration:none}
-.v0 img,.v0 .ph{box-shadow:0 8px 16px rgba(20,20,40,.3)}
-.v0::before,.v0::after{content:"";position:absolute;width:58px;height:24px;z-index:1;background:rgba(200,204,84,.8)}
-.v0::before{top:-9px;right:-16px;transform:rotate(36deg)}
-.v0::after{top:calc(100% - 9px);left:-18px;transform:rotate(34deg);top:auto;bottom:calc(100% - 100%);display:none}
-.v0 .tp{position:absolute;left:-18px;width:58px;height:24px;background:rgba(200,204,84,.8);transform:rotate(34deg);z-index:1}
-.v1 img,.v1 .ph{border:6px solid #111;box-shadow:0 8px 16px rgba(20,20,40,.3)}
-.v2{background:#121212;padding:14px 30px 12px;box-shadow:0 10px 18px rgba(20,20,40,.35);background-image:repeating-linear-gradient(#121212 0 8px,#f2f2f2 8px 22px,#121212 22px 30px),repeating-linear-gradient(#121212 0 8px,#f2f2f2 8px 22px,#121212 22px 30px);background-size:13px 100%,13px 100%;background-position:8px 0,calc(100% - 8px) 0;background-repeat:no-repeat}
-.v2 img,.v2 .ph{border-radius:12px}.v2 .ph{border-color:#666;background:#2a2a2a;color:#888}
+.pin img,.pin .ph{box-shadow:0 1px 1px rgba(0,0,0,.28),0 12px 16px -8px rgba(10,10,30,.5),0 3px 5px rgba(10,10,30,.16)}
+.v0::before,.v0 .tp{content:"";position:absolute;width:88px;height:29px;z-index:1;background:url(tape.png) center/100% 100% no-repeat;filter:drop-shadow(0 1px 1px rgba(0,0,0,.18))}
+.v0::before{top:-11px;right:-26px;transform:rotate(38deg)}
+.v0 .tp{left:-34px;transform:rotate(36deg)}
+.v1 img,.v1 .ph{border:6px solid #111}
+.v2{background:#121212;padding:14px 30px 12px;box-shadow:0 1px 1px rgba(0,0,0,.3),0 14px 18px -8px rgba(10,10,30,.55);background-image:repeating-linear-gradient(#121212 0 8px,#f2f2f2 8px 22px,#121212 22px 30px),repeating-linear-gradient(#121212 0 8px,#f2f2f2 8px 22px,#121212 22px 30px);background-size:13px 100%,13px 100%;background-position:8px 0,calc(100% - 8px) 0;background-repeat:no-repeat}
+.v2 img,.v2 .ph{border-radius:12px;box-shadow:none}.v2 .ph{border-color:#666;background:#2a2a2a;color:#888}
 .v2 .cap,.v2 .who{color:#fff}.v2 .who a{color:#ffd24a}
-.v3 img,.v3 .ph{border:8px solid #fff;border-radius:16px;box-shadow:0 8px 16px rgba(20,20,40,.32)}
+.v3 img,.v3 .ph{border:8px solid #fdfdfb;border-radius:16px}
 .note{font:27px/1.26 'Patrick Hand',cursive;letter-spacing:.07em;color:#1b1b1b;padding:0 2px}
 .note .who{font-size:19px;margin-top:6px}
 .n1{color:#1f3fb5}.n2{color:#cf2a22}
@@ -222,7 +218,7 @@ function render(){
     if(p.type==='photo'){const v=pi++%4;return `<figure class="pin v${v}" style="transform:rotate(${tilt(i)}deg)">${p.ph?'<div class="ph">+</div>':`<img data-i="${i}" alt="Fan photo from ${esc(p.name||'a fan')}">`}${v===0?'<span class="tp"></span>':''}${p.cap?`<figcaption class="cap">${esc(p.cap)}</figcaption>`:''}${who}</figure>`}
     return `<div class="pin note n${ni++%3}${p.ph?' gh':''}" style="transform:rotate(${tilt(i+1)*.6}deg)">\u201c${esc(p.text)}\u201d${who}</div>`;
   }).join('');
-  $('wall').querySelectorAll('.v0 .tp').forEach(t=>{const m=t.parentElement.querySelector('img,.ph');t.style.top=(m.offsetTop+m.offsetHeight-14)+'px'});
+  $('wall').querySelectorAll('.v0 .tp').forEach(t=>{const m=t.parentElement.querySelector('img,.ph');t.style.top=(m.offsetTop+m.offsetHeight-25)+'px'});
   $('wall').querySelectorAll('img[data-i]').forEach(im=>{const p=APPROVED[+im.dataset.i],s=p.img;if(p.alt)im.onerror=()=>{im.onerror=null;im.src=p.alt};if(/^(https:|data:image\/)/.test(s))im.src=s});
 }
 
