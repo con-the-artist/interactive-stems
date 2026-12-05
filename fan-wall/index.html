@@ -208,7 +208,10 @@ async function collage(){
 $('dl').onclick=collage;
 render();
 /* ?embed: on contheartist.com the site's own upload form sits above this wall, so hide this one */
-if(/[?&]embed\b/.test(location.search)){document.querySelector('.card').remove();document.querySelector('.hero').remove();document.querySelector('footer').remove();document.body.style.background='transparent'}
+if(/[?&]embed=1\b/.test(location.search)){document.querySelector('.card').remove();document.querySelector('.hero').remove();document.querySelector('footer').remove();document.querySelector('.wrap').style.paddingTop='34px'}
+
+/* embedded on contheartist.com: report height to the page */
+if(/[?&]embed=1\b/.test(location.search)){let lastH=0;const postH=()=>{const h=Math.ceil(document.documentElement.scrollHeight);if(Math.abs(h-lastH)>1){lastH=h;parent.postMessage({type:'cta-height',h},'*')}};new ResizeObserver(postH).observe(document.body);addEventListener('load',postH);setInterval(postH,1000)}
 }
 </script>
 </body>

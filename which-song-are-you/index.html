@@ -177,7 +177,7 @@ function result(){
   <div class="runners"><h3>Your close calls</h3>${r.slice(1,4).map(([kk,v])=>`<div class="row"><span>${esc(S[kk].t)}</span><div class="m"><i style="width:${Math.round(v/top*100)}%"></i></div><em>${Math.round(v/top*100)}%</em></div>`).join('')}</div></div>`;
   document.getElementById('again').onclick=()=>{i=0;ans=[];show()};
   document.getElementById('save').onclick=saveCard;
-  card.scrollIntoView({behavior:'smooth',block:'start'});
+  try{card.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}
 }
 function wrap(c,txt,x,y,max,lh){const w=txt.split(' ');let line='';for(const word of w){const t=line?line+' '+word:word;if(c.measureText(t).width>max&&line){c.fillText(line,x,y);line=word;y+=lh}else line=t}c.fillText(line,x,y);return y}
 async function drawCard(s){
@@ -209,6 +209,10 @@ async function saveCard(){
   hint.hidden=false;hint.textContent=ok?'Saved! Post it to your story and tag @contheartist.':'If it didn’t download, press and hold the card (or right-click) to save it, then share it to your story.';
 }
 document.getElementById('start').onclick=()=>show();
+if(/[?&]embed=1\b/.test(location.search)){document.querySelector('.hero').remove();document.querySelector('footer').remove();document.querySelector('.stage').style.paddingTop='34px'}
+
+/* embedded on contheartist.com: report height to the page */
+if(/[?&]embed=1\b/.test(location.search)){let lastH=0;const postH=()=>{const h=Math.ceil(document.documentElement.scrollHeight);if(Math.abs(h-lastH)>1){lastH=h;parent.postMessage({type:'cta-height',h},'*')}};new ResizeObserver(postH).observe(document.body);addEventListener('load',postH);setInterval(postH,1000)}
 }
 </script>
 </body>
