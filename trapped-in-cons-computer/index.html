@@ -149,6 +149,7 @@ const SEC=[['m1','Music',"Where's Your Girlfriend (acoustic)"],['m2','Music','Ha
  ['f1','Fan art','Fan dressed as Con #1'],['f2','Fan art','Fan dressed as Con #2'],['f3','Fan art','Fan dressed as Con #3'],['f4','Fan art','The mustache army'],['d1','Recycle bin','Hand Me Down (deleted alt)'],
  ['h1','Hidden','Note in the corner'],['h2','Hidden','11:11'],['h3','Hidden','Rest of Your Life (figuring it out)'],['h4','Hidden',"Frank's drum fill"],['h5','Hidden',"Mom's pep talk"]];
 const FRAG=['HAND','ME','DO','WN'],PASS='HANDMEDOWN';
+const END_VIDEO=''; /* e.g. 'video/true-ending.mp4' - Con's message for players who find all 20 */
 
 /* ================= state ================= */
 const fresh=()=>({found:{},frag:{},q:{},pos:[21,17],sound:true});
@@ -316,7 +317,7 @@ add({x:36,y:5,npc:'mom',name:"CON'S MOM",draw(X,Y,t){person(X,Y,this.dir,0,PAL.m
 let andreTip=0;
 add({x:25,y:19,npc:'andre',name:'ANDRE',draw(X,Y,t){person(X,Y,this.dir,0,PAL.andre)},act(){
  if(!st.q.metAndre){st.q.metAndre=1;save();say('ANDRE',["Oh hey. Don't mind the camera. I'm Andre.","I'm Con's tour manager. I also shoot all of his behind-the-scenes stuff. Got sucked in here mid-shoot.","Here, take this. One of my favourites from tour."],()=>{find('p2');show('p2')});return}
- const tips=["Something's off about one of the walls in the RECYCLE BIN. It looks weird in my footage.","MAZE.EXE is the worst lighting I've ever shot in. Hug the walls and check every dead end.","There's an 8-bit version of the album playing in here. Hit SOUND up top if you need quiet.","Con's mom has the best photos in the CAMERA ROLL. Way better than mine. Don't tell her I said that.","Tour manager tip: always know where the exit is. Here, it's the FIREWALL up north."];
+ const tips=["Make sure you check back with everyone. People in here have new things to say once you've found more stuff.","Something's off about one of the walls in the RECYCLE BIN. It looks weird in my footage.","MAZE.EXE is the worst lighting I've ever shot in. Hug the walls and check every dead end.","There's an 8-bit version of the album playing in here. Hit SOUND up top if you need quiet.","Con's mom has the best photos in the CAMERA ROLL. Way better than mine. Don't tell her I said that.","Tour manager tip: always know where the exit is. Here, it's the FIREWALL up north."];
  say('ANDRE',[tips[andreTip++%tips.length]])}});
 add({x:11,y:26,npc:'bot',name:'TRASH BOT',draw(X,Y,t){bot(X,Y,t)},act(){
  if(st.q.demo){say('TRASH BOT',['BEEP. FILE RESTORED. HAVE A NICE DAY. BOOP.']);return}
@@ -381,9 +382,38 @@ function interact(){if(busy())return;const[dx,dy]=DIRS[P.dir],fx=P.x+dx,fy=P.y+d
  if(T[fy][fx]==='G')firewall();else if(T[fy][fx]==='F')say('',['This wall looks... a little off.'])}
 function firewall(){if(nFr()<4){sfx('bad');say('FIREWALL',['ACCESS RESTRICTED. UNKNOWN USER.',`PASSWORD PIECES DETECTED: ${nFr()} OF 4.`,'COME BACK WITH ALL 4 PIECES.']);return}
  say('FIREWALL',['ALL 4 PASSWORD PIECES DETECTED.','ENTER THEM IN ORDER.'],()=>ask('FIREWALL','Full password:',v=>{if(v.replace(/\s/g,'').toUpperCase()===PASS){st.q.gate=1;save();R(21,4,22,4,'h');sfx('frag');glitch();setTimeout(glitch,300);say('FIREWALL',['ACCESS GRANTED.','...the firewall flickers and drops. Light pours in from the north.'])}else{sfx('bad');glitch();say('FIREWALL',['ACCESS DENIED. CHECK THE ORDER.'])}}))}
-function ending(){held=null;stopAll();sfx('frag');const n=nF(),all=n===20;const e=$('#end');
- e.innerHTML=`<h2>${all?'TRUE ENDING':'YOU GOT OUT'}</h2><p style="font-size:24px">Secrets found: ${n} / 20</p><p style="max-width:540px;font-size:22px">${all?'You found everything on Con\'s computer. Screenshot this and tag <span class="nb">CON THE ARTIST</span>.':'You escaped... but you left things behind. Chad, Frank and Con\'s mom know where to look.'}</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="btn" id="back">Go back in</button><a class="btn" href="https://www.contheartist.com/playground" target="_top">More games</a></div>`;
+function ending(){held=null;stopAll();const n=nF(),all=n===20;const e=$('#end');
+ if(all){finale();return}
+ sfx('frag');
+ e.innerHTML=`<h2>YOU GOT OUT</h2><p style="font-size:24px">Secrets found: ${n} / 20</p><p style="max-width:540px;font-size:22px">You escaped... but you left things behind. Chad, Frank, Andre, Con's mom and iCON know where to look.</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="btn" id="back">Go back in</button><a class="btn" href="https://www.contheartist.com/playground" target="_top">More games</a></div>`;
  e.classList.remove('hidden');$('#back').onclick=()=>{e.classList.add('hidden');P.x=21;P.y=6;P.dir='down';save()}}
+let fwRun=false;
+function fanfare(){if(!st.sound)return;const c=ac();if(!c)return;const t=c.currentTime;
+ [[60,0],[64,.12],[67,.24],[72,.36],[67,.6],[72,.72],[76,.84],[79,1.1],[84,1.4]].forEach(([m,d])=>{tone(mf(m),t+d,.35,'square',.07);tone(mf(m-12),t+d,.35,'triangle',.08)});
+ [[72,1.9],[76,1.9],[79,1.9],[84,1.9]].forEach(([m,d])=>tone(mf(m),t+d,1.6,'square',.05))}
+function boom(){if(!st.sound)return;const c=ac();if(!c)return;noise(c.currentTime,.5,.12)}
+function finale(){const e=$('#end');bgm.volume=.15;
+ e.innerHTML=`<canvas id="fw" width="800" height="540" style="position:absolute;inset:0;width:100%;height:100%"></canvas>
+ <div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:10px">
+ <h2 style="font-size:26px;color:var(--yl);text-shadow:3px 3px 0 #ff2a6d,0 0 18px #ffe45c">TRUE ENDING</h2>
+ <p style="font-size:26px;margin:0">20 / 20 secrets. You found EVERYTHING.</p>
+ ${END_VIDEO?`<video src="${END_VIDEO}" controls playsinline style="width:420px;max-width:90%;border:3px solid #fff;border-radius:6px;background:#000"></video>`:''}
+ <p style="max-width:560px;font-size:22px;margin:0">You escaped Con's computer with every song, photo and secret on it. Screenshot this and tag <span class="nb">CON THE ARTIST</span>.</p>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="btn" id="back">Look around again</button><a class="btn" href="https://www.contheartist.com/playground" target="_top">More games</a></div></div>`;
+ e.classList.remove('hidden');glitch();fanfare();
+ $('#back').onclick=()=>{fwRun=false;bgm.volume=BV;e.classList.add('hidden');P.x=21;P.y=6;P.dir='down';save()};
+ const v=e.querySelector('video');if(v){bgm.pause();v.addEventListener('ended',()=>{if(st.sound)bgm.play().catch(()=>{})})}
+ const cv2=$('#fw'),c2=cv2.getContext('2d');const parts=[],rockets=[];const cols=['#ff2a6d','#ffe45c','#5ff3ff','#52ff8f','#7b5cff','#ffffff','#ff7b2a'];
+ let last=0;fwRun=true;
+ const launch=()=>rockets.push({x:80+Math.random()*640,y:540,vy:-(7+Math.random()*3),c:cols[Math.random()*cols.length|0],ty:80+Math.random()*200});
+ function step(t){if(!fwRun||e.classList.contains('hidden'))return;
+  if(t-last>420){launch();if(Math.random()<.4)launch();last=t}
+  c2.fillStyle='rgba(2,4,20,.22)';c2.fillRect(0,0,800,540);
+  for(let i=rockets.length-1;i>=0;i--){const r=rockets[i];r.y+=r.vy;r.vy+=.08;c2.fillStyle=r.c;c2.fillRect(r.x|0,r.y|0,3,6);
+   if(r.y<=r.ty||r.vy>=0){rockets.splice(i,1);boom();const n2=40+Math.random()*30|0;for(let k=0;k<n2;k++){const a=Math.PI*2*k/n2,sp=1.5+Math.random()*3.2;parts.push({x:r.x,y:r.y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,l:60+Math.random()*30,c:Math.random()<.2?'#fff':r.c})}}}
+  for(let i=parts.length-1;i>=0;i--){const q=parts[i];q.x+=q.vx;q.y+=q.vy;q.vy+=.05;q.vx*=.985;q.l--;if(q.l<=0){parts.splice(i,1);continue}c2.globalAlpha=Math.min(1,q.l/40);c2.fillStyle=q.c;c2.fillRect(q.x|0,q.y|0,3,3)}
+  c2.globalAlpha=1;requestAnimationFrame(step)}
+ requestAnimationFrame(step)}
 
 /* ================= render ================= */
 const FL={'.':['#1b2a8a','#2d44c9'],h:['#16206e','#24329a'],m:['#4a3810','#7a5c1a'],c:['#0c3f50','#16708a'],b:['#2a2a3a','#3c3c52'],z:['#0b1250','#14207a'],s:['#3a1050','#5a1a7a'],x:['#fff','#fff']};
