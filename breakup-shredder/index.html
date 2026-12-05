@@ -159,8 +159,14 @@ const opt={mode:store.get('mode',touchy?'tap':'strum'),speed:store.get('speed',1
 let CH=null,diff=store.get('diff','medium'),selSong=store.get('song',0);
 const cv=$('cv'),cx=cv.getContext('2d'),stageEl=$('stage');
 let W=0,H=0,DPR=1;
-function size(){const w=stageEl.clientWidth;const h=w<620?Math.min(w*1.3,innerHeight*.72):Math.min(w*.6,innerHeight*.86);stageEl.style.height=h+'px';DPR=Math.min(2,devicePixelRatio||1);W=w;H=h;cv.width=w*DPR;cv.height=h*DPR;cx.setTransform(DPR,0,0,DPR,0,0)}
+const inFrame=window!==window.parent;
+function size(){const w=stageEl.clientWidth;const vh=inFrame?Math.max(560,screen.height*.8):innerHeight;const h=w<620?Math.min(w*1.3,vh*.72):Math.min(w*.6,vh*.86);stageEl.style.height=h+'px';DPR=Math.min(2,devicePixelRatio||1);W=w;H=h;cv.width=w*DPR;cv.height=h*DPR;cx.setTransform(DPR,0,0,DPR,0,0)}
 const ro=new ResizeObserver(size);ro.observe(stageEl);size();
+function postH(){if(inFrame)try{parent.postMessage({type:'cta-height',h:Math.ceil(document.documentElement.scrollHeight)},'*')}catch(e){}}
+const ro2=new ResizeObserver(postH);ro2.observe(document.body);addEventListener('load',postH);
+const KMAP={' ':'Space',enter:'Enter',arrowup:'ArrowUp',arrowdown:'ArrowDown',arrowleft:'ArrowLeft',arrowright:'ArrowRight',escape:'Escape',shift:'ShiftLeft'};
+addEventListener('message',e=>{if(!/^https:\/\/(www\.)?contheartist\.com$/.test(e.origin))return;const d=e.data;if(!d||d.type!=='cta-key')return;const k=String(d.key).toLowerCase();
+  const code=KMAP[k]||(/^[a-z]$/.test(k)?'Key'+k.toUpperCase():/^[1-5]$/.test(k)?'Digit'+k:null);if(!code)return;dispatchEvent(new KeyboardEvent(d.down?'keydown':'keyup',{code,key:d.key,repeat:!!d.rep}))});
 function show(id){for(const o of document.querySelectorAll('.ov'))o.classList.toggle('on',o.id===id)}
 let screen='title';
 fetch('charts.json').then(r=>r.json()).then(j=>{CH=j;renderSet()}).catch(()=>{$('pressStart').textContent='Could not load the charts — refresh to try again'});
