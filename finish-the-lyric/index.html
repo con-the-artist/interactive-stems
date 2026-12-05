@@ -340,22 +340,22 @@ async function storyCard(g){
   return await new Promise(res=>cv.toBlob(res,"image/png"));
 }
 let cardReady=null;
-function prepCard(g){cardReady=storyCard(g).then(b=>({blob:b,file:new File([b],"finish-the-lyric-score.png",{type:"image/png"})})).catch(()=>null)}
-function showCard(blob){
-  const url=URL.createObjectURL(blob);
-  $("shareOut").innerHTML=`<img src="${url}" alt="Your Finish the Lyric score card" style="width:min(100%,240px);border:3px solid var(--line);border-radius:8px;display:block;margin:0 auto 8px"><p class="hint" style="margin:0">Press and hold the card to save it (or download it), then add it to your Instagram story.</p><a class="go" href="${url}" download="finish-the-lyric-score.png" target="_blank" style="display:inline-block;margin-top:10px;text-decoration:none">DOWNLOAD CARD</a>`;
+const IS_PHONE=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));
+const IS_IOS=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));
+function prepCard(g){cardReady=storyCard(g).then(b=>({blob:b,url:URL.createObjectURL(b)})).catch(()=>null);cardReady.then(c=>{cardReady.done=c;wireShare()})}
+function wireShare(){
+  const c=cardReady&&cardReady.done;if(!c)return;
+  const prev=$("cardPrev");if(prev)prev.src=c.url;
+  const dl=$("dl");if(dl){dl.href=c.url;dl.removeAttribute("aria-disabled")}
 }
-function shareStory(g,btn){
-  /* the card is made ahead of time so the share sheet opens straight from the tap (phones block it if we wait) */
-  const go=c=>{
-    if(!c){btn.textContent="TRY AGAIN";return}
-    let can=false;try{can=!!(navigator.canShare&&navigator.canShare({files:[c.file]}))}catch(e){}
-    if(can){
-      navigator.share({files:[c.file]}).then(()=>{btn.textContent="SHARED!"}).catch(err=>{if(err&&err.name==="AbortError")return;showCard(c.blob)});
-    }else showCard(c.blob);
-  };
-  if(cardReady&&cardReady.done)return go(cardReady.done);
-  btn.textContent="MAKING CARD…";(cardReady||(prepCard(g),cardReady)).then(c=>{btn.textContent="SHARE TO MY STORY";showCard(c.blob)});
+function shareButtons(){
+  return `<div id="shareOut" style="display:grid;justify-items:center;gap:10px">
+   <img id="cardPrev" alt="Your Finish the Lyric story card" style="width:min(100%,220px);aspect-ratio:9/16;background:var(--paper);border:3px solid var(--line);border-radius:8px;display:block">
+   ${IS_PHONE&&IS_IOS?`<p class="hint" style="margin:0">To save: press and hold the photo, then tap “Save to Photos”.</p>`:""}
+   <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
+    ${IS_PHONE&&IS_IOS?"":`<a class="go" id="dl" aria-disabled="true" download="finish-the-lyric-score.png" href="#" style="text-decoration:none;background:var(--red);color:#fff">${IS_PHONE?"SAVE PHOTO":"DOWNLOAD PHOTO"}</a>`}
+    ${IS_PHONE?`<a class="go" id="igo" href="instagram://story-camera" target="_top" style="text-decoration:none">OPEN INSTAGRAM</a>`:""}
+   </div></div>`;
 }
 
 /* state */
@@ -422,15 +422,15 @@ function over(){stopClip();
    <div class="badge">${won?"YOU<br>DID IT":"GAME<br>OVER"}</div>${prog()}
    <div class="card"><div class="px">FINISH THE LYRIC${isBest?" · NEW BEST":""}</div><div class="score">${s.toLocaleString()}</div><div>${G.right} / 20 lyrics right · Medium</div><div class="px" style="margin-top:12px">THIS IS A BREAKUP ALBUM<br>CON THE ARTIST</div></div>
    ${G.score>0?saveForm(G):""}
-   <button class="go" id="shr" style="background:var(--red);color:#fff">SHARE TO MY STORY</button>
-   <div id="shareOut" style="text-align:center"></div>
-   <p class="hint">Tag @contheartist when you post it</p>
+   <p class="px" style="font-size:11px;margin:6px 0 0">YOUR STORY CARD</p>
+   ${shareButtons()}
+   <p class="hint">${IS_PHONE?"Save the photo, open Instagram and add it to your story.":"Download the photo and post it to your story."} Tag @contheartist!</p>
    <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"><button class="go" id="ag">PLAY AGAIN</button><button class="go" id="hm" style="background:var(--paper);color:var(--ink)">MENU</button></div></div>`;
   if($("sv"))wireSave({score:G.score,right:G.right});
   const sg={score:G.score,right:G.right,res:G.res.slice(),won};
   const cardData=()=>({...sg,name:lastMine&&lastMine.score===sg.score?lastMine.name:"",avatar:lastMine&&lastMine.score===sg.score?lastMine.avatar:null,ig:lastMine&&lastMine.score===sg.score?lastMine.ig:""});
-  window.__remakeCard=()=>{prepCard(cardData());cardReady.then(c=>{cardReady.done=c})};__remakeCard();
-  $("shr").onclick=()=>shareStory(cardData(),$("shr"));
+  window.__remakeCard=()=>prepCard(cardData());__remakeCard();
+  if($("dl"))$("dl").onclick=e=>{if($("dl").getAttribute("aria-disabled"))e.preventDefault()};
   $("ag").onclick=()=>{ctx();G={hearts:3,score:0,streak:0,right:0,total:0,res:[]};ask()};$("hm").onclick=home;
 }
 document.addEventListener("keydown",e=>{if(!G)return;if(e.key==="Enter"&&$("nx")&&document.activeElement!==$("nx")){$("nx").click();return}
