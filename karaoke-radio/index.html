@@ -243,13 +243,12 @@ html[data-d="vhsnight"] #frame .bar{z-index:7}
 html[data-d="vhsnight"] #frame .pz{position:absolute;inset:0;z-index:6;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
 html[data-d="vhsnight"] #frame .pz::after{content:"";font:400 clamp(70px,12vw,150px)/1 "VT323",monospace;color:#f2f8ff;text-shadow:0 0 30px rgba(140,190,255,.9),-3px 0 rgba(255,60,200,.5),3px 0 rgba(60,200,255,.5);opacity:0;transition:opacity .2s}
 html[data-d="vhsnight"] #frame .pz[data-s=pause]{background:rgba(2,4,20,.35)}
-html[data-d="vhsnight"] #frame .pz[data-s=pause]::after{content:"▶";opacity:.95}
-html[data-d="vhsnight"] #frame .pz[data-s=play]::after{content:"❚❚"}
-@media (hover:hover){html[data-d="vhsnight"] #frame .pz[data-s=play]:hover::after{opacity:.55}}
-html[data-d="vhsnight"] #frame .pz.flash::after{opacity:.9!important}
 
 html[data-d="vhsnight"] #frame .lyr .ln.words.lg{font-size:clamp(30px,5.4vw,84px)!important}
 html[data-d="vhsnight"] #frame .lyr .ln.words.xl{font-size:clamp(26px,4.4vw,68px)!important}
+html[data-d="vhsnight"] #frame .pz[data-s=pause]::after{content:"❚❚";opacity:.95}
+html[data-d="vhsnight"] #frame .pz.pl::after{content:"▶";opacity:.95;animation:pzOut 1s ease-in forwards}
+@keyframes pzOut{0%,55%{opacity:.95}100%{opacity:0}}
 </style>
 </head>
 <body>
@@ -297,8 +296,8 @@ let cs=-1;SECS.forEach((x,k)=>{if(x.s-1.3<=tt)cs=k});[...pb.querySelectorAll('bu
 q('.bar i').onclick=e=>{const K=window.KR;if(!K||K.si<0)return;const {si,D,seek}=K;const r=e.currentTarget.getBoundingClientRect();seek((e.clientX-r.left)/r.width*D[si].dur)};
 const hl=q('.hl'),slot=q('.slot');let prev=null;
 const pz=document.createElement('div');pz.className='pz';pz.setAttribute('role','button');pz.setAttribute('aria-label','Play or pause');slot.append(pz);
-pz.onclick=()=>{document.getElementById('play').click();pz.classList.add('flash');clearTimeout(pz._t);pz._t=setTimeout(()=>pz.classList.remove('flash'),650)};
-setInterval(()=>{const K=window.KR;pz.dataset.s=document.documentElement.classList.contains('playing')?'play':(K&&K.si>=0?'pause':'idle')},150);
+pz.onclick=()=>document.getElementById('play').click();
+setInterval(()=>{const K=window.KR;const st=document.documentElement.classList.contains('playing')?'play':(K&&K.si>=0?'pause':'idle');if(st==='play'&&pz.dataset.s==='pause'){pz.classList.remove('pl');void pz.offsetWidth;pz.classList.add('pl');clearTimeout(pz._t);pz._t=setTimeout(()=>pz.classList.remove('pl'),1050)}if(st!=='play')pz.classList.remove('pl');pz.dataset.s=st},100);
 (function tick(){const on=fr.querySelectorAll('.lyr .ln.words:not(.nx) .wd.on');const w=on.length?on[on.length-1]:null;
 if(prev&&prev!==w)prev.classList.remove('cur');
 if(w){w.classList.add('cur');const a=slot.getBoundingClientRect(),r=w.getBoundingClientRect();const px=r.height*.12;hl.style.left=(r.left-a.left-px)+'px';hl.style.top=(r.top-a.top-px*.2)+'px';hl.style.width=(r.width+px*2)+'px';hl.style.height=(r.height+px*.4)+'px';hl.style.opacity=1}else hl.style.opacity=0;
