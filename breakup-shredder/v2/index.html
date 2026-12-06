@@ -458,7 +458,7 @@ function goMode(){opt.mode='tap';goSet()}
 $('mode').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b)return;opt.mode=b.dataset.m;store.set('mode',opt.mode);segs();goSet()});
 function goSet(){if(!CH)return;scr='setlist';renderSet();show('setlist');ensureCtx()}
 function relayLanes(){for(let l=0;l<5;l++){frets[l].g.position.x=lx(l);keyCaps[l].kp.position.x=lx(l);flames[l].position.x=lx(l)}}
-function legend(){const strum=opt.mode==='strum';$('legend').innerHTML=(opt.lefty?[3,2,1,0]:[0,1,2,3]).map(l=>`<span class="kc" style="border-color:${COL[l]};--g:${COL[l]}55;color:#fff">${KEYL[l]}</span>`).join('')+'<span class="sep"></span>'+(strum?'<span class="kc" style="min-width:150px;font-size:30px">ENTER<small>STRUM</small></span>':'<span class="muted" style="max-width:200px">No-strum mode: just press the key when the note hits its ring</span>')+'<span class="kc" style="min-width:150px;font-size:30px;--g:rgba(70,232,255,.35)">SPACE<small>♥ MODE</small></span>';$('legend').style.display=touchy?'none':'flex'}
+function legend(){const strum=opt.mode==='strum';$('legend').innerHTML=(opt.lefty?[3,2,1,0]:[0,1,2,3]).map(l=>`<span class="kc" style="border-color:${COL[l]};--g:${COL[l]}55;color:#fff">${KEYL[l]}</span>`).join('')+'<span class="sep"></span>'+(strum?'<span class="kc" style="min-width:150px;font-size:30px">ENTER<small>STRUM</small></span>':'<span class="muted" style="max-width:200px">Press the key when the note hits its ring</span>')+'<span class="kc" style="min-width:150px;font-size:30px;--g:rgba(70,232,255,.35)">SPACE<small>♥ MODE</small></span>';$('legend').style.display=touchy?'none':'flex'}
 
 /* ---------- audio ---------- */
 let ac=null,bandSrc,gtrSrc,gtrGain,master,t0=0,cache={};
