@@ -46,6 +46,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .tab{flex:none;scroll-snap-align:start;min-height:32px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--lane);color:var(--ink);font-weight:700;font-size:12px;letter-spacing:.02em;line-height:1.2}
 .tab small{font-weight:500;opacity:.7;margin-right:1px;font-size:10px}
 @media(min-width:761px){.tabs{flex-wrap:wrap;overflow:visible}}
+@media(max-width:760px){.tabs{flex-wrap:wrap;overflow:visible;gap:5px;scroll-snap-type:none}.tab{min-height:28px;padding:4px 9px;font-size:11px}.tab small{font-size:9px}}
 .tab[aria-selected=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
 .tab:hover:not([aria-selected=true]){border-color:var(--blue);color:var(--blue)}
 .songs{max-width:1240px;margin:0 auto;padding:clamp(16px,2vw,22px) max(3vw,12px) 0}
