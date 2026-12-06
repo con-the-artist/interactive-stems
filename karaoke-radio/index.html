@@ -225,6 +225,14 @@ html[data-d="vhsnight"] .vol::-moz-range-progress{height:6px;background:#8fc4ff}
 html[data-d="vhsnight"] .vol::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:20px;margin-top:-7px;background:#e8f4ff;border:2px solid #2b4de0;border-radius:0;box-shadow:0 0 10px rgba(143,196,255,.7)}
 html[data-d="vhsnight"] .vol::-moz-range-thumb{width:10px;height:18px;background:#e8f4ff;border:2px solid #2b4de0;border-radius:0}
 html[data-d="vhsnight"] .vol:focus-visible{outline:2px solid #8fc4ff;outline-offset:3px}
+.gvl{font-size:15px;white-space:nowrap}
+.onoff{min-width:64px;padding:6px 12px;border:2px solid rgba(127,127,127,.6);background:none;color:inherit;font:inherit;font-weight:700;border-radius:6px;cursor:pointer}
+.onoff[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+#gvol[hidden]{display:none!important}
+html[data-d="vhsnight"] .gvl{font:400 22px/1 "VT323",monospace;color:#cfe6ff;letter-spacing:1px;text-transform:uppercase}
+html[data-d="vhsnight"] .onoff{font:400 24px/1 "VT323",monospace;letter-spacing:2px;min-width:72px;padding:5px 12px;border-radius:0;background:#141a4a;border:2px solid #3a4cb0;color:#8fa4e0}
+html[data-d="vhsnight"] .onoff[aria-pressed=true]{background:#2b4de0;border-color:#8fc4ff;color:#fff;box-shadow:0 0 10px rgba(143,196,255,.6)}
+html[data-d="vhsnight"] .onoff:focus-visible{outline:2px solid #8fc4ff;outline-offset:3px}
 </style>
 </head>
 <body>
@@ -234,8 +242,8 @@ html[data-d="vhsnight"] .vol:focus-visible{outline:2px solid #8fc4ff;outline-off
     <div class="pick" id="pick"><button class="tape" id="tape" aria-haspopup="true" aria-expanded="false" aria-controls="menu"><i class="reel"></i><span class="lab"><small>SIDE A · PICK A SONG</small><span id="tapeT">TAP TO CHOOSE ▾</span></span><i class="reel"></i><span class="caret">▾</span></button><div class="menu" id="menu" hidden><div class="mh">★ CON THE ARTIST ★</div></div></div>
     <button class="big" id="play" aria-label="Play">▶</button>
     <div class="prog"><span id="cur">0:00</span><div class="track" id="bar" role="slider" aria-label="Song position" tabindex="0"><i id="fill"></i></div><span id="dur">0:00</span></div>
-    <div class="gv"><button class="tog" id="guide" aria-pressed="false" title="CON sings quietly with you"><i></i>Guide vocal</button>
-    <input class="vol" id="gvol" type="range" min="0" max="1" step="0.05" value="0.35" aria-label="Guide vocal volume"></div>
+    <div class="gv"><span class="gvl">Guide vocal</span><button class="onoff" id="guide" aria-pressed="false" aria-label="Guide vocal" title="CON sings quietly with you">OFF</button>
+    <input class="vol" id="gvol" type="range" min="0" max="1" step="0.05" value="0.35" aria-label="Guide vocal volume" hidden></div>
   </div>
 </header>
 <main class="stage">
@@ -337,7 +345,7 @@ function seek(t){t=Math.max(0,Math.min(D[si].dur-.2,t));inst.currentTime=t;lead.
 $('play').onclick=()=>{if(si<0)load(1);playing?pause():go()};
 $('bar').onclick=e=>{const r=$('bar').getBoundingClientRect();seek((e.clientX-r.left)/r.width*D[si].dur)};
 $('bar').onkeydown=e=>{if(e.key==='ArrowRight'){seek(inst.currentTime+5);e.preventDefault()}if(e.key==='ArrowLeft'){seek(inst.currentTime-5);e.preventDefault()}};
-const setGuide=v=>{guideOn=v;lead.muted=!v;$('guide').setAttribute('aria-pressed',v)};
+const setGuide=v=>{guideOn=v;lead.muted=!v;$('guide').setAttribute('aria-pressed',v);$('guide').textContent=v?'ON':'OFF'};
 $('guide').onclick=()=>setGuide(!guideOn);setGuide(false);
 lead.volume=+$('gvol').value;$('gvol').oninput=()=>{lead.volume=+$('gvol').value;if(!guideOn)setGuide(true)};
 inst.addEventListener('ended',()=>{pause();load(si+1)});
