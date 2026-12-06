@@ -127,6 +127,17 @@ html.emb .head{display:none}
  .note{font-size:15px;margin-top:10px}
 }
 .touch-help{display:none}
+html.gb body{overflow:hidden}
+html.gb .head,html.gb .note{display:none!important}
+html.gb .scene{display:grid;grid-template-columns:auto auto auto;grid-template-rows:1fr auto;grid-template-areas:"dp game ab" "dp game snd";align-items:center;justify-content:center;column-gap:16px;row-gap:6px;height:var(--gbh,100vh);padding:4px 10px 12px;box-sizing:border-box}
+html.gb #wrap{grid-area:game;margin:0;border-radius:10px;box-shadow:0 0 0 3px #2c3684,0 0 30px #0009}
+html.gb .ctl{display:contents}
+html.gb .dp{grid-area:dp;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(3,48px);gap:3px}
+html.gb .ab{grid-area:ab;display:grid;grid-template-columns:58px 58px;gap:8px;align-self:end}
+html.gb #bA{grid-column:2;grid-row:1;width:58px;height:58px}
+html.gb #bB{grid-column:1;grid-row:2;width:58px;height:58px;margin-top:-22px}
+html.gb #bBag{grid-column:1/3;grid-row:3;height:34px!important;width:100%!important}
+html.gb #sndBig{grid-area:snd;align-self:start;width:124px;padding:5px 6px!important;font-size:9px!important;justify-content:center;margin:0}
 @media (hover:none) and (pointer:coarse){.note .kb-help{display:none}.note .touch-help{display:inline}}
 </style>
  <div class="ctl">
@@ -174,8 +185,20 @@ const nF=()=>Object.keys(st.found).length,nFr=()=>Object.keys(st.frag).length;
 
 /* ================= scale ================= */
 let SC=1;const wrap=$('#wrap'),stage=$('#stage');
-const fit=()=>{const w=wrap.clientWidth;SC=Math.min(1,w/960);stage.style.transform=`scale(${SC})`;stage.style.left=((w-960*SC)/2)+'px';wrap.style.height=(620*SC)+'px'};
-const ro=new ResizeObserver(fit);ro.observe(wrap);fit();
+let GB=false;
+const fit=()=>{if(GB){const h=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--gbh'))||innerHeight;
+  const side=(document.querySelector('.dp').offsetWidth||150)+(document.querySelector('.ab').offsetWidth||124)+70;
+  SC=Math.min((h-10)/540,(innerWidth-side)/800);wrap.style.width=(800*SC)+'px';wrap.style.height=(540*SC)+'px';stage.style.transform=`scale(${SC})`;stage.style.left=(-80*SC)+'px';stage.style.top=(-36*SC)+'px';return}
+ wrap.style.width='';stage.style.top='0px';const w=wrap.clientWidth;SC=Math.min(1,w/960);stage.style.transform=`scale(${SC})`;stage.style.left=((w-960*SC)/2)+'px';wrap.style.height=(620*SC)+'px'};
+let parentVH=0;
+function gbCheck(){const touch=matchMedia('(pointer:coarse)').matches;const ot=(screen.orientation&&screen.orientation.type)||'';
+ const land=ot?ot.startsWith('landscape'):Math.abs(window.orientation||0)===90;const short=Math.min(screen.width,screen.height);
+ const on=touch&&land&&short<=600;const was=GB;GB=on;document.documentElement.classList.toggle('gb',on);
+ if(on){const emb=/[?&]embed=1\b/.test(location.search);const h=emb?(parentVH||short-60):innerHeight;document.documentElement.style.setProperty('--gbh',h+'px')}
+ fit();if(on&&!was&&window.parent!==window)parent.postMessage({type:'cta-focus'},'*')}
+addEventListener('orientationchange',()=>setTimeout(gbCheck,250));if(screen.orientation)screen.orientation.addEventListener('change',()=>setTimeout(gbCheck,250));
+addEventListener('message',e=>{if(e.data&&e.data.type==='cta-vh'&&e.data.h>200){parentVH=e.data.h;if(GB)gbCheck()}});
+const ro=new ResizeObserver(()=>gbCheck());ro.observe(document.body);gbCheck();
 
 /* ================= audio ================= */
 let AC=null,stopCur=null;
