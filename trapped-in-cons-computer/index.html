@@ -29,7 +29,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .head h1{font:clamp(15px,2.6vw,26px)/1.4 'Press Start 2P',monospace;margin:0;color:#fff;text-shadow:3px 3px 0 #ff2a6d;text-wrap:balance}
 .head p{margin:8px 0 0;color:#c9d4ff}
 .nb{white-space:nowrap}
-#wrap{position:relative;max-width:960px;margin:0 auto}
+#wrap{position:relative;max-width:960px;margin:0 auto;overflow:hidden}
 #stage{position:absolute;top:0;left:0;width:960px;height:640px;transform-origin:top left}
 .bezel{position:absolute;left:50px;top:6px;width:860px;height:600px;border-radius:22px;background:linear-gradient(160deg,#6f7fd0,#2c3684 60%,#1d2466);box-shadow:inset 0 2px 0 #a8b6ff,inset 0 -6px 0 #151a4d,0 30px 50px #0008}
 #screen{position:absolute;left:30px;top:30px;width:800px;height:540px;border-radius:10px;overflow:hidden;background:#020414;box-shadow:inset 0 0 40px #000c}
@@ -112,6 +112,22 @@ button.row:hover{border-color:var(--cy)}
 #bBag{border-radius:8px!important;width:auto!important;height:44px!important;padding:0 12px;font-size:10px!important}
 .note{position:relative;max-width:900px;margin:16px auto 0;text-align:center;color:#c9d4ff;font-size:18px}
 .note button{background:#0006;border:1px solid #8ea2ff;border-radius:6px;padding:6px 12px;min-height:40px;margin-top:8px}
+html.emb .head{display:none}
+@media (max-width:600px){
+ .scene{padding:14px 8px 24px}
+ .head{padding:10px 12px;margin-bottom:12px}
+ .head h1{font-size:15px}
+ .head p{font-size:16px}
+ .ctl{flex-wrap:wrap;gap:14px 18px;margin-top:14px;justify-content:space-between;padding:0 6px}
+ .dp{grid-template-columns:repeat(3,50px);grid-template-rows:repeat(3,50px);gap:3px}
+ .ab{gap:8px}
+ .ab button{width:58px;height:58px;font-size:12px}
+ #bBag{height:40px!important;padding:0 8px;font-size:9px!important}
+ #sndBig{order:3;flex:0 1 320px;margin:0 auto;justify-content:center;padding:10px!important;font-size:12px!important}
+ .note{font-size:15px;margin-top:10px}
+}
+.touch-help{display:none}
+@media (hover:none) and (pointer:coarse){.note .kb-help{display:none}.note .touch-help{display:inline}}
 </style>
  <div class="ctl">
   <div class="dp"><span></span><button data-dir="up" aria-label="Up">&#9650;</button><span></span><button data-dir="left" aria-label="Left">&#9664;</button><span></span><button data-dir="right" aria-label="Right">&#9654;</button><span></span><button data-dir="down" aria-label="Down">&#9660;</button><span></span></div>
@@ -119,8 +135,7 @@ button.row:hover{border-color:var(--cy)}
   <div class="ab"><button id="bBag">BAG</button><button id="bB">B</button><button id="bA">A</button></div>
  </div>
  <div class="note">
-  Keyboard: arrow keys to walk, A = A button (talk, look, next), B = B button (close), I = bag, M = sound on/off.<br>
-  <span class="mut">Sample content: placeholder snippets, photos and fan art until Con's real files are added.</span><br>
+  <span class="kb-help">Keyboard: arrow keys to walk, A = A button (talk, look, next), B = B button (close), I = bag, M = sound on/off.<br></span><span class="touch-help">Use the pad to walk, A to talk and look, B to close.<br></span>
   <button id="reset">Reset progress</button>
  </div>
 </section>
