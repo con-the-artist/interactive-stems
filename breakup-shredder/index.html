@@ -167,12 +167,10 @@ button:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
   <div class="panel how">
     <div class="h" style="font-size:52px">How to play</div>
     <div class="lanes" id="helpKeys"></div>
-    <div><b>1. Hold the key</b> that matches the note's colour: <b>A S D F</b>.</div>
-    <div class="keys"><span class="kc" style="min-width:150px">ENTER<small>STRUM</small></span><span class="kc" style="min-width:150px">↑ / ↓<small>STRUM</small></span></div>
-    <div><b>2. Strum</b> with <b>Enter</b> (or the ↑ ↓ arrows) right when the note hits its ring. Chords = hold every colour, strum once.</div>
-    <div class="muted">Notes with a white glow are hammer-ons: just change keys, no strum needed. Hold the key on long notes for bonus points.</div>
+    <div><b>Press the key</b> that matches the note's colour (<b>A S D F</b>) right when the note hits its ring.</div>
+    <div class="muted">Chords: press both keys together. Long notes: keep holding the key for bonus points.</div>
     <div class="keys"><span class="kc" style="min-width:150px;--g:rgba(70,232,255,.4)">SPACE<small>HEARTBREAK</small></span><span class="kc">ESC<small>PAUSE</small></span></div>
-    <div class="muted">Hit every cyan star note in a phrase to charge Heartbreak mode, then press Space for double points. Want it simpler? Turn on <b>No-strum mode</b> in Options and just press the keys. On a phone, tap the pads.</div>
+    <div class="muted">Hit every cyan star note in a phrase to charge Heartbreak mode, then press Space for double points. On a phone, tap the pads.</div>
     <div class="row"><button class="btn hot" id="helpGo">Got it</button></div>
   </div>
 </div>
@@ -187,7 +185,7 @@ input[type=range]{width:170px;accent-color:#ff6a1a}
 <div class="ov" id="opts">
   <div class="panel">
     <div class="h" style="font-size:52px">Options</div>
-    <div class="opt"><div><b>Controls</b><div class="muted">Strum = hold the key + Enter, like the real thing. No-strum = just press the key.</div></div><div class="seg" id="segMode"><button data-v="strum">Strum</button><button data-v="tap">No-strum</button></div></div>
+    <div id="segMode" hidden></div>
     <div class="opt"><div><b>Note speed</b></div><div class="seg" id="segSpeed"><button data-v="1">Normal</button><button data-v="1.3">Fast</button><button data-v="1.65">Insane</button></div></div>
     <div class="opt"><div><b>No fail</b><div class="muted">Keep playing even when the rock meter empties.</div></div><div class="seg" id="segFail"><button data-v="0">Off</button><button data-v="1">On</button></div></div>
     <div class="opt"><div><b>Lefty flip</b></div><div class="seg" id="segLefty"><button data-v="0">Off</button><button data-v="1">On</button></div></div>
@@ -329,7 +327,7 @@ const COL=['#3dff7a','#ff3ebf','#ffd23f','#2de2ff','#ff9f43'],KEYL=['A','S','D',
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem('bs_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('bs_'+k,JSON.stringify(v))}catch(e){}}};
 const touchy=matchMedia('(pointer:coarse)').matches;
-const opt={mode:store.get('mode',touchy?'tap':'strum'),speed:store.get('speed',1),nofail:store.get('nofail',0),lefty:store.get('lefty',0),cal:store.get('cal',0)};
+const opt={mode:'tap',speed:store.get('speed',1),nofail:store.get('nofail',0),lefty:store.get('lefty',0),cal:store.get('cal',0)};
 let CH=null,diff='medium',selSong=0,scr='title';
 const stageEl=$('stage'),cv=$('gl');
 const inFrame=window!==window.parent;
@@ -456,7 +454,7 @@ $('cal').addEventListener('input',e=>{opt.cal=+e.target.value;store.set('cal',op
 $('optBtn').onclick=()=>{segs();scr='opts';show('opts')};$('helpBtn').onclick=()=>{scr='help';show('help')};
 for(const b of document.querySelectorAll('[data-back]'))b.onclick=goSet;
 $('title').addEventListener('click',goMode);
-function goMode(){if(!CH)return;ensureCtx();scr='mode';show('mode')}
+function goMode(){opt.mode='tap';goSet()}
 $('mode').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b)return;opt.mode=b.dataset.m;store.set('mode',opt.mode);segs();goSet()});
 function goSet(){if(!CH)return;scr='setlist';renderSet();show('setlist');ensureCtx()}
 function relayLanes(){for(let l=0;l<5;l++){frets[l].g.position.x=lx(l);keyCaps[l].kp.position.x=lx(l);flames[l].position.x=lx(l)}}
