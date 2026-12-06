@@ -121,6 +121,9 @@ textarea{min-height:62px;resize:vertical}
 .who{font:14px/1.35 var(--tw);margin:5px 2px 0;color:#22232a}
 .who a{color:#1f3fb5;text-decoration:none}
 .pin img,.pin .ph{box-shadow:0 1px 1px rgba(0,0,0,.28),0 12px 16px -8px rgba(10,10,30,.5),0 3px 5px rgba(10,10,30,.16)}
+/* photo still on its way */
+.pin.ld img{background:linear-gradient(100deg,#dfe6ee 30%,#eef2f7 50%,#dfe6ee 70%) 0 0/300% 100%;animation:dev 1.6s linear infinite}
+@keyframes dev{to{background-position:-150% 0}}
 /* v0 taped print */
 .v0::before,.v0 .tp{content:"";position:absolute;width:88px;height:29px;z-index:1;background:url(tape.png) center/100% 100% no-repeat;filter:drop-shadow(0 1px 1px rgba(0,0,0,.18))}
 .v0::before{top:-11px;right:-26px;transform:rotate(38deg)}
@@ -252,13 +255,33 @@ function render(){
   $('wall').className='wall';
   $('wall').innerHTML=list.map((p,i)=>{
     const who=p.ph?'':`<div class="who">\u2014 ${esc(p.name||'')}${p.ig?` \u00b7 <a href="https://instagram.com/${encodeURIComponent(p.ig)}" target="_blank" rel="noopener">@${esc(p.ig)}</a>`:''}</div>`;
-    if(p.type==='photo'){const v=pi++%4;return `<figure class="pin v${v}" style="transform:rotate(${tilt(i)}deg)">${p.ph?'<div class="ph">+</div>':`<img data-i="${i}" loading="lazy" decoding="async" alt=""Fan photo from ${esc(p.name||'a fan')}">`}${v===0?'<span class="tp"></span>':''}${p.cap?`<figcaption class="cap">${esc(p.cap)}</figcaption>`:''}${who}</figure>`}
+    if(p.type==='photo'){const v=pi++%4;return `<figure class="pin v${v}" style="transform:rotate(${tilt(i)}deg)">${p.ph?'<div class="ph">+</div>':`<img data-i="${i}" decoding="async" alt="""Fan photo from ${esc(p.name||'a fan')}">`}${v===0?'<span class="tp"></span>':''}${p.cap?`<figcaption class="cap">${esc(p.cap)}</figcaption>`:''}${who}</figure>`}
     return `<div class="pin note torn${p.ph?' gh':''}" data-c="${['#fff06a','#ffe0ea','#fdfcf7'][ni++%3]}" style="transform:rotate(${tilt(i+1)*.7}deg)">\u201c${esc(p.text)}\u201d${who}</div>`;
   }).join('');
   $('wall').querySelectorAll('.torn').forEach(tear);
   placeTape();
-  $('wall').querySelectorAll('img[data-i]').forEach(im=>{const p=APPROVED[+im.dataset.i],s=p.img;if(p.alt)im.onerror=()=>{im.onerror=null;im.src=p.alt};if(/^(https:|data:image\/)/.test(s))im.src=s});
+  $('wall').querySelectorAll('img[data-i]').forEach(im=>{const p=APPROVED[+im.dataset.i];if(p.f)loadPhoto(im,p.f);else if(/^(https:|data:image\/)/.test(p.img))im.src=p.img});
 }
+
+/* Photo loader: a few at a time, three different addresses for each photo, and it keeps retrying
+   (quickly at first, then every 30s, and again when the tab comes back) so a photo never stays blank. */
+const photoURLs=f=>['https://drive.google.com/thumbnail?id='+f+'&sz=w1000','https://lh3.googleusercontent.com/d/'+f+'=w1000','https://drive.google.com/uc?export=view&id='+f];
+const goodURL=new Map(),waiting=[],stuck=new Set();let busy=0;
+function tryOnce(im,url){return new Promise(res=>{let done=false;const fin=ok=>{if(done)return;done=true;clearTimeout(t);im.onload=im.onerror=null;res(ok)};
+  const t=setTimeout(()=>fin(false),20000);im.onload=()=>fin(im.naturalWidth>1);im.onerror=()=>fin(false);im.src=url})}
+async function fetchPhoto(im,f,tries){
+  const fig=im.closest('.pin'),u=photoURLs(f);if(goodURL.has(f))u.unshift(goodURL.get(f));
+  for(let n=0;n<tries&&im.isConnected;n++){
+    const base=u[n%u.length],url=n<u.length?base:base+(base.includes('?')?'&':'?')+'r='+Date.now();
+    if(await tryOnce(im,url)){goodURL.set(f,base);stuck.delete(im);if(fig)fig.classList.remove('ld');return true}
+    await new Promise(r=>setTimeout(r,Math.min(6000,500*2**n)));
+  }
+  return false;
+}
+function pump(){while(busy<3&&waiting.length){const [im,f]=waiting.shift();if(!im.isConnected)continue;busy++;fetchPhoto(im,f,8).then(ok=>{if(!ok&&im.isConnected){im.removeAttribute('src');stuck.add(im);im._f=f}busy--;pump()})}}
+function loadPhoto(im,f){const fig=im.closest('.pin');if(fig)fig.classList.add('ld');waiting.push([im,f]);pump()}
+function retryStuck(){stuck.forEach(im=>{stuck.delete(im);if(im.isConnected)waiting.push([im,im._f])});pump()}
+setInterval(retryStuck,30000);addEventListener('online',retryStuck);document.addEventListener('visibilitychange',()=>{if(!document.hidden)retryStuck()});
 
 function placeTape(){$('wall').querySelectorAll('.v0 .tp').forEach(t=>{const m=t.parentElement.querySelector('img,.ph');t.style.top=(m.offsetTop+m.offsetHeight-50)+'px'})}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(placeTape);
@@ -282,7 +305,7 @@ async function collage(){
 $('dl').onclick=collage;
 render();
 /* Approved posts come from the approval service */
-(async()=>{if(!LIVE)return;try{const j=await fetch(API).then(r=>r.json());APPROVED.length=0;(j.posts||[]).forEach(p=>{if(p.type==='photo'){if(/^[\w-]{10,}$/.test(p.f||''))APPROVED.push({type:'photo',img:'https://drive.google.com/thumbnail?id='+p.f+'&sz=w1000',alt:'https://lh3.googleusercontent.com/d/'+p.f+'=w1000',cap:p.text,name:p.name,ig:p.ig})}else APPROVED.push({type:'note',text:p.text,name:p.name,ig:p.ig})});render()}catch(e){}})();
+(async()=>{if(!LIVE)return;try{const j=await fetch(API).then(r=>r.json());APPROVED.length=0;(j.posts||[]).forEach(p=>{if(p.type==='photo'){if(/^[\w-]{10,}$/.test(p.f||''))APPROVED.push({type:'photo',f:p.f,img:'https://drive.google.com/thumbnail?id='+p.f+'&sz=w1000',alt:'https://lh3.googleusercontent.com/d/'+p.f+'=w1000',cap:p.text,name:p.name,ig:p.ig})}else APPROVED.push({type:'note',text:p.text,name:p.name,ig:p.ig})});render()}catch(e){}})();
 /* ?embed: on contheartist.com the site's own upload form sits above this wall, so hide this one */
 if(/[?&]embed=1\b/.test(location.search)){document.querySelector('.hero').remove();if(!LIVE)document.querySelector('.card').remove();document.querySelector('footer').remove();document.querySelector('.wrap').style.padding='40px 14px 50px'}
 
