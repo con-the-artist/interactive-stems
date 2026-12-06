@@ -22,7 +22,7 @@ body>#siteWrapper,body>.sqs-announcement-bar-dropzone,#sqs-cookie-banner{display
 #conic-f{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(88%,430px);flex-direction:column;gap:8px;padding:14px;background:#090a24;border:3px solid #ffd52a;box-shadow:6px 6px 0 #05061a;z-index:5}
 #conic-f.on{display:flex}
 #conic-f b{color:#ffd52a;font-size:12px;text-align:center;font-weight:400;line-height:1.5}
-#conic-f input{font-family:"Press Start 2P",monospace;font-size:16px;color:#fff0bd;background:#05061a;border:2px solid #a52ce8;border-radius:0;padding:10px 8px;width:100%;user-select:text;-webkit-user-select:text;touch-action:auto}
+#conic-f input{font-family:"Press Start 2P",monospace;font-size:16px;color:#fff0bd;background:#05061a;border:2px solid #a52ce8;border-radius:0;padding:10px 8px;width:100%;user-select:text;-webkit-user-select:text;touch-action:manipulation}
 #conic-f input::placeholder{color:#5a5f8a;font-size:10px}
 #conic-f input:focus{outline:2px solid #25e8d0}
 #conic-e{color:#ff5f6a;font-size:8px;min-height:10px;text-align:center;line-height:1.4}
@@ -819,7 +819,7 @@ function lbAdd(e){if(SCORE_API){lbRows.push(e);lbRows.sort(function(a,b){return 
 var l=lbLocal();l.push(e);l.sort(function(a,b){return b.score-a.score;});try{localStorage.setItem('conic_lb2',JSON.stringify(l.slice(0,50)));}catch(x){}lbLoad();}
 var lbF=document.getElementById('conic-f'),lbN=document.getElementById('conic-n'),lbI=document.getElementById('conic-i'),lbE=document.getElementById('conic-e'),lbC=document.getElementById('conic-sc');
 function lbOpen(){lbCity=levelIdx;if(score<=0)return;lbOn=true;lbSaved=false;lbE.textContent='';try{lbN.value=localStorage.getItem('conic_name')||'';lbI.value=localStorage.getItem('conic_ig')||'';}catch(e){}lbF.className='on';}
-function lbClose(){lbOn=false;lbF.className='';timer=0;}
+function lbClose(){lbOn=false;lbF.className='';timer=0;try{lbN.blur();lbI.blur();}catch(e){}setTimeout(vpFix,60);}
 lbF.addEventListener('submit',function(ev){ev.preventDefault();var n=cleanName(lbN.value),g=cleanIG(lbI.value);if(!n.ok){lbE.textContent=n.msg;return;}if(!g.ok){lbE.textContent=g.msg;return;}if(!g.ig){lbE.textContent='ADD YOUR INSTAGRAM HANDLE';return;}
 try{localStorage.setItem('conic_name',n.name);localStorage.setItem('conic_ig',g.ig);}catch(e){}lbMine={name:n.name,ig:g.ig,score:score,city:lbCity,gold:albumGot.length,grapes:cds,won:state==='win'?1:0};lbAdd(lbMine);lbSaved=true;lbClose();});
 document.getElementById('conic-x').addEventListener('click',lbClose);
@@ -855,6 +855,16 @@ var u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='
 lbC.addEventListener('click',shareCard);document.getElementById('conic-cd').addEventListener('click',shareCard);lbLoad();
 var acc=0,last=0;
 function loop(t){requestAnimationFrame(loop);if(!last)last=t;acc+=Math.min(100,t-last);last=t;var steps=0;while(acc>=16.667&&steps<5){update();acc-=16.667;steps++;}draw();}
+var vpM=document.querySelector('meta[name=viewport]'),VP='width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no';
+if(!vpM){vpM=document.createElement('meta');vpM.name='viewport';document.head.appendChild(vpM);}vpM.setAttribute('content',VP);
+function vpTyping(){var a=document.activeElement;return !!(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA'));}
+function vpFix(){if(vpTyping())return;var vv=window.visualViewport;if(vv&&vv.scale>1.01){vpM.setAttribute('content','width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1');setTimeout(function(){vpM.setAttribute('content',VP);},80);}try{window.scrollTo(0,0);}catch(e){}}
+['gesturestart','gesturechange','gestureend'].forEach(function(n){document.addEventListener(n,function(e){e.preventDefault();},{passive:false});});
+document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault();},{passive:false});
+document.addEventListener('dblclick',function(e){if(!vpTyping())e.preventDefault();},{passive:false});
+document.addEventListener('focusout',function(){setTimeout(vpFix,120);});
+if(window.visualViewport)window.visualViewport.addEventListener('resize',function(){setTimeout(vpFix,150);});
+window.addEventListener('orientationchange',function(){setTimeout(vpFix,300);});
 var booted=false;function boot(){if(booted)return;booted=true;requestAnimationFrame(loop);}
 if(document.fonts&&document.fonts.load){Promise.all([document.fonts.load('8px "Press Start 2P"'),document.fonts.load('8px "Silkscreen"')]).then(boot,boot);setTimeout(boot,2000);}else boot();
 })();
