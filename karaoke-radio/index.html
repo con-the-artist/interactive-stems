@@ -233,6 +233,8 @@ html[data-d="vhsnight"] .gvl{font:400 22px/1 "VT323",monospace;color:#cfe6ff;let
 html[data-d="vhsnight"] .onoff{font:400 24px/1 "VT323",monospace;letter-spacing:2px;min-width:72px;padding:5px 12px;border-radius:0;background:#141a4a;border:2px solid #3a4cb0;color:#8fa4e0}
 html[data-d="vhsnight"] .onoff[aria-pressed=true]{background:#2b4de0;border-color:#8fc4ff;color:#fff;box-shadow:0 0 10px rgba(143,196,255,.6)}
 html[data-d="vhsnight"] .onoff:focus-visible{outline:2px solid #8fc4ff;outline-offset:3px}
+
+html[data-d] #frame .lyr .ln.na{animation:none!important}
 </style>
 </head>
 <body>
@@ -358,12 +360,15 @@ addEventListener('keydown',e=>{const tg=e.target;if(tg&&tg.closest&&(tg.tagName=
 function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 function dots(n){const d=el('div','dots');for(let i=0;i<4;i++){const x=el('i');if(i>=n)x.className='off';d.append(x)}return d}
 let curLn=null,curL=null;
+/* each line appears a beat before it is sung (never before the previous line's last word has started) */
+const lastW=l=>{const w=l&&l.w;return w&&w.length?(typeof w[w.length-1]==='number'?w[w.length-1]:w[w.length-1][0]):(l?l.s:0)};
+function showAt(i){const l=L[i];let a=l.s-.7;if(i>0){const p=L[i-1];a=Math.max(a,Math.min(lastW(p)+.3,l.s-.12))}return a}
 function render(t){
   if(si<0){if(lastKey!=='idle'){lastKey='idle';lyr.replaceChildren();const n=el('div','np');n.append(el('div','tagp','CON'),el('div','tagy','KARAOKE'),el('div','st','PICK A TAPE ▴'),el('div','by','CON THE ARTIST'));lyr.append(n)}return}
-  const s=D[si];let idx=-1;for(let i=0;i<L.length;i++){if(L[i].s<=t)idx=i;else break}
+  const s=D[si];let idx=-1;for(let i=0;i<L.length;i++){if(showAt(i)<=t)idx=i;else break}
   const nx=L[idx+1],cur=L[idx];let key,build;
   // forward-only display: current line until it ends, then the next line with a countdown; never flips back
-  const lineEls=(l,big)=>{const e=el('div','ln words'+(big?'':' nx'));if(big){const ws=l.t.split(' ');ws.forEach((w,k)=>{const sp=el('span','wd',w);e.append(sp);if(k<ws.length-1)e.append(' ')})}else e.textContent=l.t;return e};
+  const lineEls=(l,big)=>{const e=el('div','ln words'+(big?'':' nx')+(big&&l===window.__shownL?' na':''));if(big)window.__shownL=l;if(big){const ws=l.t.split(' ');ws.forEach((w,k)=>{const sp=el('span','wd',w);e.append(sp);if(k<ws.length-1)e.append(' ')})}else e.textContent=l.t;return e};
   if(idx<0){const gap=nx?nx.s-t:99;
     if(gap>4){key='title';build=()=>{const n=el('div','np');n.append(el('div','tagp','NOW'),el('div','tagy','SINGING'),el('div','st',s.title),el('div','by','CON THE ARTIST'));if(playing)n.append(el('div','inst','♪ intro ♪'));return [n]}}
     else{const n=Math.max(1,Math.ceil(gap));key='cd-1-'+n;build=()=>{curLn=lineEls(nx,true);curL=nx;return [el('div','sec',SECS[nx.sec].label),dots(n),curLn]}}}
@@ -375,7 +380,7 @@ function render(t){
   if(key!==lastKey){lastKey=key;curLn=null;curL=null;lyr.replaceChildren(...build())}
   if(curLn&&curL){const wsp=curLn.querySelectorAll('.wd'),W=curL.w;
     wsp.forEach((sp,k)=>{let st,en;if(W&&W[k]!=null){st=typeof W[k]==='number'?W[k]:W[k][0]}else{const n=wsp.length,d=Math.max(.4,curL.e-curL.s);st=curL.s+d*k/n;en=curL.s+d*(k+1)/n}
-      const on=t>=st;if(sp._on!==on){sp._on=on;sp.classList.toggle('on',on)}})}
+      const on=t>=st-.05;if(sp._on!==on){sp._on=on;sp.classList.toggle('on',on)}})}
   $('fill').style.width=(t/s.dur*100).toFixed(2)+'%';$('cur').textContent=fmt(t);
   $('osdB').textContent='SP 0:'+pad2((t/60)|0)+':'+pad2((t|0)%60);
 }
