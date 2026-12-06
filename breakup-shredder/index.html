@@ -321,7 +321,7 @@ import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 
 const BASE=location.pathname.includes('/v2/')?'../':'';
-const SONGS=[['wyg',"Where's Your Girlfriend",'Guitar'],['hmd','Hand Me Down','Guitar'],['thelastsong','The Last Song','Guitar']];
+const SONGS=[['wyg',"Where's Your Girlfriend",'Guitar'],['dogcatcher','Dog Catcher','Guitar'],['hmd','Hand Me Down','Guitar'],['thelastsong','The Last Song','Guitar']];
 const DIFFS=[['easy','Rookie','Easy','#3dff7a'],['medium','Regular','Medium','#ffd23f'],['hard','Hero','Hard','#ff3ebf'],['beat','Beat check','A note on every beat. Use it to test if the game is in sync for you.','#46e8ff']];
 const COL=['#3dff7a','#ff3ebf','#ffd23f','#2de2ff','#ff9f43'],KEYL=['A','S','D','F','G'];
 const $=id=>document.getElementById(id);
@@ -412,7 +412,7 @@ function spark(x,y,z,c,n,up){const col=new THREE.Color(c);const P=sparks.geometr
 function stepSparks(dt){const P=sparks.geometry.attributes.position;for(let i=0;i<sparkData.length;i++){const d=sparkData[i];if(d.life<=0)continue;d.life-=dt;d.v.y-=9*dt;P.array[i*3]+=d.v.x*dt;P.array[i*3+1]+=d.v.y*dt;P.array[i*3+2]+=d.v.z*dt;if(d.life<=0)P.array[i*3+1]=-99}P.needsUpdate=true;sparks.geometry.attributes.color.needsUpdate=true}
 
 /* ---------- menus ---------- */
-fetch(BASE+'charts.json?v=8').then(r=>r.json()).then(j=>{CH=j;for(const k in CH){const c=CH[k],b=60/c.bpm,a=[];for(let i=Math.ceil((1.5-c.offset)/b);c.offset+i*b<c.dur-1;i++)a.push([+(c.offset+i*b).toFixed(3),1<<[0,1,2,1][((i%4)+4)%4],0]);c.diff.beat=a}renderSet()}).catch(()=>{$('pressStart').textContent='Could not load — refresh to try again'});
+fetch(BASE+'charts.json?v=9').then(r=>r.json()).then(j=>{CH=j;for(const k in CH){const c=CH[k],b=60/c.bpm,a=[];for(let i=Math.ceil((1.5-c.offset)/b);c.offset+i*b<c.dur-1;i++)a.push([+(c.offset+i*b).toFixed(3),1<<[0,1,2,1][((i%4)+4)%4],0]);c.diff.beat=a}renderSet()}).catch(()=>{$('pressStart').textContent='Could not load — refresh to try again'});
 function rating(sid){const n=CH[sid].diff.expert;return Math.max(1,Math.min(5,Math.round(n.length/CH[sid].dur*1.1)))}
 let LAST=null;
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -480,7 +480,7 @@ let G=null,held=[0,0,0,0,0];
 async function start(i){
   ensureCtx();let [sid,title,part]=SONGS[i];part=CH[sid].label||part;scr='loading';show('loading');$('ldT').textContent=title;
   try{if(!cache[sid]){let a=0,b=0;const up=()=>$('ldP').textContent=`Loading the band… ${((a+b)/1048576).toFixed(1)} MB`;
-      const [x,y]=await Promise.all([load(`${BASE}audio/${sid}-band.mp3?v=8`,n=>{a=n;up()}),load(`${BASE}audio/${sid}-guitar.mp3?v=8`,n=>{b=n;up()})]);cache={[sid]:[x,y]}}}
+      const [x,y]=await Promise.all([load(`${BASE}audio/${sid}-band.mp3?v=9`,n=>{a=n;up()}),load(`${BASE}audio/${sid}-guitar.mp3?v=9`,n=>{b=n;up()})]);cache={[sid]:[x,y]}}}
   catch(e){$('ldP').textContent='Could not load this song. Check your connection and try again.';setTimeout(goSet,2500);return}
   const [bandBuf,gtrBuf]=cache[sid];const c=CH[sid],beat=60/c.bpm;let dec=c.pk?peakT(bandBuf,60)-c.pk:0;if(Math.abs(dec)>.12)dec=0;window.__dec=dec;
   const notes=c.diff[diff].map(n=>[n[0],(n[1]&15)|(n[1]&16?8:0),n[2]]).map(([t,m,s],k)=>({t,m,s,k,lanes:[0,1,2,3,4].filter(l=>m>>l&1),hit:0,miss:0,sp:-1,hopo:0,dropped:0,hitAt:0}));
