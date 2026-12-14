@@ -22,7 +22,7 @@ button:focus-visible,input:focus-visible{outline:3px dashed var(--red);outline-o
 .px{font-family:"Press Start 2P",ui-monospace,monospace}
 html.emb body{min-height:0;background:transparent;padding:16px 10px 24px}
 /* scoreboard + avatars */
-.stage-wrap{display:grid;grid-template-columns:minmax(0,720px) minmax(0,330px);gap:28px;align-items:start;justify-content:center;width:min(100%,1080px)}
+.stage-wrap{display:grid;grid-template-columns:minmax(0,720px);gap:28px;align-items:start;justify-content:center;width:min(100%,720px)}
 @media(max-width:980px){.stage-wrap{grid-template-columns:minmax(0,720px)}}
 .side{width:100%}
 .side .body{padding:16px}
@@ -76,10 +76,6 @@ html.emb body{min-height:0;background:transparent;padding:16px 10px 24px}
  <div class="tb px"><b id="tt">FINISH_THE_LYRIC.exe</b><button class="snd" id="snd" aria-pressed="true">SOUND ON</button><span class="dots"><i></i><i></i><i></i></span></div>
  <div class="body" id="stage"></div>
 </main>
-<aside class="win side" aria-label="High scores">
- <div class="tb px"><b>HIGH_SCORES.exe</b><span class="dots"><i></i><i></i><i></i></span></div>
- <div class="body"><ol class="lb" id="lb"><li class="lb-empty" style="display:block;border:0;background:none">Loading scores…</li></ol><p class="lb-note" id="lbNote"></p></div>
-</aside>
 </div>
 
 <style>
@@ -421,7 +417,6 @@ function over(){stopClip();
   $("stage").innerHTML=`<div class="over">
    <div class="badge">${won?"YOU<br>DID IT":"GAME<br>OVER"}</div>${prog()}
    <div class="card"><div class="px">FINISH THE LYRIC${isBest?" · NEW BEST":""}</div><div class="score">${s.toLocaleString()}</div><div>${G.right} / 20 lyrics right · Medium</div><div class="px" style="margin-top:12px">THIS IS A BREAKUP ALBUM<br>CON THE ARTIST</div></div>
-   ${G.score>0?saveForm(G):""}
    <p class="px" style="font-size:11px;margin:6px 0 0">YOUR STORY CARD</p>
    ${shareButtons()}
    <p class="hint">${IS_PHONE?"Save the photo, open Instagram and add it to your story.":"Download the photo and post it to your story."} Tag @contheartist!</p>
@@ -438,7 +433,7 @@ document.addEventListener("keydown",e=>{if(!G)return;if(e.key==="Enter"&&$("nx")
 /* embedded on contheartist.com: report height, accept forwarded keys */
 if(document.documentElement.classList.contains("emb")){let lastH=0;const postH=()=>{const h=Math.ceil(document.documentElement.scrollHeight);if(Math.abs(h-lastH)>1){lastH=h;parent.postMessage({type:'cta-height',h},'*')}};new ResizeObserver(postH).observe(document.body);addEventListener('load',postH);setInterval(postH,1000)}
 addEventListener('message',e=>{if(!/^https:\/\/([a-z0-9-]+\.)*contheartist\.com$/.test(e.origin))return;const d=e.data;if(!d||d.type!=='cta-key'||!d.down||d.rep)return;dispatchEvent(new KeyboardEvent('keydown',{key:String(d.key||''),cancelable:true}))});
-drawBoard();setInterval(drawBoard,30000);
+
 home();
 }
 </script>
