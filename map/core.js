@@ -16,7 +16,7 @@ F.load=async()=>{const [cs,ct]=await Promise.all([get('cities.json'),get('counts
 F.top=()=>Object.entries(F.counts).filter(([id,n])=>n&&F.byId[id]).sort((a,b)=>b[1]-a[1]).map(([id,n])=>({c:F.byId[id],n}));
 F.total=()=>Object.values(F.counts).reduce((a,b)=>a+b,0);
 /* Sign-ups go to Con's private Google Sheet. The only thing that comes back is how many fans each city has. */
-F.API='__API__';
+F.API='https://script.google.com/macros/s/AKfycbwh8cfkT70OSqwvf8I2GbFjqEXOMlc1bG2A9bv9eL0b5_43wWpqd-ZzCUVH41kB5BLe/exec';
 F.live=async()=>{if(F.API==='demo')return;const j=await fetch(F.API).then(r=>r.json());if(j.ok&&!F.mine&&Object.keys(j.counts).length){F.counts=j.counts;return true}};
 F.save=async fan=>{if(F.API==='demo')return{ok:true};try{const j=await fetch(F.API,{method:'POST',body:JSON.stringify(fan)}).then(r=>r.json());return j}catch{return{ok:false}}};
 
