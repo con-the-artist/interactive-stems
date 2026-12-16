@@ -48,7 +48,7 @@ F.form=({onPick=()=>{},onDone})=>{
     const r=await F.save({city:c.id,first:v('first'),last:v('last'),email:v('email'),phone:ph,ig,consent:true});go.disabled=false;go.textContent='Drop my pin';
     if(!r.ok){$('fail').hidden=false;return}
     F.counts[c.id]=r.n||(F.counts[c.id]||0)+1;F.mine=c.id;const n=F.counts[c.id];
-    $('rank').textContent=n===1?`You’re the first fan in ${c.n}.`:`You’re fan #${n} in ${c.n}.`;$('form').hidden=true;$('done').hidden=false;$('done').focus({preventScroll:true});onDone(c,n)};
+    $('rank').textContent=`Thanks for putting ${c.n} on it.`;$('form').hidden=true;$('done').hidden=false;$('done').focus({preventScroll:true});onDone(c,n)};
   $('again').onclick=()=>{$('form').reset();F.picked=null;$('done').hidden=true;$('form').hidden=false;$('city').focus()};
   $('copy').onclick=async()=>{const b=$('copy'),t=b.textContent;try{await navigator.clipboard.writeText(`I just put ${F.byId[F.mine].n} on the CON THE ARTIST map. Add your city: contheartist.com/map`);b.textContent='Copied'}catch{b.textContent='Couldn’t copy'}setTimeout(()=>b.textContent=t,1600)}};
 return F})();

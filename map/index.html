@@ -114,7 +114,7 @@ label{margin-bottom:4px;font-weight:700;font-size:14px}
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.11.4/bundle/libphonenumber-min.js"></script>
-<script src="core.js?v=2"></script>
+<script src="core.js?v=3"></script>
 <script src="looks.js?v=2"></script>
 <script>
 {
@@ -213,7 +213,7 @@ $('vm').onclick=e=>{e.preventDefault();const o=$('okmore').hidden;$('okmore').hi
 /* On contheartist.com: phones show the whole page at its real height, bigger screens fill the window (h:0) */
 const emb=document.documentElement.classList.contains('emb');if(emb){let h0=-1;const post=()=>{const h=innerWidth<=560?Math.ceil(document.body.getBoundingClientRect().height):0;if(h!==h0){h0=h;parent.postMessage({type:'cta-height',h},'*')}};new ResizeObserver(post).observe(document.body);addEventListener('resize',post);setInterval(post,1500)}
 FM.form({onPick:c=>{press(-1);fly(c,near(c));const n=FM.counts[c.id]||0;tell(c,n?`${c.n}: ${FM.fans(n)} so far`:`${c.n}: be the first`)},onDone:(c,n)=>{totals();press(-1);tell();if(W<=560){emb?parent.postMessage({type:'cta-scroll',y:$('map').getBoundingClientRect().top+scrollY-120},'*'):$('map').scrollIntoView({behavior:FM.calm?'auto':'smooth',block:'end'})}fly(c,near(c));
-  const end=()=>tell(c,n===1?`First fan in ${c.n}`:`You’re fan #${n} in ${c.n}`);if(FM.calm)return end();drop=H;setTimeout(()=>{const t0=performance.now();(function f(t){const p=Math.max(0,Math.min(1,(t-t0)/700));drop=H*(1-d3.easeBounceOut(p));ring=Math.max(0,Math.min(1,(t-t0-300)/900));draw();if(t-t0<1250)requestAnimationFrame(f);else{drop=ring=0;draw()}})(t0);end()},950)}});
+  const end=()=>tell(c,`That’s you in ${c.n}`);if(FM.calm)return end();drop=H;setTimeout(()=>{const t0=performance.now();(function f(t){const p=Math.max(0,Math.min(1,(t-t0)/700));drop=H*(1-d3.easeBounceOut(p));ring=Math.max(0,Math.min(1,(t-t0-300)/900));draw();if(t-t0<1250)requestAnimationFrame(f);else{drop=ring=0;draw()}})(t0);end()},950)}});
 /* Fans choose the look; their browser remembers it */
 const use=i=>{look=LOOKS[i];document.documentElement.style.setProperty('--sea',look.bg);[...$('looks').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));redo()};
 $('looks').append(...LOOKS.map((o,i)=>{const b=FM.el('button',o.name);b.type='button';b.onclick=()=>{use(i);try{localStorage.setItem('map-look',o.name)}catch{}};return b}));
