@@ -1,0 +1,314 @@
+[
+{
+"datetime": "2027-03-30T20:00:00",
+"venue": {
+"name": "Revelry Food+Music Hub",
+"city": "Kelowna",
+"region": "BC",
+"country": "Canada",
+"latitude": 49.889596,
+"longitude": -119.4930763
+},
+"lineup": [
+"CON THE ARTIST",
+"Hotel Mira"
+],
+"offers": [
+{
+"type": "Tickets",
+"status": "available",
+"url": "https://www.bandsintown.com/bt/109137483?app_id=squarespace-bullfrog-fuchsia-d5zx&came_from=267&utm_medium=api&utm_source=public_api&utm_campaign=ticket"
+}
+],
+"url": "https://www.bandsintown.com/e/109137483?app_id=squarespace-bullfrog-fuchsia-d5zx&came_from=267&utm_medium=api&utm_source=public_api&utm_campaign=event",
+"sold_out": false
+},
+{
+"datetime": "2027-04-01T20:00:00",
+"venue": {
+"name": "Bo's Bar & Grill",
+"city": "Red Deer",
+"region": "AB",
+"country": "Canada",
+"latitude": 52.241783,
+"longitude": -113.814088
+},
+"lineup": [
+"CON THE ARTIST",
+"Hotel Mira"
+],
+"offers": [
+{
+"type": "Tickets",
+"status": "available",
+"url": "https://www.bandsintown.com/bt/109137497?app_id=squarespace-bullfrog-fuchsia-d5zx&came_from=267&utm_medium=api&utm_source=public_api&utm_campaign=ticket"
+}
+],
+"url": "https://www.bandsintown.com/e/109137497?app_id=squarespace-bullfrog-fuchsia-d5zx&came_from=267&utm_medium=api&utm_source=public_api&utm_campaign=event",
+"sold_out": false
+},
+{
+"datetime": "2027-04-02T20:00:00",
+"venue": {
+"name": "The Palace Theatre",
+"city": "Calgary",
+"region": "AB",
+"country": "Canada",
+"latitude": 51.0455468,
+"longitude": -114.0665009
+},
+"lineup": [
+"CON THE ARTIST",
+"Hotel Mira"
+],
+"offers": [
+{
+"type": "Tickets",
+"status": "available",
+"url": "https://www.bandsintown.com/bt/109137504?app_id=squarespace-bullfrog-fuchsia-d5zx&came_from=267&utm_medium=api&utm_source=public_api&utm_campaign=ticket"
+}
+],
+"url": "https://www.bandsintown.com/e/109137504?app_id=squarespace-bullfrog-fuchsia-d5zx&came_from=267&utm_medium=api&utm_source=public_api&utm_campaign=event",
+"sold_out": false
+},
+{
+"datetime": "2027-04-03T20:00:00",
+"venue": {
+"name": "Midway",
+"city": "Edmonton",
+"region": "AB",
+"country": "Canada",
+"latitude": 53.498474,
+"longitude": -113.4965339
+},
+"lineup": [
+"CON THE ARTIST",
+"Hotel Mira"
+],
+"offers": [
+{
+"type": "Tickets",
+"status": "available",
+"url": "https://www.bandsintown.com/bt/109137526?app_id=squarespace-bullfrog-fuchsia-d5zx&came_from=267&utm_medium=api&utm_source=public_api&utm_campaign=ticket"
+}
+],
+"url": "https://www.bandsintown.com/e/109137526?app_id=squarespace-bullfrog-fuchsia-d5zx&came_from=267&utm_medium=api&utm_source=public_api&utm_campaign=event",
+"sold_out": false
+},
+{
+"datetime": "2027-04-04T20:00:00",
+"venue": {
+"name": "Capitol Music Club",
+"city": "Saskatoon",
+"region": "SK",
+"country": "Canada",
+"latitude": 52.1314537,
+"longitude": -106.6640714
+},
+"lineup": [
+"CON THE ARTIST",
+"Hotel Mira"
+],
+"offers": [
+{
+"type": "Tickets",
+"status": "available",
+"url": "https://www.bandsintown.com/bt/109137531?app_id=squarespace-bullfrog-fuchsia-d5zx&came_from=267&utm_medium=api&utm_source=public_api&utm_campaign=ticket"
+}
+],
+"url": "https://www.bandsintown.com/e/109137531?app_id=squarespace-bullfrog-fuchsia-d5zx&came_from=267&utm_medium=api&utm_source=public_api&utm_campaign=event",
+"sold_out": false
+},
+{
+"datetime": "2027-04-06T20:00:00",
+"venue": {
+"name": "West End Cultural Centre",
+"city": "Winnipeg",
+"region": "MB",
+"country": "Canada",
+"latitude": 49.8927821,
+"longitude": -97.1584511
+},
+"lineup": [
+"CON THE ARTIST",
+"Hotel Mira"
+],
+"offers": [
+{
+"type": "Tickets",
+"status": "available",
+"url": "https://www.bandsintown.com/bt/109137610?app_id=squarespace-bullfrog-fuchsia-d5zx&came_from=267&utm_medium=api&utm_source=public_api&utm_campaign=ticket"
+}
+],
+"url": "https://www.bandsintown.com/e/109137610?app_id=squarespace-bullfrog-fuchsia-d5zx&came_from=267&utm_medium=api&utm_source=public_api&utm_campaign=event",
+"sold_out": false
+},
+{
+"datetime": "2027-04-13T20:00:00",
+"venue": {
+"name": "Warehouse Concert Hall",
+"city": "St. Catharines",
+"region": "ON",
+"country": "Canada",
+"latitude": 43.1606451,
+"longitude": -79.2402991
+},
+"lineup": [
+"CON THE ARTIST",
+"Hotel Mira"
+],
+"offers": [
+{
+"type": "Tickets",
+"status": "available",
+"url": "https://www.bandsintown.com/bt/109137627?app_id=squarespace-bullfrog-fuchsia-d5zx&came_from=267&utm_medium=api&utm_source=public_api&utm_campaign=ticket"
+}
+],
+"url": "https://www.bandsintown.com/e/109137627?app_id=squarespace-bullfrog-fuchsia-d5zx&came_from=267&utm_medium=api&utm_source=public_api&utm_campaign=event",
+"sold_out": false
+},
+{
+"datetime": "2027-04-15T20:00:00",
+"venue": {
+"name": "Bridgeworks",
+"city": "Hamilton",
+"region": "ON",
+"country": "Canada",
+"latitude": 43.2646485,
+"longitude": -79.8725989
+},
+"lineup": [
+"CON THE ARTIST",
+"Hotel Mira"
+],
+"offers": [
+{
+"type": "Tickets",
+"status": "available",
+"url": "https://www.bandsintown.com/bt/109137641?app_id=squarespace-bullfrog-fuchsia-d5zx&came_from=267&utm_medium=api&utm_source=public_api&utm_campaign=ticket"
+}
+],
+"url": "https://www.bandsintown.com/e/109137641?app_id=squarespace-bullfrog-fuchsia-d5zx&came_from=267&utm_medium=api&utm_source=public_api&utm_campaign=event",
+"sold_out": false
+},
+{
+"datetime": "2027-04-16T20:00:00",
+"venue": {
+"name": "The Mod Club",
+"city": "Toronto",
+"region": "ON",
+"country": "Canada",
+"latitude": 43.6552769,
+"longitude": -79.4192674
+},
+"lineup": [
+"CON THE ARTIST",
+"Hotel Mira"
+],
+"offers": [
+{
+"type": "Tickets",
+"status": "available",
+"url": "https://www.bandsintown.com/bt/109137654?app_id=squarespace-bullfrog-fuchsia-d5zx&came_from=267&utm_medium=api&utm_source=public_api&utm_campaign=ticket"
+}
+],
+"url": "https://www.bandsintown.com/e/109137654?app_id=squarespace-bullfrog-fuchsia-d5zx&came_from=267&utm_medium=api&utm_source=public_api&utm_campaign=event",
+"sold_out": false
+},
+{
+"datetime": "2027-04-17T20:00:00",
+"venue": {
+"name": "Overflow Brewing Company",
+"city": "Ottawa",
+"region": "ON",
+"country": "Canada",
+"latitude": 45.3759956,
+"longitude": -75.6702259
+},
+"lineup": [
+"CON THE ARTIST",
+"Hotel Mira"
+],
+"offers": [
+{
+"type": "Tickets",
+"status": "available",
+"url": "https://www.bandsintown.com/bt/109137664?app_id=squarespace-bullfrog-fuchsia-d5zx&came_from=267&utm_medium=api&utm_source=public_api&utm_campaign=ticket"
+}
+],
+"url": "https://www.bandsintown.com/e/109137664?app_id=squarespace-bullfrog-fuchsia-d5zx&came_from=267&utm_medium=api&utm_source=public_api&utm_campaign=event",
+"sold_out": false
+},
+{
+"datetime": "2027-04-18T20:00:00",
+"venue": {
+"name": "Bar Le Ritz PDB",
+"city": "Montreal",
+"region": "QC",
+"country": "Canada",
+"latitude": 45.5326822,
+"longitude": -73.6203687
+},
+"lineup": [
+"CON THE ARTIST",
+"Hotel Mira"
+],
+"offers": [
+{
+"type": "Tickets",
+"status": "available",
+"url": "https://www.bandsintown.com/bt/109137700?app_id=squarespace-bullfrog-fuchsia-d5zx&came_from=267&utm_medium=api&utm_source=public_api&utm_campaign=ticket"
+}
+],
+"url": "https://www.bandsintown.com/e/109137700?app_id=squarespace-bullfrog-fuchsia-d5zx&came_from=267&utm_medium=api&utm_source=public_api&utm_campaign=event",
+"sold_out": false
+},
+{
+"datetime": "2027-05-13T20:00:00",
+"venue": {
+"name": "Capital Ballroom",
+"city": "Victoria",
+"region": "BC",
+"country": "Canada",
+"latitude": 48.4259684,
+"longitude": -123.3598477
+},
+"lineup": [
+"CON THE ARTIST",
+"Hotel Mira"
+],
+"offers": [
+{
+"type": "Tickets",
+"status": "available",
+"url": "https://www.bandsintown.com/bt/109137736?app_id=squarespace-bullfrog-fuchsia-d5zx&came_from=267&utm_medium=api&utm_source=public_api&utm_campaign=ticket"
+}
+],
+"url": "https://www.bandsintown.com/e/109137736?app_id=squarespace-bullfrog-fuchsia-d5zx&came_from=267&utm_medium=api&utm_source=public_api&utm_campaign=event",
+"sold_out": false
+},
+{
+"datetime": "2027-05-14T20:00:00",
+"venue": {
+"name": "Vogue Theatre",
+"city": "Vancouver",
+"region": "BC",
+"country": "Canada",
+"latitude": 49.2798937,
+"longitude": -123.1218082
+},
+"lineup": [
+"CON THE ARTIST",
+"Hotel Mira"
+],
+"offers": [
+{
+"type": "Tickets",
+"status": "available",
+"url": "https://www.bandsintown.com/bt/109137760?app_id=squarespace-bullfrog-fuchsia-d5zx&came_from=267&utm_medium=api&utm_source=public_api&utm_campaign=ticket"
+}
+],
+"url": "https://www.bandsintown.com/e/109137760?app_id=squarespace-bullfrog-fuchsia-d5zx&came_from=267&utm_medium=api&utm_source=public_api&utm_campaign=event",
+"sold_out": false
+}
+]
