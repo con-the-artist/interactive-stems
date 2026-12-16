@@ -50,10 +50,10 @@ F.form=({onPick=()=>{},onDone})=>{
     if(!r.ok){$('fail').hidden=false;return}
     F.counts[c.id]=r.n||(F.counts[c.id]||0)+1;F.mine=c.id;const n=F.counts[c.id];
     $('rank').textContent=`Thanks for putting ${c.n} on it.`;$('form').hidden=true;$('done').hidden=false;$('done').focus({preventScroll:true});onDone(c,n)};
-  /* One tap copies the word and opens the chat with CON in the Instagram app. Chat links only work on phones, so computers get his profile. */
+  /* One tap copies the message and opens the chat with CON in the Instagram app. Chat links only work on phones, so computers get his profile. */
   if(F.DM){const a=$('dma');$('dm').hidden=false;a.href=matchMedia('(pointer:coarse)').matches?'https://ig.me/m/contheartist':'https://www.instagram.com/contheartist/';
-    a.onclick=()=>{const t=F.el('textarea','MAP');t.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';t.readOnly=true;document.body.append(t);t.select();t.setSelectionRange(0,9);let ok=false;try{ok=document.execCommand('copy')}catch{}t.remove();
-      $('dmn').textContent=ok?'MAP is copied. Paste it in the chat and hit send.':'Type MAP in the chat and hit send.'}}
+    a.onclick=()=>{const t=F.el('textarea','Let me know when you’re in my city 🌍');t.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';t.readOnly=true;document.body.append(t);t.select();t.setSelectionRange(0,99);let ok=false;try{ok=document.execCommand('copy')}catch{}t.remove();
+      $('dmn').textContent=ok?'Copied. Paste it in the chat and hit send.':'Type that message in the chat and hit send.'}}
   $('again').onclick=()=>{$('form').reset();F.picked=null;$('done').hidden=true;$('form').hidden=false;$('city').focus()};
   $('copy').onclick=async()=>{const b=$('copy'),t=b.textContent;try{await navigator.clipboard.writeText(`I just put ${F.byId[F.mine].n} on the CON THE ARTIST map. Add your city: contheartist.com/map`);b.textContent='Copied'}catch{b.textContent='Couldn’t copy'}setTimeout(()=>b.textContent=t,1600)}};
 return F})();
