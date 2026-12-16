@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unsubscribe | CON THE ARTIST</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px;background:#f4f1ea;color:#16181d;font:500 17px/1.5 "Plus Jakarta Sans",system-ui,sans-serif}
+main{width:100%;max-width:440px}
+.who{font-weight:800;font-size:14px;white-space:nowrap;margin:0 0 28px}
+h1{font-size:34px;line-height:1.1;font-weight:800;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+p{margin:0 0 24px}
+button{width:100%;min-height:54px;border:0;border-radius:14px;background:#16181d;color:#fff;font:700 17px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer}
+button:disabled{opacity:.6;cursor:default}
+button:focus-visible,a:focus-visible{outline:3px solid #2f6fed;outline-offset:3px}
+a{color:inherit;font-weight:700}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+<p class="who">CON THE ARTIST</p>
+<div aria-live="polite"><h1 id="h" tabindex="-1">Unsubscribe?</h1>
+<p id="p">You'll stop getting emails from hello@contheartist.com. Your city stays on the fan map.</p></div>
+<button id="b" type="button">Unsubscribe</button>
+<a id="a" href="https://www.contheartist.com/map" hidden>Back to the fan map</a>
+</main>
+<script>
+const API='https://script.google.com/macros/s/AKfycbyIPJBA17-QCovlYblhs5y7oxsTZjaQ29msgaIuXXeAoIWXY2P4P2Gi7TOibrHeV1mtfg/exec',$=i=>document.getElementById(i),code=location.hash.slice(1);
+const say=(h,p,btn)=>{$('h').textContent=h;$('p').textContent=p;$('b').hidden=!btn;$('a').hidden=!!btn;$('h').focus({preventScroll:true})};
+const bad=()=>say("This link isn't working","Open the unsubscribe link from your latest email, or reply to that email and I'll take you off myself.");
+if(!/^[\w-]{32}$/.test(code))bad();
+$('b').onclick=async()=>{
+  $('b').disabled=true;$('b').textContent='One second…';
+  try{
+    const j=await fetch(API,{method:'POST',body:JSON.stringify({unsub:code})}).then(r=>r.json());
+    if(j.ok)say("You're unsubscribed","You won't get any more emails from hello@contheartist.com.");
+    else if(j.bad)bad();else throw 0;
+  }catch{$('b').disabled=false;$('b').textContent='Try again';$('p').textContent="That didn't go through, so you're still subscribed. Check your connection and try again."}
+};
+</script>
+</body>
+</html>

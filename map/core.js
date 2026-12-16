@@ -16,8 +16,9 @@ F.load=async()=>{const [cs,ct]=await Promise.all([get('cities.json'),get('counts
 F.top=()=>Object.entries(F.counts).filter(([id,n])=>n&&F.byId[id]).sort((a,b)=>b[1]-a[1]).map(([id,n])=>({c:F.byId[id],n}));
 F.total=()=>Object.values(F.counts).reduce((a,b)=>a+b,0);
 /* Sign-ups go to Con's private Google Sheet. The only thing that comes back is how many fans each city has. */
-F.API='https://script.google.com/macros/s/AKfycbwh8cfkT70OSqwvf8I2GbFjqEXOMlc1bG2A9bv9eL0b5_43wWpqd-ZzCUVH41kB5BLe/exec';
+F.API='https://script.google.com/macros/s/AKfycbyIPJBA17-QCovlYblhs5y7oxsTZjaQ29msgaIuXXeAoIWXY2P4P2Gi7TOibrHeV1mtfg/exec';
 F.live=async()=>{if(F.API==='demo')return;const j=await fetch(F.API).then(r=>r.json());if(j.ok&&!F.mine&&Object.keys(j.counts).length){F.counts=j.counts;return true}};
+F.DM=false;   // the Instagram step on the thank-you screen: turn on only once the auto-reply and the song are ready
 F.save=async fan=>{if(F.API==='demo')return{ok:true};try{const j=await fetch(F.API,{method:'POST',body:JSON.stringify(fan)}).then(r=>r.json());return j}catch{return{ok:false}}};
 
 F.err=(id,t)=>{const f=$(id).closest('.f');f.querySelector('.err')?.remove();f.classList.toggle('bad',!!t);$(id).setAttribute('aria-invalid',!!t);
@@ -49,6 +50,10 @@ F.form=({onPick=()=>{},onDone})=>{
     if(!r.ok){$('fail').hidden=false;return}
     F.counts[c.id]=r.n||(F.counts[c.id]||0)+1;F.mine=c.id;const n=F.counts[c.id];
     $('rank').textContent=`Thanks for putting ${c.n} on it.`;$('form').hidden=true;$('done').hidden=false;$('done').focus({preventScroll:true});onDone(c,n)};
+  /* One tap copies the word and opens the chat with CON in the Instagram app. Chat links only work on phones, so computers get his profile. */
+  if(F.DM){const a=$('dma');$('dm').hidden=false;a.href=matchMedia('(pointer:coarse)').matches?'https://ig.me/m/contheartist':'https://www.instagram.com/contheartist/';
+    a.onclick=()=>{const t=F.el('textarea','MAP');t.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';t.readOnly=true;document.body.append(t);t.select();t.setSelectionRange(0,9);let ok=false;try{ok=document.execCommand('copy')}catch{}t.remove();
+      $('dmn').textContent=ok?'MAP is copied. Paste it in the chat and hit send.':'Type MAP in the chat and hit send.'}}
   $('again').onclick=()=>{$('form').reset();F.picked=null;$('done').hidden=true;$('form').hidden=false;$('city').focus()};
   $('copy').onclick=async()=>{const b=$('copy'),t=b.textContent;try{await navigator.clipboard.writeText(`I just put ${F.byId[F.mine].n} on the CON THE ARTIST map. Add your city: contheartist.com/map`);b.textContent='Copied'}catch{b.textContent='Couldn’t copy'}setTimeout(()=>b.textContent=t,1600)}};
 return F})();

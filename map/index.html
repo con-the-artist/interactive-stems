@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Drop your pin</title>
 <meta name="claude:search" content="A full-screen world map where fans of CON THE ARTIST add their city, with the sign-up card always open at the top right. Fans can switch the map between two looks: Road Atlas and Real Earth. Also called a fan pin map, tour request map or city sign-up page.">
@@ -39,6 +40,7 @@ label{margin-bottom:4px;font-weight:700;font-size:14px}
 .ok{margin:14px 0;font-size:13.5px;font-weight:500;line-height:1.4}.ok input{accent-color:var(--red)}
 .err{margin:4px 0 0;font-size:13.5px;color:#a3110a}.bad input:not([type=checkbox]),.bad select{border-color:var(--red)!important}.bad .ok input{outline:3px solid var(--red);outline-offset:1px}
 .go{width:100%;height:54px;border:0;border-radius:17px;background:var(--red);color:#fff;font-size:17px;font-weight:800;box-shadow:0 8px 22px rgba(224,38,29,.35)}
+#dm{margin:0 0 14px;padding:16px;border-radius:18px;background:#fff;color:#16181d}#dm h3{margin:0 0 6px;font-size:19px;letter-spacing:-.02em;font-weight:800}#dm p{margin:0 0 14px;font-size:15px;line-height:1.45}#dma{display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 14px;border-radius:999px;background:#16181d;color:#fff;font-weight:700;text-decoration:none;text-align:center}#dma:focus-visible{outline:3px solid #2f6fed;outline-offset:3px}@media(max-width:560px){#dm{background:#e6eef5}}#dm:not([hidden])+.acts button:first-child{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}#dm #dmn{margin:10px 0 0;font-size:13px;text-align:center}
 #done h2{margin:0 0 4px;font-size:16px}#rank{margin:0 0 18px;font-size:27px;line-height:1.15;letter-spacing:-.03em;font-weight:800}.acts button{height:48px;padding:0 18px;border:0;border-radius:999px;background:var(--ink);color:#fff;font-weight:700}.acts button+button{background:#fff;color:var(--ink)}
 .note{margin:14px 0 0;font-size:13px;font-weight:500}.lead{margin:-8px 0 14px;font-weight:500}
 @media(max-width:820px){.panel{right:12px;top:12px;width:304px;max-height:calc(100% - 24px);padding:16px;border-radius:24px;background:rgba(255,255,255,.8)}.panel h1{font-size:21px;margin:0 0 8px}.lead{margin:0 0 10px;font-size:14px}.f{margin-bottom:8px}.ok{margin:10px 0}#rank{font-size:21px;margin-bottom:12px}
@@ -97,7 +99,7 @@ label{margin-bottom:4px;font-weight:700;font-size:14px}
 <div class="hp" aria-hidden="true"><label>Website<input id="website" tabindex="-1" autocomplete="off"></label></div>
 <div class="f" id="okf"><label class="ok" for="ok"><input type="checkbox" id="ok" aria-describedby="okmore"><span>Yes, allow <span class="nw">CON THE ARTIST</span> to text, email or DM me about shows, music and more. Unsubscribe any time. <button type="button" id="vm" aria-expanded="false" aria-controls="okmore">View more</button><span id="okmore" hidden>Only CON and his team will message me. My info may be stored with Laylo, a fan messaging service. Message and data rates may apply.</span></span></label></div>
 <button class="go">Drop my pin</button><p class="err" id="fail" role="alert" hidden>That didn’t save. Check your connection and try again.</p></div></form>
-<div id="done" tabindex="-1" hidden><h2>You’re on the map</h2><p id="rank"></p><div class="acts"><button id="copy">Copy invite</button><button id="again">Add another fan</button></div></div>
+<div id="done" tabindex="-1" hidden><h2>You’re on the map</h2><p id="rank"></p><div id="dm" hidden><h3>One last step</h3><p>DM me the word <b>MAP</b> and I’ll send you an unreleased song. It also lets me message you on Instagram when I’m in your city.</p><a id="dma" target="_blank" rel="noopener">Copy MAP and open Instagram</a><p id="dmn" aria-live="polite">Then paste it and hit send.</p></div><div class="acts"><button id="copy">Copy invite</button><button id="again">Add another fan</button></div></div>
 <p class="note">Only your city shows on the map. <button type="button" id="cr" aria-expanded="false" aria-controls="crt">Map credits</button><span id="crt" hidden>Town borders: Statistics Canada, US Census Bureau, ONS and ABS, via geoBoundaries. Real Earth photo: NASA.</span></p></section>
 <div id="stage"><div class="mh"><h2>The fan map</h2><p>One finger scrolls the page. Two fingers move the map.</p></div>
 <nav class="views g" id="views" aria-label="Map regions"></nav>
@@ -114,7 +116,7 @@ label{margin-bottom:4px;font-weight:700;font-size:14px}
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.11.4/bundle/libphonenumber-min.js"></script>
-<script src="core.js?v=5"></script>
+<script src="core.js?v=6"></script>
 <script src="looks.js?v=2"></script>
 <script>
 {
@@ -212,7 +214,7 @@ $('cr').onclick=()=>{const o=$('crt').hidden;$('crt').hidden=!o;$('cr').setAttri
 $('vm').onclick=e=>{e.preventDefault();const o=$('okmore').hidden;$('okmore').hidden=!o;$('vm').setAttribute('aria-expanded',o);$('vm').textContent=o?'View less':'View more'};
 /* On contheartist.com: phones show the whole page at its real height, bigger screens fill the window (h:0) */
 const emb=document.documentElement.classList.contains('emb');if(emb){let h0=-1;const post=()=>{const h=innerWidth<=560?Math.ceil(document.body.getBoundingClientRect().height):0;if(h!==h0){h0=h;parent.postMessage({type:'cta-height',h},'*')}};new ResizeObserver(post).observe(document.body);addEventListener('resize',post);setInterval(post,1500)}
-FM.form({onPick:c=>{press(-1);fly(c,near(c));const n=FM.counts[c.id]||0;tell(c,n?`${c.n}: ${FM.fans(n)} so far`:`${c.n}: be the first`)},onDone:(c,n)=>{totals();press(-1);tell();if(W<=560){emb?parent.postMessage({type:'cta-scroll',y:$('map').getBoundingClientRect().top+scrollY-120},'*'):$('map').scrollIntoView({behavior:FM.calm?'auto':'smooth',block:'end'})}fly(c,near(c));
+FM.form({onPick:c=>{press(-1);fly(c,near(c));const n=FM.counts[c.id]||0;tell(c,n?`${c.n}: ${FM.fans(n)} so far`:`${c.n}: be the first`)},onDone:(c,n)=>{totals();press(-1);tell();if(W<=560){const t=$(FM.DM?'done':'stage');emb?parent.postMessage({type:'cta-scroll',y:t.getBoundingClientRect().top+scrollY-120},'*'):t.scrollIntoView({behavior:FM.calm?'auto':'smooth',block:FM.DM?'start':'end'})}fly(c,near(c));
   const end=()=>tell(c,`That’s you in ${c.n}`);if(FM.calm)return end();drop=H;setTimeout(()=>{const t0=performance.now();(function f(t){const p=Math.max(0,Math.min(1,(t-t0)/700));drop=H*(1-d3.easeBounceOut(p));ring=Math.max(0,Math.min(1,(t-t0-300)/900));draw();if(t-t0<1250)requestAnimationFrame(f);else{drop=ring=0;draw()}})(t0);end()},950)}});
 /* Fans choose the look; their browser remembers it */
 const use=i=>{look=LOOKS[i];document.documentElement.style.setProperty('--sea',look.bg);[...$('looks').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));redo()};
