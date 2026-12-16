@@ -53,7 +53,7 @@ label{margin-bottom:4px;font-weight:700;font-size:14px}
 @media(min-width:821px) and (max-height:575px){.side ol,.loud{display:none}}
 @media(min-width:821px) and (max-width:1060px){.side{width:200px}.tools{left:24px;bottom:auto;top:164px}}
 #vm{display:inline-block;padding:5px 2px;margin:-5px 0;border:0;background:none;color:#b3140c;font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}#vm::after{content:"";display:inline-block;width:6px;height:6px;margin:0 2px 3px 6px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg)}#vm[aria-expanded=true]::after{transform:rotate(225deg);margin-bottom:-1px}#okmore{display:block;margin-top:6px}
-#cr{display:inline-block;padding:5px 2px;margin:-5px 0;border:0;background:none;font-size:13px;font-weight:500;text-decoration:underline;text-underline-offset:3px}#crt{display:block;margin-top:6px}
+.cred{padding:10px 2px 4px;font-size:11px;line-height:1.4;font-weight:500;list-style:none}
 @media(max-width:560px){.emb #stage{height:560px}}
 .go:disabled{opacity:.75;cursor:progress}
 .loud{display:flex;align-items:center;gap:2px;border-top:1px solid rgba(18,32,44,.18);padding:5px 0 3px;margin:0 -4px 0 0}.loud span{flex:1;font-weight:700}.loud button{height:34px;padding:0 10px;border:0;border-radius:999px;background:none;font-size:13.5px;font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(18,32,44,.4)}.loud button:hover{background:rgba(255,255,255,.6)}.loud button[aria-expanded=true]{background:var(--ink);color:#fff;text-decoration:none}
@@ -100,7 +100,7 @@ label{margin-bottom:4px;font-weight:700;font-size:14px}
 <div class="f" id="okf"><label class="ok" for="ok"><input type="checkbox" id="ok" aria-describedby="okmore"><span>Yes, allow <span class="nw">CON THE ARTIST</span> to text, email or DM me about shows, music and more. Unsubscribe any time. <button type="button" id="vm" aria-expanded="false" aria-controls="okmore">View more</button><span id="okmore" hidden>Only CON and his team will message me. My info may be stored with Laylo, a fan messaging service. Message and data rates may apply.</span></span></label></div>
 <button class="go">Drop my pin</button><p class="err" id="fail" role="alert" hidden>That didn’t save. Check your connection and try again.</p></div></form>
 <div id="done" tabindex="-1" hidden><h2>You’re on the map</h2><p id="rank"></p><div id="dm" hidden><h3>One last step</h3><p>Send me this DM and I’ll send you an unreleased song. It also lets me message you on Instagram when I’m in your city.</p><p class="bub">Let me know when you’re in my city 🌍</p><a id="dma" target="_blank" rel="noopener">Copy it and open Instagram</a><p id="dmn" aria-live="polite">Then paste it and hit send.</p></div><div class="acts"><button id="copy">Copy invite</button><button id="again">Add another fan</button></div></div>
-<p class="note">Only your city shows on the map. <button type="button" id="cr" aria-expanded="false" aria-controls="crt">Map credits</button><span id="crt" hidden>Town borders: Statistics Canada, US Census Bureau, ONS and ABS, via geoBoundaries. Real Earth photo: NASA.</span></p></section>
+<p class="note">Only your city shows on the map. Your name and info stay private.</p></section>
 <div id="stage"><div class="mh"><h2>The fan map</h2><p>One finger scrolls the page. Two fingers move the map.</p></div>
 <nav class="views g" id="views" aria-label="Map regions"></nav>
 <div id="map">
@@ -175,7 +175,8 @@ let loud=-1;const LB=[...document.querySelectorAll('.loud button')];LB.forEach((
 function list(){LB.forEach((b,i)=>b.setAttribute('aria-expanded',i===loud));$('tops').hidden=loud<0;if(loud<0)return;
   const row=(name,n,go)=>{const li=FM.el('li'),b=FM.el('button');b.append(FM.el('span',$('tops').children.length+1,'k'),FM.el('span',name,'n'),FM.el('b',n.toLocaleString()));b.onclick=()=>{if(W<=560){loud=-1;list()}go()};li.append(b);$('tops').append(li)};$('tops').replaceChildren();
   if(!loud)for(const {c,n} of FM.top().slice(0,6))row(c.n,n,()=>{press(-1);fly(c,near(c));tell(c,`${c.n}, ${FM.where(c)}: ${FM.fans(n)}`)});
-  else for(const u of U[0].slice(0,6))row(u.t,u.n,()=>{const a=area(),[x0,x1]=d3.extent(u.all,c=>c.x),[y0,y1]=d3.extent(u.all,c=>c.y),lo=hasRegs.has(u.key)?K1+.2:K2+.5;press(-1);tell();fly({x:(x0+x1)/2,y:(y0+y1)/2},Math.max(lo,Math.min(a.w*.8/Math.max(x1-x0,.01),a.h*.8/Math.max(y1-y0,.01),40)))})}
+  else for(const u of U[0].slice(0,6))row(u.t,u.n,()=>{const a=area(),[x0,x1]=d3.extent(u.all,c=>c.x),[y0,y1]=d3.extent(u.all,c=>c.y),lo=hasRegs.has(u.key)?K1+.2:K2+.5;press(-1);tell();fly({x:(x0+x1)/2,y:(y0+y1)/2},Math.max(lo,Math.min(a.w*.8/Math.max(x1-x0,.01),a.h*.8/Math.max(y1-y0,.01),40)))});
+  if(loud)$('tops').append(FM.el('li','Town borders: Statistics Canada, US Census Bureau, ONS and ABS, via geoBoundaries. Real Earth photo: NASA.','cred'))}
 /* Tour: the same Bandsintown list as the Tour page. Green pins, dates to flip through, tickets on the map. */
 let shows=[],tour=false,si=-1,showH=0;const GREEN='#0f8a47';
 function tint(){for(const q of shows){if(q.tw===undefined&&towns.length)q.tw=towns.find(t=>hit.isPointInPath(t.p,q.x,q.y))||null;if(q.tw){g.save();g.translate(T.x,T.y);g.scale(T.k,T.k);g.fillStyle='rgba(22,163,84,.5)';g.fill(q.tw.p);g.strokeStyle='#0b6b36';g.lineWidth=2.4/T.k;g.stroke(q.tw.p);g.restore()}}}
@@ -210,7 +211,6 @@ cv.addEventListener('click',ev=>{const bx=cv.getBoundingClientRect(),e={clientX:
 function totals(){const t=FM.top();units();$('nf').textContent=FM.total().toLocaleString();$('nc').textContent=t.length;
   list();paint()}
 let w0=0;const ro=new ResizeObserver(()=>{W=$('map').clientWidth||innerWidth;H=$('map').clientHeight||innerHeight;const d=devicePixelRatio||1;cv.width=W*d;cv.height=H*d;LT=null;zoom.extent([[0,0],[W,H]]).scaleExtent([.25,280]).translateExtent([[-700,-300],[1700,1250]]);if(Math.abs(W-w0)>40){w0=W;fit(VIEWS[0],0);press(0)}draw()});ro.observe($('map'));
-$('cr').onclick=()=>{const o=$('crt').hidden;$('crt').hidden=!o;$('cr').setAttribute('aria-expanded',o)};
 $('vm').onclick=e=>{e.preventDefault();const o=$('okmore').hidden;$('okmore').hidden=!o;$('vm').setAttribute('aria-expanded',o);$('vm').textContent=o?'View less':'View more'};
 /* On contheartist.com: phones show the whole page at its real height, bigger screens fill the window (h:0) */
 const emb=document.documentElement.classList.contains('emb');if(emb){let h0=-1;const post=()=>{const h=innerWidth<=560?Math.ceil(document.body.getBoundingClientRect().height):0;if(h!==h0){h0=h;parent.postMessage({type:'cta-height',h},'*')}};new ResizeObserver(post).observe(document.body);addEventListener('resize',post);setInterval(post,1500)}
