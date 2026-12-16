@@ -40,16 +40,15 @@ F.form=({onPick=()=>{},onDone})=>{
     $('cc').replaceChildren(...[...first,...all.filter(c=>!first.includes(c))].map(c=>{const o=F.el('option','+'+L.getCountryCallingCode(c)+' '+F.cname(c));o.value=c;return o}))}
   else{$('cc').hidden=true;$('cc').parentNode.style.gridTemplateColumns='1fr';$('phone').placeholder='+1 416 555 0123'}
   const tel=()=>{const v=$('phone').value.trim();if(!L){const d=v.replace(/[\s().-]/g,'');return /^\+\d{8,15}$/.test(d)?d:null}try{const p=L.parsePhoneNumber(v,$('cc').value);return p.isPossible()?p.number:null}catch{return null}};
-  for(const id of ['first','last','email','phone','ig'])$(id).addEventListener('input',()=>F.err(id));$('ok').onchange=()=>F.err('ok');
-  const igOff=()=>{const no=$('noig').checked;$('ig').disabled=no;$('ig').placeholder=no?'No Instagram, no problem':'@yourhandle';if(no)$('ig').value='';F.err('ig')};$('noig').onchange=igOff;$('cc').onchange=()=>F.err('phone');
+  for(const id of ['first','last','email','phone','ig'])$(id).addEventListener('input',()=>F.err(id));$('ok').onchange=()=>F.err('ok');$('cc').onchange=()=>F.err('phone');
   $('form').onsubmit=async e=>{e.preventDefault();if($('website').value)return;const v=id=>$(id).value.trim(),ig=v('ig').replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/^@+/,'').replace(/[/?].*$/,''),ph=tel();
-    const bad=[['city',F.picked?'':'Pick your city from the list.'],['first',v('first')?'':'Add your first name.'],['last',v('last')?'':'Add your last name.'],['email',/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email'))?'':'That email doesn’t look right.'],['phone',ph?'':'Check the number and the country code.'],['ig',$('noig').checked||/^[A-Za-z0-9._]{1,30}$/.test(ig)?'':ig?'That handle doesn’t look right.':'Add your handle, or tick “I don’t have Instagram”.'],['ok',$('ok').checked?'':'Tick this box to continue.']].filter(([i,t])=>F.err(i,t));
+    const bad=[['city',F.picked?'':'Pick your city from the list.'],['first',v('first')?'':'Add your first name.'],['last',v('last')?'':'Add your last name.'],['email',/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email'))?'':'That email doesn’t look right.'],['phone',ph?'':'Check the number and the country code.'],['ig',/^[A-Za-z0-9._]{1,30}$/.test(ig)?'':ig?'That handle doesn’t look right.':'Add your Instagram handle.'],['ok',$('ok').checked?'':'Tick this box to continue.']].filter(([i,t])=>F.err(i,t));
     if(bad.length){$(bad[0][0]).focus();return}
     const c=F.picked,go=$('form').querySelector('.go');if(go.disabled)return;go.disabled=true;go.textContent='Dropping your pin…';$('fail').hidden=true;
-    const r=await F.save({city:c.id,first:v('first'),last:v('last'),email:v('email'),phone:ph,ig:$('noig').checked?'':ig,noig:$('noig').checked,consent:true});go.disabled=false;go.textContent='Drop my pin';
+    const r=await F.save({city:c.id,first:v('first'),last:v('last'),email:v('email'),phone:ph,ig,consent:true});go.disabled=false;go.textContent='Drop my pin';
     if(!r.ok){$('fail').hidden=false;return}
     F.counts[c.id]=r.n||(F.counts[c.id]||0)+1;F.mine=c.id;const n=F.counts[c.id];
     $('rank').textContent=`Thanks for putting ${c.n} on it.`;$('form').hidden=true;$('done').hidden=false;$('done').focus({preventScroll:true});onDone(c,n)};
-  $('again').onclick=()=>{$('form').reset();igOff();F.picked=null;$('done').hidden=true;$('form').hidden=false;$('city').focus()};
+  $('again').onclick=()=>{$('form').reset();F.picked=null;$('done').hidden=true;$('form').hidden=false;$('city').focus()};
   $('copy').onclick=async()=>{const b=$('copy'),t=b.textContent;try{await navigator.clipboard.writeText(`I just put ${F.byId[F.mine].n} on the CON THE ARTIST map. Add your city: contheartist.com/map`);b.textContent='Copied'}catch{b.textContent='Couldn’t copy'}setTimeout(()=>b.textContent=t,1600)}};
 return F})();

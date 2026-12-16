@@ -52,8 +52,6 @@ label{margin-bottom:4px;font-weight:700;font-size:14px}
 @media(min-width:821px) and (max-width:1060px){.side{width:200px}.tools{left:24px;bottom:auto;top:164px}}
 #vm{display:inline-block;padding:5px 2px;margin:-5px 0;border:0;background:none;color:#b3140c;font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}#vm::after{content:"";display:inline-block;width:6px;height:6px;margin:0 2px 3px 6px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg)}#vm[aria-expanded=true]::after{transform:rotate(225deg);margin-bottom:-1px}#okmore{display:block;margin-top:6px}
 #cr{display:inline-block;padding:5px 2px;margin:-5px 0;border:0;background:none;font-size:13px;font-weight:500;text-decoration:underline;text-underline-offset:3px}#crt{display:block;margin-top:6px}
-.no{display:flex;align-items:center;gap:10px;min-height:34px;margin:3px 0 0;font-size:13.5px;font-weight:600;cursor:pointer}.no input{width:22px;height:22px;margin:0 2px 0 0;accent-color:var(--red)}#ig:disabled{background:rgba(18,32,44,.07);color:#5f6f7c;cursor:not-allowed}#okf .ok{margin:12px 0 0}#okf{margin-bottom:0}
-@media(max-width:560px){.no{min-height:44px;margin:2px 0 4px;font-size:14px}}
 @media(max-width:560px){.emb #stage{height:560px}}
 .go:disabled{opacity:.75;cursor:progress}
 .loud{display:flex;align-items:center;gap:2px;border-top:1px solid rgba(18,32,44,.18);padding:5px 0 3px;margin:0 -4px 0 0}.loud span{flex:1;font-weight:700}.loud button{height:34px;padding:0 10px;border:0;border-radius:999px;background:none;font-size:13.5px;font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(18,32,44,.4)}.loud button:hover{background:rgba(255,255,255,.6)}.loud button[aria-expanded=true]{background:var(--ink);color:#fff;text-decoration:none}
@@ -95,10 +93,10 @@ label{margin-bottom:4px;font-weight:700;font-size:14px}
 <div id="rest"><div class="two"><div class="f"><label for="first">First name</label><input id="first" autocomplete="given-name" maxlength="40"></div><div class="f"><label for="last">Last name</label><input id="last" autocomplete="family-name" maxlength="40"></div></div>
 <div class="f"><label for="email">Email</label><input id="email" type="email" autocomplete="email" maxlength="120"></div>
 <div class="f"><label for="phone">Mobile number</label><div class="ph"><select id="cc" aria-label="Country code"></select><input id="phone" type="tel" autocomplete="tel-national" maxlength="24"></div></div>
-<div class="f"><label for="ig">Instagram</label><input id="ig" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="60" placeholder="@yourhandle"><label class="no" for="noig"><input type="checkbox" id="noig">I don’t have Instagram</label></div>
+<div class="f"><label for="ig">Instagram</label><input id="ig" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="60" placeholder="@yourhandle"></div>
 <div class="hp" aria-hidden="true"><label>Website<input id="website" tabindex="-1" autocomplete="off"></label></div>
-<button class="go">Drop my pin</button><p class="err" id="fail" role="alert" hidden>That didn’t save. Check your connection and try again.</p>
-<div class="f" id="okf"><label class="ok" for="ok"><input type="checkbox" id="ok" aria-describedby="okmore"><span>Yes, allow <span class="nw">CON THE ARTIST</span> to text, email or DM me about shows, music and more. Unsubscribe any time. <button type="button" id="vm" aria-expanded="false" aria-controls="okmore">View more</button><span id="okmore" hidden>Only CON and his team will message me. My info may be stored with Laylo, a fan messaging service. Message and data rates may apply.</span></span></label></div></div></form>
+<div class="f" id="okf"><label class="ok" for="ok"><input type="checkbox" id="ok" aria-describedby="okmore"><span>Yes, allow <span class="nw">CON THE ARTIST</span> to text, email or DM me about shows, music and more. Unsubscribe any time. <button type="button" id="vm" aria-expanded="false" aria-controls="okmore">View more</button><span id="okmore" hidden>Only CON and his team will message me. My info may be stored with Laylo, a fan messaging service. Message and data rates may apply.</span></span></label></div>
+<button class="go">Drop my pin</button><p class="err" id="fail" role="alert" hidden>That didn’t save. Check your connection and try again.</p></div></form>
 <div id="done" tabindex="-1" hidden><h2>You’re on the map</h2><p id="rank"></p><div class="acts"><button id="copy">Copy invite</button><button id="again">Add another fan</button></div></div>
 <p class="note">Only your city shows on the map. <button type="button" id="cr" aria-expanded="false" aria-controls="crt">Map credits</button><span id="crt" hidden>Town borders: Statistics Canada, US Census Bureau, ONS and ABS, via geoBoundaries. Real Earth photo: NASA.</span></p></section>
 <div id="stage"><div class="mh"><h2>The fan map</h2><p>One finger scrolls the page. Two fingers move the map.</p></div>
@@ -116,7 +114,7 @@ label{margin-bottom:4px;font-weight:700;font-size:14px}
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.11.4/bundle/libphonenumber-min.js"></script>
-<script src="core.js?v=4"></script>
+<script src="core.js?v=5"></script>
 <script src="looks.js?v=2"></script>
 <script>
 {
