@@ -26,20 +26,56 @@ F.err=(id,t)=>{const f=$(id).closest('.f');f.querySelector('.err')?.remove();f.c
   if(t){const p=F.el('p',t,'err');p.id=id+'-err';f.append(p);$(id).setAttribute('aria-describedby',p.id)}else $(id).removeAttribute('aria-describedby');return !!t};
 F.pick=c=>{F.picked=c;$('city').value=c.n+', '+F.where(c);F.err('city');const cc=$('cc');if(!$('phone').value&&[...cc.options].some(o=>o.value===c.cc))cc.value=c.cc};
 /* The optional questions after sign-up. One at a time; every answer saves the moment it is given. */
-F.QS=[{id:'song',q:'What’s your favourite song of mine?',pick:["SOMETHING BEAUTIFUL","CRAZY","SORRWHY?","DELETE YOU.","SO COLD","WHERE’S YOUR GIRLFRIEND","READ YOUR MIND","ONLY YOU","THIS IS THE SOUND","DIRTY LAUNDRY","DOG CATCHER","HAND ME DOWN","THE LAST SONG","SPIDER SONG","REST OF YOUR LIFE"]},
- {id:'live',q:'Have you seen me live?',pick:['Yes','Not yet'],more:'Where? City or venue'},
+F.QS=[{id:'song',q:'What’s your favourite song of mine?',pick:["SOMETHING BEAUTIFUL","SORRWHY?","DELETE YOU.","WHERE’S YOUR GIRLFRIEND","READ YOUR MIND","SO COLD","THIS IS THE SOUND","DIRTY LAUNDRY","DOG CATCHER","ONLY YOU","HAND ME DOWN","CRAZY","THE LAST SONG","SPIDER SONG","REST OF YOUR LIFE","PEACH","TEACH YOU HOW TO LOVE","BORROWED TIME","BAD GUY","BEST DAYS","ALL MY FRIENDS","ALL IN","LIFE OF THE PARTY","MONEY (on my mind)","ORDINARY (with Kaiya Gamble)"]},
+ {id:'live',q:'Have you seen me live?',pick:['Yes','Not yet']},
  {id:'found',q:'How did you find me?',pick:['Instagram','TikTok','YouTube','Facebook','Spotify or Apple Music','A friend','At a show','Radio','Somewhere else']},
- {id:'breakup',q:'Which song got you through your breakup?',ph:'Song and artist'}];
-F.quiz=key=>{const box=$('funq'),form=$('fun'),B=(t,k,f)=>{const b=F.el('button',t,k);b.type='button';if(f)b.onclick=f;return b};let n=0,given=0,left=[],line=Promise.resolve();
+ {id:'about',q:'Con wants to get to know you. Anything you would like him to know about you?',ph:'Anything you like'}];
+/* Every past show that was confirmed from Con's own emails, calendar, contracts or setlist.fm: [date, venue, what it was]. Add new ones on top of their city. */
+const LF='opening for LØLØ',JF='opening for Jamie Fine',AR='opening for Alyssa Reid',DW='opening for Down With Webster',SD='opening for Shawn Desman';
+F.GIGS={'Toronto':[['2026-12-11','The Danforth Music Hall',JF],['2026-10-20','The Garrison','opening for Syd Taylor'],['2026-09-17','The Opera House',LF],['2026-09-02','Toronto Metropolitan University','Fiesta del Fuego'],['2026-08-22','Union Station','TikTok x TD pop-up show'],['2026-06-23','Union Station','Union Summer'],['2026-05-09','Division 88','Departure Festival'],['2025-07-29','Longboat Hall','opening for Gabriela Bee'],['2025-05-09','New Fort Hall','Rick and Morty event, Departure Festival'],['2025-05-08','The Rivoli','Departure Festival'],['2025-03-01','Annabel’s Music Hall','opening for Jann'],['2024-10-03','Velvet Underground',AR],['2024-09-12','Lee’s Palace','opening for Jenna Doe'],['2024-06-13','The Painted Lady','NXNE'],['2023-11-09','Supermarket','']],
+ 'Ottawa':[['2026-12-12','HISTORY',JF],['2025-09-05','Carleton University',''],['2024-11-02','Algonquin Commons Theatre',AR]],
+ 'Vancouver':[['2026-10-03','The Pearl',LF],['2024-11-04','Hollywood Theatre',AR]],
+ 'Calgary':[['2026-10-02','Commonwealth Bar & Stage',LF],['2024-11-05','Commonwealth Bar & Stage',AR]],
+ 'Edmonton':[['2026-10-01','Double Dragon',LF],['2024-11-06','Starlite Room',AR]],
+ 'Montreal':[['2026-09-18','Les Foufounes Électriques',LF]],
+ 'Glasgow':[['2026-11-24','King Tut’s Wah Wah Hut',JF]],
+ 'Dublin':[['2026-11-26','The Workman’s Club',JF]],
+ 'London, UK':[['2026-11-28','The Lower Third',JF]],
+ 'Stouffville':[['2026-08-08','Memorial Park','Stouffville Ribfest']],
+ 'Parry Sound':[['2025-12-02','The Stockey Centre',SD]],
+ 'Picton':[['2025-08-02','The Drill Hall at Base31',DW]],
+ 'Barrie':[['2025-08-01','Centennial Park','Kempenfest, '+SD]],
+ 'Bala':[['2025-07-03','The Kee to Bala',DW]],
+ 'Richmond Hill':[['2025-07-01','Richmond Green Park','Canada Day']],
+ 'Oro-Medonte':[['2025-06-29','Burl’s Creek','All Your Friends Fest']],
+ 'Timmins':[['2025-05-10','McIntyre Arena','opening for Preston Pablo']]};
+const day=d=>new Date(d+'T12:00').toLocaleDateString('en-CA',{month:'short',day:'numeric',year:'numeric'}).replace('.','');
+F.quiz=(key,home)=>{const box=$('funq'),form=$('fun'),B=(t,k,f)=>{const b=F.el('button',t,k);b.type='button';if(f)b.onclick=f;return b};let n=0,given=0,left=[],line=Promise.resolve();
   const send=(q,answer)=>{given++;const job={ask:key,q,answer};line=line.then(async()=>{let r=await F.save(job);if(!r.ok)r=await F.save(job);if(!r.ok)left.push(job)})};
   const end=async()=>{$('funn').textContent='';$('funp').hidden=true;const p=F.el('p',given?'Saving…':'No worries. Thanks for being here!');p.setAttribute('role','status');p.style.margin='0';p.style.fontWeight='600';box.replaceChildren(p);if(!given)return;await line;
     if(left.length){p.textContent='Some of that didn’t save.';box.append(B('Try again','skip',()=>{const l=left;left=[];given=0;l.forEach(j=>send(j.q,j.answer));end()}))}else p.textContent='Got it. Thank you for sharing that with me!'};
+  const show=(...x)=>{box.replaceChildren(...x);box.focus({preventScroll:true});const y=form.getBoundingClientRect().top;if(y<0)form.scrollIntoView({block:'start'})};
   const next=()=>{n++;n<F.QS.length?ask(true):end();box.focus({preventScroll:true})};
-  const ask=moved=>{const Q=F.QS[n];$('funp').hidden=!!moved;$('funn').textContent=`${n+1} of ${F.QS.length}`;box.setAttribute('aria-label',Q.q);const t=F.el('b',Q.q,'qq'),out=[t];form.onsubmit=e=>e.preventDefault();
-    const field=(ph,pre)=>{const r=F.el('div',null,'row'),i=F.el('input'),s=F.el('button','Next','snd');i.maxLength=180;i.autocomplete='off';i.placeholder=ph;i.setAttribute('aria-label',pre?'Where did you see me live?':Q.q);form.onsubmit=e=>{e.preventDefault();const v=i.value.trim();if(!v&&!pre)return i.focus();send(Q.id,pre?pre+(v?': '+v:''):v);next()};r.append(i,s);return r};
-    if(Q.pick){const c=F.el('div',null,'ch');c.append(...Q.pick.map(v=>B(v,'',e=>{if(Q.more&&v==='Yes'){if(box.querySelector('.row'))return;e.currentTarget.setAttribute('aria-pressed',true);const r=field(Q.more,v);c.after(r);r.firstChild.focus();return}send(Q.id,v);next()})));out.push(c)}else out.push(field(Q.ph));
+  const chips=(a,f)=>{const c=F.el('div',null,'ch');c.append(...a.map(v=>B(v,'',()=>f(v))));return c};
+  /* Seen me live? Yes > city > the shows there, tick as many as you like, in as many cities as you like */
+  const seen=()=>{const got=new Map(),C=Object.keys(F.GIGS),mine=home&&C.find(c=>c.split(',')[0]===home.n&&(c==='London, UK'?home.cc==='GB':['CA','GB','IE'].includes(home.cc)));if(mine){C.splice(C.indexOf(mine),1);C.unshift(mine)}
+    const done=()=>{send('live','Yes: '+[...got.values()].join('; '));next()},out=()=>{send('live',got.size?'Yes: '+[...got.values()].join('; '):'Yes');next()};
+    const go=(h)=>{const b=B('','snd',done),r=()=>{b.textContent=got.size>1?`Next (${got.size} shows)`:'Next';b.disabled=!got.size};r();b.r=r;return b};
+    const where=()=>{const c=chips([...C,'Somewhere else'],v=>v==='Somewhere else'?other(''):shows(v)),b=go();[...c.children].forEach(x=>{if([...got.keys()].some(k=>k.startsWith(x.textContent+'#')))x.setAttribute('aria-pressed',true)});
+      show(F.el('b',got.size?'Where else?':'Where?','qq'),c,...(got.size?[F.el('p',`${got.size} ${got.size>1?'shows':'show'} picked`,'hint'),b]:[]),B('Skip','skip',out));box.setAttribute('aria-label','Where did you see me live?')};
+    const shows=city=>{const l=F.el('div',null,'gigs'),b=go(),row=(id,top,sub,text)=>{const x=B('','',()=>{got.has(id)?got.delete(id):got.set(id,text);x.setAttribute('aria-pressed',got.has(id));b.r()});x.append(F.el('i'),F.el('span'));x.lastChild.append(F.el('b',top),F.el('small',sub));x.setAttribute('aria-pressed',got.has(id));return x};
+      l.append(...F.GIGS[city].map(([d,v,w])=>row(city+'#'+d,day(d),[v,w].filter(Boolean).join(', '),`${city}, ${day(d)}, ${v}`)),row(city+'#x','A different show','I don’t see mine here',`${city}, a different show`));
+      const more=F.el('p','Been to more than 1 show? Select more. ','hint');more.append(B('Pick another city','lk',where));
+      show(F.el('b','Which show in '+city+'?','qq'),l,more,b,B('Back','skip',where));l.scrollTop=0};
+    const other=()=>{const i=F.el('input'),r=F.el('div',null,'row'),s=F.el('button','Add','snd');i.maxLength=100;i.autocomplete='off';i.placeholder='City or venue';i.setAttribute('aria-label','Which city or venue?');form.onsubmit=e=>{e.preventDefault();const v=i.value.trim();if(!v)return i.focus();got.set('Somewhere else#'+v,v);where()};r.append(i,s);show(F.el('b','Which city or venue?','qq'),r,B('Back','skip',where));i.focus({preventScroll:true})};
+    where()};
+  const ask=moved=>{const Q=F.QS[n];$('funp').hidden=!!moved;$('funn').textContent=`${n+1} of ${F.QS.length}`;box.setAttribute('aria-label',Q.q);form.onsubmit=e=>e.preventDefault();const out=[F.el('b',Q.q,'qq')];
+    if(Q.pick)out.push(chips(Q.pick,v=>{if(Q.id==='live'&&v==='Yes')return seen();send(Q.id,v);next()}));
+    else{const i=F.el('textarea'),s=F.el('button','Send','snd');i.maxLength=800;i.rows=4;i.placeholder=Q.ph;i.setAttribute('aria-label',Q.q);form.onsubmit=e=>{e.preventDefault();const v=i.value.trim();if(!v)return i.focus();send(Q.id,v);next()};out.push(i,s)}
     out.push(B(n<F.QS.length-1?'Skip':'No thanks','skip',next));box.replaceChildren(...out)};
   box.tabIndex=-1;box.setAttribute('role','group');ask()};
+/* The thank-you email's questionnaire link: just the questions, saved to that fan's own row by the private code in the link */
+F.quizLink=(code,home)=>{$('panel').classList.add('thx','qonly');$('form').hidden=true;$('done').hidden=false;$('fun').hidden=false;F.quiz(code,home)};
 F.form=({onPick=()=>{},onDone})=>{
   const ci=$('city'),list=$('list');let opts=[],at=-1;
   const shut=()=>{list.hidden=true;ci.setAttribute('aria-expanded','false');ci.removeAttribute('aria-activedescendant');at=-1};
@@ -65,7 +101,7 @@ F.form=({onPick=()=>{},onDone})=>{
     const r=await F.save({city:c.id,first:v('first'),last:v('last'),email:v('email'),phone:ph,ig,consent:true});go.disabled=false;go.textContent='Drop my pin';
     if(!r.ok){$('fail').hidden=false;return}
     F.counts[c.id]=r.n||(F.counts[c.id]||0)+1;F.mine=c.id;const n=F.counts[c.id];
-    $('cty').textContent=c.n;$('rank').replaceChildren('Thanks for putting ',F.el('b',c.n),' on my fan map.');$('fun').hidden=!r.k;if(r.k)F.quiz(r.k);$('panel').classList.add('thx');$('panel').scrollTop=0;$('form').hidden=true;$('done').hidden=false;$('done').focus({preventScroll:true});onDone(c,n)};
+    $('cty').textContent=c.n;$('rank').replaceChildren('Thanks for putting ',F.el('b',c.n),' on my fan map.');$('fun').hidden=!r.k;if(r.k)F.quiz(r.k,c);$('panel').classList.add('thx');$('panel').scrollTop=0;$('form').hidden=true;$('done').hidden=false;$('done').focus({preventScroll:true});onDone(c,n)};
   /* One tap copies the message and opens the chat with CON in the Instagram app. Chat links only work on phones, so computers get his profile. */
   $('mail').hidden=!F.MAIL;if(F.DM){const a=$('dma');$('dm').hidden=false;a.href=matchMedia('(pointer:coarse)').matches?'https://ig.me/m/contheartist':'https://www.instagram.com/contheartist/';
     a.onclick=()=>{const t=F.el('textarea','Let me know when you’re in my city 🌍');t.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';t.readOnly=true;document.body.append(t);t.select();t.setSelectionRange(0,99);let ok=false;try{ok=document.execCommand('copy')}catch{}t.remove();
