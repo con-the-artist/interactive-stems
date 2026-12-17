@@ -26,8 +26,8 @@ F.save=async fan=>{if(F.API==='demo')return{ok:true,k:'demo'};try{const j=await 
 
 F.err=(id,t)=>{const f=$(id).closest('.f');f.querySelector('.err')?.remove();f.classList.toggle('bad',!!t);$(id).setAttribute('aria-invalid',!!t);
   if(t){const p=F.el('p',t,'err');p.id=id+'-err';f.append(p);$(id).setAttribute('aria-describedby',p.id)}else $(id).removeAttribute('aria-describedby');return !!t};
-/* UK and Ireland: a separate, optional choice for each way of getting in touch, never ticked for them. Everywhere else: the one tick box */
-F.split=()=>['GB','IE'].includes(F.picked?.cc);const WAYS=['w-email','w-text','w-dm'];
+/* All of Europe, UK and Ireland included: a separate, optional choice for each way of getting in touch, never ticked for them. Everywhere else: the one tick box */
+const EUROPE='GB IE AD AL AT AX BA BE BG BY CH CY CZ DE DK EE ES FI FO FR GG GI GR HR HU IM IS IT JE LI LT LU LV MC MD ME MK MT NL NO PL PT RO RS RU SE SI SJ SK SM UA VA XK GF GP MF MQ RE YT'.split(' ');F.split=()=>EUROPE.includes(F.picked?.cc);const WAYS=['w-email','w-text','w-dm'];
 F.swap=()=>{const uk=F.split();if($('ukf').hidden===!uk)return;for(const i of ['ok','age16',...WAYS])$(i).checked=false;F.err('ok');F.err('age16');$('okf').hidden=uk;for(const i of ['ukf','agef','ukl'])$(i).hidden=!uk;if(uk){$('noigf').hidden=true;$('noig').checked=$('ig').disabled=false}for(const i of ['first','last','email','phone','ig'])F.err(i);F.opt()};
 /* There, only the city and being 16 or older are needed. A detail is needed only if they tick that way of hearing from CON */
 F.opt=()=>{const uk=F.split(),need={email:'w-email',phone:'w-text',ig:'w-dm'};for(const i of ['first','last','email','phone','ig']){const l=document.querySelector(`label[for=${i}]`),on=uk&&!(need[i]&&$(need[i]).checked);l.querySelector('.op')?.remove();if(on)l.append(F.el('span',' (optional)','op'))}};
