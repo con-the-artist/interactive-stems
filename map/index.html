@@ -129,7 +129,7 @@ label{margin-bottom:4px;font-weight:700;font-size:14px}
 {
 const {$}=FM,cv=$('cv'),g=cv.getContext('2d');
 let W=0,H=0,T=d3.zoomIdentity,hits=[],land=[],look=LOOKS[0],P=new Path2D(),LC=document.createElement('canvas'),LT=null,cost=0,last=0,settle=0,drop=0,ring=0,q=false,tipAt=null;
-const coop=()=>document.documentElement.classList.contains('emb')||innerWidth<=560,zoom=d3.zoom().filter(e=>(!e.ctrlKey||e.type==='wheel')&&!e.button&&!(e.type==='touchstart'&&e.touches.length<2&&coop())).on('zoom',e=>{T=e.transform;if(e.sourceEvent)press(-1);paint()}),sel=d3.select(cv).call(zoom).on('dblclick.zoom',null),wide=()=>W>820;
+const coop=()=>document.documentElement.classList.contains('emb')||innerWidth<=560,zoom=d3.zoom().filter(e=>(!e.ctrlKey||e.type==='wheel')&&!e.button&&!(e.type==='touchstart'&&e.touches.length<2&&coop())).on('zoom',e=>{T=e.transform;if(e.sourceEvent){goal=null;press(-1)};paint()}),sel=d3.select(cv).call(zoom).on('dblclick.zoom',null),wide=()=>W>820;
 const paint=()=>{if(!q){q=true;requestAnimationFrame(()=>{q=false;draw()})}};
 /* Three depths: one number per country, then per province or state, then per city */
 const K1=innerWidth>820?2.6:1.8,K2=innerWidth>820?10:7,level=()=>T.k<K1?0:T.k<K2?1:2,hit=document.createElement('canvas').getContext('2d');
@@ -173,10 +173,10 @@ const area=()=>wide()?{x:30,y:90,w:W-440,h:H-130}:W>560?{x:8,y:130,w:W-336,h:H-3
 const go=(t,ms=900)=>FM.calm||!ms?sel.call(zoom.transform,t):sel.transition().duration(ms).ease(d3.easeCubicInOut).call(zoom.transform,t);
 function fit(v,ms){const a=area(),x0=FM.px(v[1]),x1=FM.px(v[3]),y0=FM.py(v[4]),y1=FM.py(v[2]),k=Math.min(a.w/(x1-x0),a.h/(y1-y0));go(d3.zoomIdentity.translate(a.x+a.w/2-k*(x0+x1)/2,a.y+a.h/2-k*(y0+y1)/2).scale(k),ms)}
 const near=c=>{const q=townOf[c.id];return q?Math.max(34,Math.min(130,190/Math.max(q.w,q.h))):34};
-const fly=(c,k)=>{const a=area();go(d3.zoomIdentity.translate(a.x+a.w/2-k*c.x,a.y+a.h/2-k*c.y).scale(k))};
+const fly=(c,k,ms)=>{const a=area();go(d3.zoomIdentity.translate(a.x+a.w/2-k*c.x,a.y+a.h/2-k*c.y).scale(k),ms)};
 $('views').innerHTML=VIEWS.map((v,i)=>`<button data-i="${i}" aria-pressed="${!i}">${v[0]}</button>`).join('');
 const press=i=>[...$('views').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
-$('views').onclick=e=>{const b=e.target.closest('button');if(b){tell();fit(VIEWS[b.dataset.i]);press(+b.dataset.i)}};
+$('views').onclick=e=>{const b=e.target.closest('button');if(b){goal=null;tell();fit(VIEWS[b.dataset.i]);press(+b.dataset.i)}};
 $('zin').onclick=()=>sel.transition().duration(250).call(zoom.scaleBy,1.9);$('zout').onclick=()=>sel.transition().duration(250).call(zoom.scaleBy,1/1.9);
 let loud=-1;const LB=[...document.querySelectorAll('.loud button')];LB.forEach((b,i)=>b.onclick=()=>{if(tour)setTour(false);loud=loud===i?-1:i;list()});
 function list(){LB.forEach((b,i)=>b.setAttribute('aria-expanded',i===loud));$('tops').hidden=loud<0;if(loud<0)return;
@@ -217,17 +217,17 @@ cv.addEventListener('click',ev=>{const bx=cv.getBoundingClientRect(),e={clientX:
   if(level()<2){tell();into(h.us)}else if(h.us.length>1&&T.k<230){tell();fly({x:d3.mean(h.us,u=>u.x),y:d3.mean(h.us,u=>u.y)},T.k*2.8)}else{const c=h.u.all[0];tell(h.shape?{x:h.u.x,y:h.u.y}:c,`${c.n}, ${FM.where(c)}: ${FM.fans(h.n)}`)}});
 function totals(){const t=FM.top();units();$('nf').textContent=FM.total().toLocaleString();$('nc').textContent=t.length;
   list();paint()}
-let w0=0;const ro=new ResizeObserver(()=>{W=$('map').clientWidth||innerWidth;H=$('map').clientHeight||innerHeight;const d=devicePixelRatio||1;cv.width=W*d;cv.height=H*d;LT=null;zoom.extent([[0,0],[W,H]]).scaleExtent([.25,280]).translateExtent([[-700,-300],[1700,1250]]);if(Math.abs(W-w0)>40){w0=W;fit(VIEWS[0],0);press(0)}draw()});ro.observe($('map'));
+let w0=0,goal=null;const ro=new ResizeObserver(()=>{W=$('map').clientWidth||innerWidth;H=$('map').clientHeight||innerHeight;const d=devicePixelRatio||1;cv.width=W*d;cv.height=H*d;LT=null;zoom.extent([[0,0],[W,H]]).scaleExtent([.25,280]).translateExtent([[-700,-300],[1700,1250]]);if(Math.abs(W-w0)>40){w0=W;if(goal)fly(goal,near(goal),0);else{fit(VIEWS[0],0);press(0)}}draw()});ro.observe($('map'));
 $('vm').onclick=e=>{e.preventDefault();const o=$('okmore').hidden;$('okmore').hidden=!o;$('vm').setAttribute('aria-expanded',o);$('vm').textContent=o?'View less':'View more'};
 /* On contheartist.com: phones show the whole page at its real height, bigger screens fill the window (h:0) */
 const emb=document.documentElement.classList.contains('emb');if(emb){let h0=-1;const post=()=>{const h=innerWidth<=560?Math.ceil(document.body.getBoundingClientRect().height):0;if(h!==h0){h0=h;parent.postMessage({type:'cta-height',h},'*')}};new ResizeObserver(post).observe(document.body);addEventListener('resize',post);setInterval(post,1500)}
-FM.form({onPick:c=>{press(-1);fly(c,near(c));const n=FM.counts[c.id]||0;tell(c,n?`${c.n}: ${FM.fans(n)} so far`:`${c.n}: be the first`)},onDone:(c,n)=>{totals();press(-1);tell();if(W<=560){const t=$(FM.DM?'panel':'stage');emb?parent.postMessage({type:'cta-scroll',y:t.getBoundingClientRect().top+scrollY-120},'*'):t.scrollIntoView({behavior:FM.calm?'auto':'smooth',block:FM.DM?'start':'end'})}fly(c,near(c));
+FM.form({onPick:c=>{goal=null;press(-1);fly(c,near(c));const n=FM.counts[c.id]||0;tell(c,n?`${c.n}: ${FM.fans(n)} so far`:`${c.n}: be the first`)},onDone:(c,n)=>{totals();press(-1);tell();if(W<=560){const t=$(FM.DM?'panel':'stage');emb?parent.postMessage({type:'cta-scroll',y:t.getBoundingClientRect().top+scrollY-120},'*'):t.scrollIntoView({behavior:FM.calm?'auto':'smooth',block:FM.DM?'start':'end'})}fly(c,near(c));
 pop(c)}});
 /* The drop-and-bounce for one fan's city */
 function pop(c){
   const end=()=>tell(c,`That’s you in ${c.n}`);if(FM.calm)return end();drop=H;setTimeout(()=>{const t0=performance.now();(function f(t){const p=Math.max(0,Math.min(1,(t-t0)/700));drop=H*(1-d3.easeBounceOut(p));ring=Math.max(0,Math.min(1,(t-t0-300)/900));draw();if(t-t0<1250)requestAnimationFrame(f);else{drop=ring=0;draw()}})(t0);end()},950)}
 /* The thank-you email links here with ?city=…, so the map opens right on that fan's dot */
-function toCity(){const c=FM.byId[new URLSearchParams(location.search).get('city')];if(!c||FM.mine)return;press(-1);fly(c,near(c));
+function toCity(){const c=FM.byId[new URLSearchParams(location.search).get('city')];if(!c||FM.mine)return;goal=c;press(-1);fly(c,near(c));
   if(W<=560)setTimeout(()=>{const y=$('map').getBoundingClientRect().top+scrollY;emb?parent.postMessage({type:'cta-scroll',y:y-100},'*'):scrollTo({top:y-12,behavior:FM.calm?'auto':'smooth'})},400);return c}
 /* Fans choose the look; their browser remembers it */
 const use=i=>{look=LOOKS[i];document.documentElement.style.setProperty('--sea',look.bg);[...$('looks').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));redo()};
