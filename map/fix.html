@@ -95,7 +95,7 @@ async function start(){
   $('cf').hidden=!j.ask.city;$('nf').hidden=!j.ask.name;$('pf').hidden=!j.ask.phone;$('ef').hidden=!j.ask.email;$('okf').hidden=!j.consent;
   if(j.ask.city){const O=[...(n?[['keep','Keep '+n+(c&&cname(c)!==n?', '+(r||cname(c)):'')]]:[]),...j.ask.city.filter(x=>x!==c).map(x=>[x,cname(x)]),['else','Somewhere else']];
     $('ops').replaceChildren(...O.map(([v,t])=>{const l=el('label',null,'op'),i=el('input');i.type='radio';i.name='where';i.value=v;i.onchange=()=>{choose(v);if(v!=='keep')ci.focus({preventScroll:true})};l.append(i,el('span',t));return l}));
-    const w=O.find(o=>o[0]===want);if(w){document.querySelector(`input[name=where][value="${want}"]`).checked=true;choose(want)}}
+    if(O.length===1){$('ops').hidden=true;$('cf').querySelector('legend').textContent='What city are you in?';document.querySelector('input[name=where]').checked=true;choose('else')}const w=O.find(o=>o[0]===want);if(w){document.querySelector(`input[name=where][value="${want}"]`).checked=true;choose(want)}}
   const nm=[j.first,j.last].filter(Boolean).join(' ');$('nh').textContent=nm?`Your name is listed as “${nm}”. Leave this empty to keep it.`:'I don’t have a name for you yet.';$('f').hidden=false;
   if(want==='name'&&j.ask.name){$('first').focus({preventScroll:true});if(emb&&innerWidth<=560)setTimeout(()=>parent.postMessage({type:'cta-scroll',y:$('nf').getBoundingClientRect().top+scrollY-140},'*'),400)}}
 $('vm').onclick=e=>{e.preventDefault();const o=$('okmore').hidden;$('okmore').hidden=!o;$('vm').setAttribute('aria-expanded',o);$('vm').textContent=o?'View less':'View more'};
