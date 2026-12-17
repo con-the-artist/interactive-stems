@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script>if(/[?&]embed=1\b/.test(location.search))document.documentElement.classList.add("emb")</script>
-<script>/* Links from the "quick check" emails Green Room sends */if(/[?&]city=fix(%7C|\|)/i.test(location.search))location.replace("fix.html"+location.search)</script>
+<script>/* Links from the "quick check" emails Green Room sends */if(/[?&]city=fix(%7C|\|)/i.test(location.search))location.replace("fix.html"+location.search);/* THE INNER CIRCLE joins at contheartist.com/map?city=circle. Their first thing to test is the map itself: ?city=circlemap */if(/[?&]city=circle(&|$)/i.test(location.search))location.replace("circle.html"+location.search)</script>
 <style>
 /* A live map edge to edge; everything else is glass floating over it */
 :root{color-scheme:light;--ink:#12202c;--red:#e0261d;--sea:#5fb8ea}
@@ -102,7 +102,7 @@ label{margin-bottom:4px;font-weight:700;font-size:14px}
 </style>
 </head>
 <body>
-<section class="panel g" id="panel" aria-label="Sign up"><span class="nw">CON THE ARTIST</span><h1>Where in the world are you?</h1><p class="circ" id="circ" hidden><b>THE INNER CIRCLE 🤫</b>You’re one of the first to try this. Sign up, then DM me what you think.</p><p class="lead">Drop your pin so I know where to play next.</p><p class="only">Only your city shows on the map. Your name and info stay private.</p>
+<section class="panel g" id="panel" aria-label="Sign up"><span class="nw">CON THE ARTIST</span><h1>Where in the world are you?</h1><p class="circ" id="circ" hidden><b>THE INNER CIRCLE 🤫</b>You’re one of the first to try this. Drop your pin, then tell me what you think.</p><p class="lead">Drop your pin so I know where to play next.</p><p class="only">Only your city shows on the map. Your name and info stay private.</p>
 <form id="form" novalidate autocomplete="on">
 <div class="f" id="cityf"><label for="city">Your city</label><button type="button" class="vm" id="loc"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 0v3M8 13v3M0 8h3M13 8h3" stroke="currentColor" stroke-width="1.8"/></svg><span>Use my location</span></button><input id="city" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="list" aria-autocomplete="list" placeholder="Start typing…"><ul class="list" id="list" role="listbox" hidden></ul><p id="locm" role="status" hidden></p></div>
 <div id="rest"><div class="two"><div class="f"><label for="first">First name</label><input id="first" name="given-name" autocapitalize="words" autocomplete="given-name" maxlength="40"></div><div class="f"><label for="last">Last name</label><input id="last" name="family-name" autocapitalize="words" autocomplete="family-name" maxlength="40"></div></div>
@@ -133,7 +133,7 @@ label{margin-bottom:4px;font-weight:700;font-size:14px}
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.11.4/bundle/libphonenumber-min.js"></script>
-<script src="core.js?v=28"></script>
+<script src="core.js?v=29"></script>
 <script src="looks.js?v=2"></script>
 <script>
 {
@@ -252,7 +252,7 @@ FM.toPanel=()=>{if(W>560)return;const t=$('panel');emb?parent.postMessage({type:
 FM.form({onPick:c=>{goal=null;press(-1);fly(c,near(c));const n=FM.counts[c.id]||0;tell(c,n?`${c.n}: ${FM.fans(n)} so far`:`${c.n}: be the first`)},onDone:(c,n)=>{totals();press(-1);tell();if(W<=560){const t=$(FM.DM?'panel':'stage');emb?parent.postMessage({type:'cta-scroll',y:t.getBoundingClientRect().top+scrollY-120},'*'):t.scrollIntoView({behavior:FM.calm?'auto':'smooth',block:FM.DM?'start':'end'})}fly(c,near(c));
 pop(c)}});
 /* Question links open the questions right away, before the map has loaded */
-{const p=(new URLSearchParams(location.search).get('city')||'').split('|'),k=p[3]||'',ok=/^[\w-]{32}$/.test(k);if(ok)FM.quizLink(k,{n:p[0],cc:p[2]});else if(p[0]==='questions')FM.quizAsk();if(p[0]==='circle')document.getElementById('circ').hidden=false;if(ok||p[0]==='questions')setTimeout(()=>{if(innerWidth<=560)FM.toPanel()},500)}
+{const p=(new URLSearchParams(location.search).get('city')||'').split('|'),k=p[3]||'',ok=/^[\w-]{32}$/.test(k);if(ok)FM.quizLink(k,{n:p[0],cc:p[2]});else if(p[0]==='questions')FM.quizAsk();if(p[0]==='circlemap')document.getElementById('circ').hidden=false;if(ok||p[0]==='questions')setTimeout(()=>{if(innerWidth<=560)FM.toPanel()},500)}
 /* The drop-and-bounce for one fan's city */
 function pop(c){
   const end=()=>tell(c,`That’s you in ${c.n}`);if(FM.calm)return end();drop=H;setTimeout(()=>{const t0=performance.now();(function f(t){const p=Math.max(0,Math.min(1,(t-t0)/700));drop=H*(1-d3.easeBounceOut(p));ring=Math.max(0,Math.min(1,(t-t0-300)/900));draw();if(t-t0<1250)requestAnimationFrame(f);else{drop=ring=0;draw()}})(t0);end()},950)}

@@ -21,8 +21,8 @@ F.live=async()=>{if(F.API==='demo')return;const j=await fetch(F.API).then(r=>r.j
 F.DM=true;   // the Instagram step on the thank-you screen: turn on only once the auto-reply and the song are ready
 F.MAIL=true;   // the 'email's been sent' line: turn on only once every fan gets the thank-you email
 /* Which sign-up page this is. A new page (album, free song…) loads the form with ?from=Album page, and that name follows the fan into the sheet and Green Room */
-/* contheartist.com/map?city=circle is the link in the inner circle auto DM: whoever signs up through it joins THE INNER CIRCLE */
-const Qs=new URLSearchParams(location.search);F.from=Qs.get('from')||(Qs.get('city')==='circle'?'Inner Circle':'Fan map');
+/* ?city=circlemap is the link in THE INNER CIRCLE's welcome email */
+const Qs=new URLSearchParams(location.search);F.from=Qs.get('from')||(Qs.get('city')==='circlemap'?'Inner Circle':'Fan map');
 F.save=async fan=>{if(F.API==='demo')return{ok:true,k:'demo'};try{const j=await fetch(F.API,{method:'POST',keepalive:true,body:JSON.stringify(fan)}).then(r=>r.json());return j}catch{return{ok:false}}};
 
 F.err=(id,t)=>{const f=$(id).closest('.f');f.querySelector('.err')?.remove();f.classList.toggle('bad',!!t);$(id).setAttribute('aria-invalid',!!t);
@@ -145,7 +145,7 @@ F.form=({onPick=()=>{},onDone})=>{
     const r=await F.save({city:c.id,first:v('first'),last:v('last'),email:v('email'),phone:ph||'',ig,noig:!ig,from:F.from,...(uk?{over16:true,ways}:{consent:true})});go.disabled=false;go.textContent='Drop my pin';
     if(!r.ok){$('fail').hidden=false;return}
     F.counts[c.id]=r.n||(F.counts[c.id]||0)+1;F.mine=c.id;const n=F.counts[c.id];
-    $('cty').textContent=c.n;$('rank').replaceChildren('Thanks for putting ',F.el('b',c.n),' on my fan map.',...(F.from==='Inner Circle'?[' You’re officially in ',F.el('b','THE INNER CIRCLE','nw'),' 🤫']:[]));$('fun').hidden=!r.k;$('dm').hidden=!F.DM;$('mail').replaceChildren(...(r.again?[F.el('b','Looks like you’ve signed up already,'),' but we’ve gone ahead and updated your information 😊']:[MAILED]));$('mail').hidden=!r.again&&(!F.MAIL||(uk&&!ways.includes('Email')));$('panel').classList.add('thx');if(r.k)F.quiz(r.k,c,{wait:true,gift:!ig});$('panel').scrollTop=0;$('form').hidden=true;$('done').hidden=false;$('done').focus({preventScroll:true});onDone(c,n)};
+    $('cty').textContent=c.n;$('rank').replaceChildren('Thanks for putting ',F.el('b',c.n),' on my fan map.',...(F.from==='Inner Circle'?[' Now tell me what you think, just reply to my email.']:[]));$('fun').hidden=!r.k;$('dm').hidden=!F.DM;$('mail').replaceChildren(...(r.again?[F.el('b','Looks like you’ve signed up already,'),' but we’ve gone ahead and updated your information 😊']:[MAILED]));$('mail').hidden=!r.again&&(!F.MAIL||(uk&&!ways.includes('Email')));$('panel').classList.add('thx');if(r.k)F.quiz(r.k,c,{wait:true,gift:!ig});$('panel').scrollTop=0;$('form').hidden=true;$('done').hidden=false;$('done').focus({preventScroll:true});onDone(c,n)};
   /* One tap copies the message and opens the chat with CON in the Instagram app. Chat links only work on phones, so computers get his profile. */
   const MAILED=$('mail').textContent;$('mail').hidden=!F.MAIL;if(F.DM){const a=$('dma');$('dm').hidden=false;a.href=F.dmLink();
     a.onclick=()=>{const ok=F.copy('Let me know when you’re in my city 🌍');
