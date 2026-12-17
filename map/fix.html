@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick check | CON THE ARTIST</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#12202c;--red:#e0261d}
+*{box-sizing:border-box}
+html{background:#5fb8ea}
+body{margin:0;padding:20px 12px 28px;color:var(--ink);font:500 16px/1.45 "Plus Jakarta Sans",Avenir,"Helvetica Neue",Helvetica,Arial,sans-serif}
+main{max-width:520px;margin:0 auto;border-radius:26px;background:#fff;overflow:clip}
+.who{margin:0;padding:16px 20px 14px;text-align:center;font-size:14px;font-weight:800;letter-spacing:.04em;white-space:nowrap}
+.strip{display:flex;height:10px}.strip i{flex:1;background:#a5e07c}.strip i:nth-child(2){background:#ffb6d5}.strip i:nth-child(3){background:#ffe066}.strip i:nth-child(4){background:#c9b0fa}.strip i:nth-child(5){background:#ffc67d}.strip i:nth-child(6){background:#5cb6ea}
+.in{padding:24px 22px 26px}
+h1{margin:0 0 6px;font-size:32px;line-height:1.1;letter-spacing:-.03em;font-weight:800;text-wrap:balance}h1:focus{outline:none}
+p{margin:0}
+.test{margin:0 0 16px;padding:10px 14px;border-radius:14px;background:#ffe066;font-size:14.5px;font-weight:700}
+fieldset{margin:22px 0 0;padding:0;border:0;min-width:0}
+legend,.lg{padding:0;margin:0 0 10px;font-size:18px;line-height:1.3;font-weight:800;letter-spacing:-.01em}
+.op{display:flex;align-items:center;gap:12px;min-height:54px;margin:0 0 8px;padding:10px 14px;border:1.5px solid rgba(18,32,44,.22);border-radius:16px;font-weight:700;cursor:pointer}
+.op:has(:checked){border-color:var(--ink);background:#d3ecfb}.op:focus-within{outline:3px solid var(--ink);outline-offset:2px}
+.op input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--red)}.op input:focus{outline:none}
+label.t{display:block;margin:0 0 5px;font-size:14.5px;font-weight:700}
+input.x{display:block;width:100%;height:50px;padding:0 14px;border:1.5px solid rgba(18,32,44,.3);border-radius:14px;background:#fff;color:inherit;font:inherit}
+input.x:focus{outline:3px solid var(--ink);outline-offset:1px}input.x::placeholder{color:#5b6b78}
+.pick{position:relative;margin:2px 0 8px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hint{margin:0 0 10px;font-size:14.5px}
+.list{list-style:none;margin:6px 0 0;padding:6px;border:1.5px solid rgba(18,32,44,.22);border-radius:16px;background:#fff}.list li{min-height:44px;padding:10px 12px;border-radius:11px;cursor:pointer}.list li[aria-selected=true],.list li:hover{background:#e6f1fa}.list small{color:#4d5f6d;font-size:14px}
+.err{margin:6px 0 0;color:#a3110a;font-size:14.5px;font-weight:700}
+.go,.lk{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin:24px 0 0;border:0;border-radius:999px;background:var(--red);color:#fff;font:800 17px "Plus Jakarta Sans",Avenir,Arial,sans-serif;text-decoration:none;cursor:pointer}
+.go:disabled{opacity:.6}.go:focus-visible,.lk:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.love{margin:26px 0 0}.love b{display:block;margin-top:2px;font-size:24px;line-height:1.2;letter-spacing:-.02em;font-weight:800;white-space:nowrap}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<p class="who">CON THE ARTIST</p>
+<div class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="in">
+<p class="test" id="test" hidden>This is a test, so nothing you pick here gets saved.</p>
+<div aria-live="polite"><h1 id="h" tabindex="-1">One second…</h1><p id="p">Getting your details.</p></div>
+<form id="f" novalidate hidden>
+<fieldset id="cf"><legend>Where should your pin be?</legend><div id="ops"></div>
+<div class="pick" id="pick" hidden><label class="t" for="city" id="cl">Your city</label><input class="x" id="city" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="list" aria-autocomplete="list" placeholder="Start typing…"><ul class="list" id="list" role="listbox" aria-label="Cities" hidden></ul></div><p class="err" id="ce" role="alert" hidden></p></fieldset>
+<fieldset id="nf"><legend>Want to update your name?</legend><p class="hint" id="nh"></p><div class="two"><div><label class="t" for="first">First name</label><input class="x" id="first" autocomplete="given-name" maxlength="40"></div><div><label class="t" for="last">Last name</label><input class="x" id="last" autocomplete="family-name" maxlength="40"></div></div><p class="err" id="ne" role="alert" hidden></p></fieldset>
+<fieldset id="pf"><legend>What's the right phone number?</legend><label class="t" for="phone">Mobile number, with your country code</label><input class="x" id="phone" type="tel" autocomplete="tel" placeholder="+1 416 555 0123" maxlength="24"><p class="err" id="pe" role="alert" hidden></p></fieldset>
+<p class="err" id="fe" role="alert" hidden></p><button class="go" id="go">Save my answers</button></form>
+<a class="lk" id="map" href="https://www.contheartist.com/map" target="_top" hidden>See the fan map</a>
+<p class="love" id="love" hidden>Much love,<b>CON THE ARTIST</b></p>
+</div></main>
+<script>
+/* Opened from the email Con sends from Green Room. The link holds a private ID; the page asks the script which questions go with it */
+const API='https://script.google.com/macros/s/AKfycbyIPJBA17-QCovlYblhs5y7oxsTZjaQ29msgaIuXXeAoIWXY2P4P2Gi7TOibrHeV1mtfg/exec',$=i=>document.getElementById(i);
+const [,id='',want='']=(new URLSearchParams(location.search).get('city')||'').split('|');
+const el=(t,x,k)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(k)e.className=k;return e};
+const names=new Intl.DisplayNames(['en'],{type:'region'}),cname=c=>{try{return names.of(c)}catch{return c}},the=c=>(/^(United|Netherlands|Philippines|Bahamas|Dominican|Maldives)/.test(c)?'the ':'')+c;
+const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const post=o=>fetch(API,{method:'POST',body:JSON.stringify(o)}).then(r=>r.json());
+const say=(h,p)=>{$('h').textContent=h;$('p').textContent=p},err=(i,t)=>{$(i).textContent=t||'';$(i).hidden=!t;return !!t};
+const over=(h,p)=>{say(h,p);$('f').hidden=true;$('map').hidden=$('love').hidden=false;$('h').focus({preventScroll:true});top_()};
+/* The page sits in a frame on contheartist.com, which has to be told how tall it is on phones */
+const emb=/[?&]embed=1\b/.test(location.search),top_=()=>emb&&innerWidth<=560?parent.postMessage({type:'cta-scroll',y:0},'*'):scrollTo(0,0);
+if(emb){let h0=-1;const tell=()=>{const h=innerWidth<=560?Math.ceil(document.body.getBoundingClientRect().height):0;if(h!==h0){h0=h;parent.postMessage({type:'cta-height',h},'*')}};new ResizeObserver(tell).observe(document.body);addEventListener('resize',tell);setInterval(tell,1500)}
+let fan,cities=null,picked=null,mode='',cc='';
+const where=c=>[c.r,c.cc==='GB'&&c.r?'UK':cname(c.cc)].filter(Boolean).join(', ');
+const loadCities=()=>cities||(cities=fetch('cities.json').then(r=>r.json()).then(L=>L.map(([n,r,c])=>({n,r,cc:c,id:n+'|'+r+'|'+c,f:fold(n),full:fold(n+' '+r+' '+cname(c))}))).catch(e=>{cities=null;throw e}));
+const choose=m=>{mode=m;cc=m.length===2?m:'';picked=null;$('city').value='';shut();$('pick').hidden=m==='keep'||!m;$('cl').textContent=cc?'Which city in '+the(cname(cc))+'?':'Which city?';err('ce');if(m&&m!=='keep')loadCities().catch(()=>{})};
+const list=$('list'),ci=$('city');let opts=[],at=-1;
+function shut(){list.hidden=true;ci.setAttribute('aria-expanded','false');ci.removeAttribute('aria-activedescendant');at=-1}
+const mark=i=>{at=i;[...list.children].forEach((l,j)=>l.setAttribute('aria-selected',j===i));i<0?ci.removeAttribute('aria-activedescendant'):ci.setAttribute('aria-activedescendant','o'+i)};
+const take=c=>{picked=c;ci.value=c.n+', '+where(c);shut();err('ce')};
+ci.oninput=async()=>{picked=null;const q=fold(ci.value);if(q.length<2)return shut();let L;try{L=await loadCities()}catch{return err('ce','The city list didn’t load. Check your connection and type again.')}if(fold(ci.value)!==q)return;
+  opts=[];const more=[];for(const c of L){if(cc&&c.cc!==cc)continue;if(c.f.startsWith(q)){opts.push(c);if(opts.length>5)break}else if(more.length<5&&c.full.startsWith(q))more.push(c)}opts=[...opts,...more].slice(0,5);
+  list.replaceChildren(...(opts.length?opts.map((c,i)=>{const li=el('li',c.n+' ');li.id='o'+i;li.setAttribute('role','option');li.append(el('small',where(c)));li.onpointerdown=e=>e.preventDefault();li.onclick=()=>take(c);return li}):[el('li',cc?'Can’t find it in '+the(cname(cc))+'. Try the nearest bigger city, or pick “Somewhere else”.':'Can’t find it. Try the nearest bigger city.')]));list.hidden=false;ci.setAttribute('aria-expanded','true');mark(opts.length?0:-1)};
+ci.onkeydown=e=>{if(list.hidden||!opts.length)return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();mark((at+(e.key==='ArrowDown'?1:-1)+opts.length)%opts.length)}else if(e.key==='Enter'){e.preventDefault();take(opts[at])}else if(e.key==='Escape')shut()};
+ci.onblur=()=>{if(!picked&&!list.hidden&&opts[at]&&fold(ci.value)===opts[at].f)take(opts[at]);else shut()};
+const gone=()=>over('This link isn’t working','It may be too old. Reply to the email and I’ll sort it out myself.');
+async function start(){
+  if(!/^[\w-]{20,60}$/.test(id))return gone();
+  let j;for(let i=0;i<2&&!j;i++)try{j=await post({fixget:id})}catch{}
+  if(!j){say('That didn’t load','Check your connection and open the link from the email again.');return}
+  if(!j.ok)return gone();fan=j;$('test').hidden=!j.test;
+  const [n,r,c]=j.city.split('|');say('Quick check',j.ask.city?'Tap the one that fits, then save. That’s it.':'Fill this in, then save. That’s it.');
+  $('cf').hidden=!j.ask.city;$('nf').hidden=!j.ask.name;$('pf').hidden=!j.ask.phone;
+  if(j.ask.city){const O=[...(n?[['keep','Keep '+n+(c&&cname(c)!==n?', '+(r||cname(c)):'')]]:[]),...j.ask.city.filter(x=>x!==c).map(x=>[x,'I’m in '+the(cname(x))]),['else','Somewhere else']];
+    $('ops').replaceChildren(...O.map(([v,t])=>{const l=el('label',null,'op'),i=el('input');i.type='radio';i.name='where';i.value=v;i.onchange=()=>{choose(v);if(v!=='keep')ci.focus({preventScroll:true})};l.append(i,el('span',t));return l}));
+    const w=O.find(o=>o[0]===want);if(w){document.querySelector(`input[name=where][value="${want}"]`).checked=true;choose(want)}}
+  const nm=[j.first,j.last].filter(Boolean).join(' ');$('nh').textContent=nm?`You’re down as “${nm}”. Leave this empty to keep it.`:'I don’t have a name for you yet.';$('f').hidden=false;
+  if(want==='name'&&j.ask.name)$('first').focus({preventScroll:innerWidth>560})}
+$('f').onsubmit=async e=>{e.preventDefault();const first=$('first').value.trim(),last=$('last').value.trim(),ph=$('phone').value.replace(/[^\d+]/g,'');
+  const bad=[err('ce',!fan.ask.city||mode==='keep'||picked?'':mode?'Pick your city from the list.':fan.ask.name&&first||fan.ask.phone&&ph?'':'Pick one of these.'),err('ne',last&&!first?'Add your first name too.':''),err('pe',ph&&!/^\+\d{8,15}$/.test(ph)?'Start with + and your country code, like +1 416 555 0123.':fan.ask.phone&&!ph&&!mode&&!first?'Add your number.':'')];if(bad.some(Boolean))return;
+  const go=$('go');go.disabled=true;go.textContent='Saving…';err('fe');let j;try{j=await post({fix:id,city:mode==='keep'?fan.city:picked?picked.id:'',first,last,phone:ph})}catch{}
+  go.disabled=false;go.textContent='Save my answers';if(!j?.ok)return err('fe','That didn’t save. Check your connection and try again.');
+  const c=mode==='keep'?fan.city.split('|')[0]:picked?.n;over('Thank you! 😊',(first?`Nice to meet you, ${first}. `:'')+(c?`Your pin is in ${c}, so you’ll hear from me when I’m playing near you.`:'Your details are up to date.'))};
+start();
+</script>
+</body>
+</html>
