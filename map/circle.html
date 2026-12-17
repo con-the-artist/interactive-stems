@@ -125,7 +125,7 @@ $('vm').onclick=e=>{e.preventDefault();const o=$('okmore').hidden;$('okmore').hi
 $('s3').onsubmit=async e=>{e.preventDefault();if(err('oke',$('ok').checked?'':'Tick this box to continue.'))return $('ok').focus();
   const b=$('go'),t=b.textContent;if(b.disabled)return;b.disabled=true;b.textContent='Letting you in…';err('fe');const j=await FM.save({...me,circle:true,consent:true,answers:ans});b.disabled=false;b.textContent=t;if(!j?.ok)return err('fe','That didn’t save. Check your connection and try again.');
   try{localStorage.setItem('cta-answered','1')}catch{}
-  $('h').replaceChildren(...(j.again?['You’re already in 🤫']:[FM.el('span','🎉 It’s official! 🎉','yay'),FM.el('span','You’re in THE INNER CIRCLE 🤫','yin')]));if(!j.again)party();$('p').textContent=j.again?'You’re part of THE INNER CIRCLE, '+me.first+'. Your info is up to date.':'Welcome to the crew, '+me.first+'! 🥳 I just sent you an email with the first thing to try. Check your junk folder too. Keep it between us for now.';
+  $('h').replaceChildren(...(j.again?['You’re already in 🤫']:[FM.el('span','🎉 It’s official! 🎉','yay'),FM.el('span','You’re in THE INNER CIRCLE 🤫','yin')]));if(!j.again)party();$('p').textContent=j.again?'You’re part of THE INNER CIRCLE, '+me.first+'. Your info is up to date.':'Welcome to the crew, '+me.first+'! 🥳 I just sent you an email with the first thing to try. Don’t see it? Check your promotions and junk folders. Keep it between us for now.';
   $('map').href='https://www.contheartist.com/map?city='+encodeURIComponent(me.city);$('box').hidden=$('get').hidden=true;$('map').hidden=$('priv').hidden=$('love').hidden=false;$('h').focus({preventScroll:true});to(0)};
 </script>
 </body>
