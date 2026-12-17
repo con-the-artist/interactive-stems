@@ -18,8 +18,8 @@ F.total=()=>Object.values(F.counts).reduce((a,b)=>a+b,0);
 /* Sign-ups go to Con's private Google Sheet. The only thing that comes back is how many fans each city has. */
 F.API='https://script.google.com/macros/s/AKfycbyIPJBA17-QCovlYblhs5y7oxsTZjaQ29msgaIuXXeAoIWXY2P4P2Gi7TOibrHeV1mtfg/exec';
 F.live=async()=>{if(F.API==='demo')return;const j=await fetch(F.API).then(r=>r.json());if(j.ok&&!F.mine&&Object.keys(j.counts).length){F.counts=j.counts;return true}};
-F.DM=false;   // the Instagram step on the thank-you screen: turn on only once the auto-reply and the song are ready
-F.MAIL=false;   // the 'email's been sent' line: turn on only once every fan gets the thank-you email
+F.DM=true;   // the Instagram step on the thank-you screen: turn on only once the auto-reply and the song are ready
+F.MAIL=true;   // the 'email's been sent' line: turn on only once every fan gets the thank-you email
 F.save=async fan=>{if(F.API==='demo')return{ok:true};try{const j=await fetch(F.API,{method:'POST',body:JSON.stringify(fan)}).then(r=>r.json());return j}catch{return{ok:false}}};
 
 F.err=(id,t)=>{const f=$(id).closest('.f');f.querySelector('.err')?.remove();f.classList.toggle('bad',!!t);$(id).setAttribute('aria-invalid',!!t);
