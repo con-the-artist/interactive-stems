@@ -114,6 +114,15 @@ F.form=({onPick=()=>{},onDone})=>{
     list.hidden=false;ci.setAttribute('aria-expanded','true');mark(opts.length?0:-1)};
   ci.onblur=()=>{if(!F.picked&&!list.hidden&&opts[at]&&F.fold(ci.value)===opts[at].f)choose(opts[at]);else shut()};
   ci.onkeydown=e=>{e.stopPropagation();if(list.hidden||!opts.length)return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();mark((at+(e.key==='ArrowDown'?1:-1)+opts.length)%opts.length)}else if(e.key==='Enter'){e.preventDefault();choose(opts[at])}else if(e.key==='Escape')shut()};
+  /* Use my location: the spot stays on their phone. Only the city it lands on goes in the box, and they can still type over it.
+     Bigger cities reach further, so someone downtown gets Vancouver and not West End. The list is in order of size */
+  const loc=$('loc'),say=t=>{$('locm').textContent=t;$('locm').hidden=!t},lw=loc.querySelector('span'),rad=Math.PI/180;
+  const near=(la,lo)=>{let b=null,s=1/0;F.cities.forEach((c,i)=>{const h=Math.sin((c.la-la)*rad/2)**2+Math.cos(la*rad)*Math.cos(c.la*rad)*Math.sin((c.lo-lo)*rad/2)**2,d=12742*Math.asin(Math.min(1,Math.sqrt(h))),v=(d+1)*(i+30)**.55;if(d<150&&v<s){s=v;b=c}});return b};
+  const found=(la,lo)=>{const c=near(la,lo);if(c){choose(c);say('Not right? Just type your city.')}else say('Couldn’t find a city near you. Type it in instead.')},idle=()=>{loc.disabled=false;lw.textContent='Use my location'};
+  loc.hidden=!navigator.geolocation;
+  loc.onclick=()=>{say('');if(!F.cities.length)return say('Still loading cities. Try again in a second.');loc.disabled=true;lw.textContent='Finding you…';
+    navigator.geolocation.getCurrentPosition(p=>{idle();found(p.coords.latitude,p.coords.longitude)},e=>{idle();if(F.API==='demo'){found(43.65,-79.38);return say('Preview only: pretending you’re in Toronto.')}say('No problem, just type your city.');ci.focus()},{timeout:10000,maximumAge:600000})};
+  ci.addEventListener('input',()=>say(''));
   const L=window.libphonenumber;
   if(L){const first=['CA','US','GB','IE','ZA','AU','NZ'],all=L.getCountries().sort((a,b)=>F.cname(a).localeCompare(F.cname(b)));
     $('cc').replaceChildren(...[...first,...all.filter(c=>!first.includes(c))].map(c=>{const o=F.el('option','+'+L.getCountryCallingCode(c)+' '+F.cname(c));o.value=c;return o}))}
@@ -122,7 +131,7 @@ F.form=({onPick=()=>{},onDone})=>{
   for(const id of ['first','last','email','phone','ig'])$(id).addEventListener('input',()=>F.err(id));$('ok').onchange=()=>F.err('ok');$('age16').onchange=()=>F.err('age16');for(const [w,i] of [['w-email','email'],['w-text','phone'],['w-dm','ig']])$(w).onchange=()=>{F.err(i);F.opt()};
   /* No handle? Ask for it once, and only then offer the way around it */
   const noig=on=>{$('noig').checked=on;$('ig').disabled=on;if(on){$('ig').value='';F.err('ig')}};$('noig').onchange=()=>{noig($('noig').checked);if(!$('noig').checked)$('ig').focus()};$('ig').addEventListener('input',()=>{if($('ig').value)$('noigf').hidden=true});
-  $('cc').onchange=()=>F.err('phone');
+  $('cc').onchange=()=>F.err('phone');$('phone').addEventListener('change',()=>{const v=$('phone').value.trim();if(!L||v[0]!=='+')return;try{const p=L.parsePhoneNumber(v);if(p.country&&p.isPossible()){if(p.countryCallingCode!==L.getCountryCallingCode($('cc').value))$('cc').value=p.country;$('phone').value=p.formatNational()}}catch{}});
   $('form').onsubmit=async e=>{e.preventDefault();if($('website').value)return;const v=id=>$(id).value.trim(),ig=v('ig').replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/^@+/,'').replace(/[/?].*$/,''),ph=tel();
     const uk=F.split(),free=(i,w)=>uk&&!v(i)&&!(w&&$(w).checked),ask=(i,w,t)=>uk&&!v(i)&&$(w).checked?t:'';
     const bad=[['city',F.picked?'':'Pick your city from the list.'],['first',uk||v('first')?'':'Add your first name.'],['last',uk||v('last')?'':'Add your last name.'],['email',ask('email','w-email','Add your email, or untick Email below.')||(free('email','w-email')||/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email'))?'':'That email doesn’t look right.')],['phone',ask('phone','w-text','Add your number, or untick Text below.')||(free('phone','w-text')||ph?'':'Check the number and the country code.')],['ig',ask('ig','w-dm','Add your handle, or untick Instagram DM below.')||(free('ig','w-dm')||/^[A-Za-z0-9._]{1,30}$/.test(ig)?'':ig?'That handle doesn’t look right.':$('noig').checked?'':'Put in your Instagram handle.')],['ok',F.split()||$('ok').checked?'':'Tick this box to continue.'],['age16',!F.split()||$('age16').checked?'':'Tick this if you’re 16 or older. You need to be to sign up.']].filter(([i,t])=>F.err(i,t));
@@ -138,6 +147,6 @@ F.form=({onPick=()=>{},onDone})=>{
   $('mail').hidden=!F.MAIL;if(F.DM){const a=$('dma');$('dm').hidden=false;a.href=F.dmLink();
     a.onclick=()=>{const ok=F.copy('Let me know when you’re in my city 🌍');
       $('dmn').textContent=(ok?'Copied. Paste it in the chat and hit send,':'Type that message in the chat and hit send,')+' then come back here.';away=1}}
-  $('again').onclick=()=>{$('form').reset();noig(false);$('noigf').hidden=true;F.picked=null;F.swap();$('done').hidden=true;$('panel').classList.remove('thx','qfirst');$('form').hidden=false;$('city').focus()};
+  $('again').onclick=()=>{say('');$('form').reset();noig(false);$('noigf').hidden=true;F.picked=null;F.swap();$('done').hidden=true;$('panel').classList.remove('thx','qfirst');$('form').hidden=false;$('city').focus()};
   $('copy').onclick=async()=>{const b=$('copy'),t=b.textContent;try{await navigator.clipboard.writeText(`I just put ${F.byId[F.mine].n} on the CON THE ARTIST map. Add your city: contheartist.com/map`);b.textContent='Copied'}catch{b.textContent='Couldn’t copy'}setTimeout(()=>b.textContent=t,1600)}};
 return F})();
