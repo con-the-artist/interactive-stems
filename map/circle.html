@@ -49,7 +49,7 @@ input.x:focus{outline:3px solid var(--ink);outline-offset:1px}input.x::placehold
 .rings{position:relative;height:218px;overflow:hidden;background:#5cb6ea}.rings i,.rings img{position:absolute;left:50%;top:50%;border-radius:50%;transform:translate(-50%,-50%)}
 .rings i{width:var(--d);height:var(--d);background:var(--c);animation:rip 5s ease-in-out infinite;animation-delay:var(--w)}@keyframes rip{0%,60%,100%{transform:translate(-50%,-50%)}25%{transform:translate(-50%,-50%) scale(1.045)}}
 .rings img{width:136px;height:136px;border:5px solid #fff}@media(prefers-reduced-motion:reduce){.rings i{animation:none}}
-h1{font-size:33px}.lead{font-size:17px;text-wrap:pretty}.get b{display:block;font-weight:800}
+h1{font-size:29px}.big{display:block;white-space:nowrap;font-size:clamp(23px,7.5vw,38px);margin:0 0 10px}.lead{font-size:17px;text-wrap:pretty}.get b{display:block;font-weight:800}
 .st{display:flex;gap:6px;margin:0 0 12px}.st i{flex:1;height:7px;border-radius:9px;background:rgba(18,32,44,.14)}.st i.on{background:var(--red)}
 #f{padding-bottom:18px}.box{margin:20px -8px 0;padding:18px 16px;border-radius:20px;background:#fff0ad}.box #f,.box #fun{margin:0;padding:0;background:none;border-radius:0}.box h2,.box #fun h3{margin:0 0 2px;font-size:20px;line-height:1.25;letter-spacing:-.02em;font-weight:800}.box .opt{font-size:15px}
 .one{position:relative}.ph{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px}select.x{width:100%;height:50px;padding:0 6px 0 10px;border:1.5px solid rgba(18,32,44,.3);border-radius:14px;background:#fff;color:inherit;font:inherit}
@@ -65,7 +65,7 @@ h1{font-size:33px}.lead{font-size:17px;text-wrap:pretty}.get b{display:block;fon
 <div class="rings" aria-hidden="true"><i style="--d:520px;--c:#a5e07c;--w:.6s"></i><i style="--d:410px;--c:#ffb6d5;--w:.48s"></i><i style="--d:336px;--c:#ffe066;--w:.36s"></i><i style="--d:264px;--c:#c9b0fa;--w:.24s"></i><i style="--d:196px;--c:#ffc67d;--w:.12s"></i><img src="con-photo.png" width="360" height="360" alt=""></div>
 <div class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="in">
-<div aria-live="polite"><h1 id="h" tabindex="-1">Hey! Welcome to THE INNER <span class="nw">CIRCLE 🤫</span></h1><p class="lead" id="p">This is my core crew: the fans I test new features and new ways to connect with, before anyone else. One last step and you’re in.</p></div>
+<div aria-live="polite"><h1 id="h" tabindex="-1">Hey! Welcome to <span class="big">THE INNER CIRCLE 🤫</span></h1><p class="lead" id="p">This is my core crew: the fans I test new features and new ways to connect with, before anyone else. One last step and you’re in.</p></div>
 <ul class="get" id="get"><li><span aria-hidden="true">👀</span><div><b>You go first</b>New features reach you before anyone else sees them.</div></li><li><span aria-hidden="true">💌</span><div><b>You hear from me first</b>I’ll email or DM you when there’s something new to try.</div></li><li><span aria-hidden="true">💬</span><div><b>You help me make it better</b>Tell me what you love and what you’d change.</div></li></ul>
 <div class="box" id="box"><div class="st" id="st" role="img" aria-label="Step 1 of 3"><i></i><i></i><i></i></div>
 <form id="f" novalidate><h2 id="h1s" tabindex="-1">First, your info</h2><p class="opt">So I know who’s in and how to reach you.</p>
