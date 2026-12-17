@@ -63,7 +63,7 @@ body{position:relative}.conf{position:absolute;inset:0;height:min(100%,1000px);o
 [hidden]{display:none!important}
 
 .word{margin:18px 0 0;padding:18px 10px;border-radius:20px;background:#fff0ad;text-align:center;font-size:clamp(26px,8.4vw,38px);line-height:1.1;font-weight:800;letter-spacing:-.03em;white-space:nowrap;-webkit-user-select:all;user-select:all}
-.lk.copy,.fb{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.word{cursor:pointer}.lk.copy{margin-top:14px;display:flex;flex-direction:column;align-items:center;gap:4px;height:auto;padding:15px 12px 16px;line-height:1.2;text-align:center}.then{display:flex;align-items:baseline;justify-content:center;gap:7px}.then b{font-size:25px;line-height:1;font-weight:800;letter-spacing:0}.fb{display:block;width:fit-content;margin:16px auto 0;padding:8px 4px;color:inherit;font-size:15px;font-weight:700;text-underline-offset:3px}.fb:focus-visible{outline:3px solid var(--ink);outline-offset:2px}.done{margin:12px 4px 0;font-size:15.5px;font-weight:700;text-align:center}
+.lk.copy,.fb{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.word{cursor:pointer}.alt{margin:10px 4px 0;font-size:15px;line-height:1.45;text-align:center}.alt b{white-space:nowrap}.lk.copy[hidden]{display:none}.lk.copy{margin-top:14px;display:flex;flex-direction:column;align-items:center;gap:4px;height:auto;padding:15px 12px 16px;line-height:1.2;text-align:center}.then{display:flex;align-items:baseline;justify-content:center;gap:7px}.then b{font-size:25px;line-height:1;font-weight:800;letter-spacing:0}.fb{display:block;width:fit-content;margin:16px auto 0;padding:8px 4px;color:inherit;font-size:15px;font-weight:700;text-underline-offset:3px}.fb:focus-visible{outline:3px solid var(--ink);outline-offset:2px}.done{margin:12px 4px 0;font-size:15.5px;font-weight:700;text-align:center}
 </style>
 </head>
 <body>
@@ -73,10 +73,12 @@ body{position:relative}.conf{position:absolute;inset:0;height:min(100%,1000px);o
 <div class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="in">
 <h1>Tap to join <span class="big">THE INNER CIRCLE 🤫</span></h1>
-<p class="lead">Copy this and paste it into my DMs. I’ll send you the link to get in.</p>
+<p class="lead">Send me these words in a DM and I’ll send you the link to get in.</p>
 <p class="word" id="w">INNER CIRCLE</p>
-<a class="lk copy" id="go" target="_blank" rel="noopener" href="https://www.instagram.com/contheartist/"><span id="gt">Copy and open my DMs</span><span class="then">and hit <b>PASTE</b></span></a>
-<p class="done" id="d" role="status">Then press send. That’s it.</p>
+<button type="button" class="lk copy" id="cp">1. Copy INNER CIRCLE</button>
+<a class="lk copy" id="go" target="_blank" rel="noopener" href="https://www.instagram.com/contheartist/" hidden><span id="gt">2. Open my DMs</span><span class="then">and hit <b>PASTE</b></span></a>
+<p class="done" id="d" role="status">One tap to copy, one tap to open my DMs.</p>
+<p class="alt">Paste not working? Just type <b>INNER CIRCLE</b> and send it.</p>
 <a class="fb" id="fb" target="_blank" rel="noopener" href="https://m.me/104816202204677?text=INNER%20CIRCLE">On Facebook? Message me there</a>
 </div></main>
 <script>
@@ -88,12 +90,15 @@ if(emb){let h0=-1;const tell=()=>{const h=Math.ceil(document.querySelector('main
 
 const copy=m=>{const t=document.createElement('textarea');t.value=m;t.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';t.readOnly=true;document.body.append(t);t.select();t.setSelectionRange(0,999);let ok=false;try{ok=document.execCommand('copy')}catch{}t.remove();return ok},phone=matchMedia('(pointer:coarse)').matches;
 /* Straight into the Instagram app, never a browser login. Android gets told which app to open; on iPhone the ig.me link belongs to the app, so a tap goes there. _top, because the app can't be opened from inside the page's frame */
-if(phone){const a=$('go'),an=/Android/i.test(navigator.userAgent);a.target='_top';a.href=an?'intent://ig.me/m/contheartist#Intent;scheme=https;package=com.instagram.android;S.browser_fallback_url='+encodeURIComponent('https://ig.me/m/contheartist')+';end':'https://ig.me/m/contheartist'}else $('gt').textContent='Copy and open my Instagram';
+if(phone){const a=$('go'),an=/Android/i.test(navigator.userAgent);a.target='_top';a.href=an?'intent://ig.me/m/contheartist#Intent;scheme=https;package=com.instagram.android;S.browser_fallback_url='+encodeURIComponent('https://ig.me/m/contheartist')+';end':'https://ig.me/m/contheartist'}else $('gt').textContent='2. Open my Instagram';
 /* Fans were pasting the ig.me link instead of the words: holding the button offered "Copy link". No hold menu, no dragging, and anything copied on this page is INNER CIRCLE */
 for(const b of ['go','fb']){$(b).draggable=false;$(b).addEventListener('contextmenu',e=>e.preventDefault())}
 document.addEventListener('copy',e=>{e.clipboardData.setData('text/plain','INNER CIRCLE');e.preventDefault()});
-$('w').addEventListener('click',()=>{if(copy('INNER CIRCLE'))$('d').textContent='Copied ✓ Now tap the red button and paste it.'});
-for(const b of ['go','fb'])$(b).addEventListener('click',()=>{const ok=copy('INNER CIRCLE');$('d').textContent=ok?'Copied ✓ Now paste it in our chat and send.':'Type INNER CIRCLE in our chat and send.'});
+/* Two taps on purpose: opening Instagram in the same tap could leave before the copy was done, and fans pasted whatever they had copied before. The second button only shows once the words are copied, or once copying has failed and they're told to type them */
+const did=async()=>{let ok=copy('INNER CIRCLE');if(!ok)try{await navigator.clipboard.writeText('INNER CIRCLE');ok=true}catch{}
+  const first=$('go').hidden;$('cp').hidden=true;$('go').hidden=false;if(!ok)document.querySelector('.then').textContent='and type INNER CIRCLE';$('d').textContent=ok?'Copied! ✓ Now open my DMs, paste and send.':'Your phone blocked the copy. Type INNER CIRCLE in my DMs instead.';if(first)$('go').focus({preventScroll:true})};
+for(const b of ['w','cp'])$(b).addEventListener('click',did);
+$('fb').addEventListener('click',()=>copy('INNER CIRCLE'));
 </script>
 </body>
 </html>
