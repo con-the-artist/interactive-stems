@@ -63,7 +63,7 @@ body{position:relative}.conf{position:absolute;inset:0;height:min(100%,1000px);o
 [hidden]{display:none!important}
 
 .word{margin:18px 0 0;padding:18px 10px;border-radius:20px;background:#fff0ad;text-align:center;font-size:clamp(26px,8.4vw,38px);line-height:1.1;font-weight:800;letter-spacing:-.03em;white-space:nowrap;-webkit-user-select:all;user-select:all}
-.lk.copy{margin-top:14px}.fb{display:block;width:fit-content;margin:16px auto 0;padding:8px 4px;color:inherit;font-size:15px;font-weight:700;text-underline-offset:3px}.fb:focus-visible{outline:3px solid var(--ink);outline-offset:2px}.done{margin:12px 4px 0;font-size:15.5px;font-weight:700;text-align:center}
+.lk.copy{margin-top:14px;display:flex;flex-direction:column;align-items:center;gap:4px;height:auto;padding:18px 12px 20px;line-height:1.2;text-align:center}.then{display:flex;align-items:baseline;justify-content:center;gap:10px}.then b{font-size:clamp(44px,14vw,60px);line-height:1;font-weight:800;letter-spacing:-.03em}.fb{display:block;width:fit-content;margin:16px auto 0;padding:8px 4px;color:inherit;font-size:15px;font-weight:700;text-underline-offset:3px}.fb:focus-visible{outline:3px solid var(--ink);outline-offset:2px}.done{margin:12px 4px 0;font-size:15.5px;font-weight:700;text-align:center}
 </style>
 </head>
 <body>
@@ -75,8 +75,8 @@ body{position:relative}.conf{position:absolute;inset:0;height:min(100%,1000px);o
 <h1>Tap to join <span class="big">THE INNER CIRCLE 🤫</span></h1>
 <p class="lead">Copy this and paste it into my DMs. I’ll send you the link to get in.</p>
 <p class="word" id="w">INNER CIRCLE</p>
-<a class="lk copy" id="go" target="_blank" rel="noopener" href="https://www.instagram.com/contheartist/">Copy and open my DMs</a>
-<p class="done" id="d" role="status">One tap copies it and opens Instagram. Then just paste and send.</p>
+<a class="lk copy" id="go" target="_blank" rel="noopener" href="https://www.instagram.com/contheartist/"><span id="gt">Copy and open my DMs</span><span class="then">and hit <b>PASTE</b></span></a>
+<p class="done" id="d" role="status">Then press send. That’s it.</p>
 <a class="fb" id="fb" target="_blank" rel="noopener" href="https://m.me/104816202204677?text=INNER%20CIRCLE">On Facebook? Message me there</a>
 </div></main>
 <script>
@@ -88,7 +88,7 @@ if(emb){let h0=-1;const tell=()=>{const h=innerWidth<=560?Math.ceil(document.bod
 
 const copy=m=>{const t=document.createElement('textarea');t.value=m;t.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';t.readOnly=true;document.body.append(t);t.select();t.setSelectionRange(0,999);let ok=false;try{ok=document.execCommand('copy')}catch{}t.remove();return ok},phone=matchMedia('(pointer:coarse)').matches;
 /* Straight into the Instagram app, never a browser login. Android gets told which app to open; on iPhone the ig.me link belongs to the app, so a tap goes there. _top, because the app can't be opened from inside the page's frame */
-if(phone){const a=$('go'),an=/Android/i.test(navigator.userAgent);a.target='_top';a.href=an?'intent://ig.me/m/contheartist#Intent;scheme=https;package=com.instagram.android;S.browser_fallback_url='+encodeURIComponent('https://ig.me/m/contheartist')+';end':'https://ig.me/m/contheartist'}else $('go').textContent='Copy and open my Instagram';
+if(phone){const a=$('go'),an=/Android/i.test(navigator.userAgent);a.target='_top';a.href=an?'intent://ig.me/m/contheartist#Intent;scheme=https;package=com.instagram.android;S.browser_fallback_url='+encodeURIComponent('https://ig.me/m/contheartist')+';end':'https://ig.me/m/contheartist'}else $('gt').textContent='Copy and open my Instagram';
 for(const b of ['go','fb'])$(b).addEventListener('click',()=>{const ok=copy('INNER CIRCLE');$('d').textContent=ok?'Copied ✓ Now paste it in our chat and send.':'Type INNER CIRCLE in our chat and send.'});
 </script>
 </body>
