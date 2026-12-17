@@ -21,7 +21,7 @@ F.live=async()=>{if(F.API==='demo')return;const j=await fetch(F.API).then(r=>r.j
 F.DM=true;   // the Instagram step on the thank-you screen: turn on only once the auto-reply and the song are ready
 F.MAIL=true;   // the 'email's been sent' line: turn on only once every fan gets the thank-you email
 /* Which sign-up page this is. A new page (album, free song…) loads the form with ?from=Album page, and that name follows the fan into the sheet and Green Room */
-/* contheartist.com/map?city=circle is the link in the LET ME IN auto DM: whoever signs up through it joins THE INNER CIRCLE */
+/* contheartist.com/map?city=circle is the link in the inner circle auto DM: whoever signs up through it joins THE INNER CIRCLE */
 const Qs=new URLSearchParams(location.search);F.from=Qs.get('from')||(Qs.get('city')==='circle'?'Inner Circle':'Fan map');
 F.save=async fan=>{if(F.API==='demo')return{ok:true,k:'demo'};try{const j=await fetch(F.API,{method:'POST',keepalive:true,body:JSON.stringify(fan)}).then(r=>r.json());return j}catch{return{ok:false}}};
 
