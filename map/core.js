@@ -26,7 +26,12 @@ F.save=async fan=>{if(F.API==='demo')return{ok:true,k:'demo'};try{const j=await 
 
 F.err=(id,t)=>{const f=$(id).closest('.f');f.querySelector('.err')?.remove();f.classList.toggle('bad',!!t);$(id).setAttribute('aria-invalid',!!t);
   if(t){const p=F.el('p',t,'err');p.id=id+'-err';f.append(p);$(id).setAttribute('aria-describedby',p.id)}else $(id).removeAttribute('aria-describedby');return !!t};
-F.pick=c=>{F.picked=c;$('city').value=c.n+', '+F.where(c);F.err('city');const cc=$('cc');if(!$('phone').value&&[...cc.options].some(o=>o.value===c.cc))cc.value=c.cc};
+/* UK and Ireland: a separate, optional choice for each way of getting in touch, never ticked for them. Everywhere else: the one tick box */
+F.split=()=>['GB','IE'].includes(F.picked?.cc);const WAYS=['w-email','w-text','w-dm'];
+F.swap=()=>{const uk=F.split();if($('ukf').hidden===!uk)return;for(const i of ['ok','age16',...WAYS])$(i).checked=false;F.err('ok');F.err('age16');$('okf').hidden=uk;for(const i of ['ukf','agef','ukl'])$(i).hidden=!uk;if(uk){$('noigf').hidden=true;$('noig').checked=$('ig').disabled=false}for(const i of ['first','last','email','phone','ig'])F.err(i);F.opt()};
+/* There, only the city and being 16 or older are needed. A detail is needed only if they tick that way of hearing from CON */
+F.opt=()=>{const uk=F.split(),need={email:'w-email',phone:'w-text',ig:'w-dm'};for(const i of ['first','last','email','phone','ig']){const l=document.querySelector(`label[for=${i}]`),on=uk&&!(need[i]&&$(need[i]).checked);l.querySelector('.op')?.remove();if(on)l.append(F.el('span',' (optional)','op'))}};
+F.pick=c=>{F.picked=c;F.swap();$('city').value=c.n+', '+F.where(c);F.err('city');const cc=$('cc');if(!$('phone').value&&[...cc.options].some(o=>o.value===c.cc))cc.value=c.cc};
 /* Copies a message and gives the link that opens the chat with CON. Chat links only work on phones, so computers get his profile */
 F.copy=m=>{const t=F.el('textarea',m);t.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';t.readOnly=true;document.body.append(t);t.select();t.setSelectionRange(0,999);let ok=false;try{ok=document.execCommand('copy')}catch{}t.remove();return ok};
 F.dmLink=()=>matchMedia('(pointer:coarse)').matches?'https://ig.me/m/contheartist':'https://www.instagram.com/contheartist/';
@@ -114,23 +119,25 @@ F.form=({onPick=()=>{},onDone})=>{
     $('cc').replaceChildren(...[...first,...all.filter(c=>!first.includes(c))].map(c=>{const o=F.el('option','+'+L.getCountryCallingCode(c)+' '+F.cname(c));o.value=c;return o}))}
   else{$('cc').hidden=true;$('cc').parentNode.style.gridTemplateColumns='1fr';$('phone').placeholder='+1 416 555 0123'}
   const tel=()=>{const v=$('phone').value.trim();if(!L){const d=v.replace(/[\s().-]/g,'');return /^\+\d{8,15}$/.test(d)?d:null}try{const p=L.parsePhoneNumber(v,$('cc').value);return p.isPossible()?p.number:null}catch{return null}};
-  for(const id of ['first','last','email','phone','ig'])$(id).addEventListener('input',()=>F.err(id));$('ok').onchange=()=>F.err('ok');
+  for(const id of ['first','last','email','phone','ig'])$(id).addEventListener('input',()=>F.err(id));$('ok').onchange=()=>F.err('ok');$('age16').onchange=()=>F.err('age16');for(const [w,i] of [['w-email','email'],['w-text','phone'],['w-dm','ig']])$(w).onchange=()=>{F.err(i);F.opt()};
   /* No handle? Ask for it once, and only then offer the way around it */
   const noig=on=>{$('noig').checked=on;$('ig').disabled=on;if(on){$('ig').value='';F.err('ig')}};$('noig').onchange=()=>{noig($('noig').checked);if(!$('noig').checked)$('ig').focus()};$('ig').addEventListener('input',()=>{if($('ig').value)$('noigf').hidden=true});
   $('cc').onchange=()=>F.err('phone');
   $('form').onsubmit=async e=>{e.preventDefault();if($('website').value)return;const v=id=>$(id).value.trim(),ig=v('ig').replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/^@+/,'').replace(/[/?].*$/,''),ph=tel();
-    const bad=[['city',F.picked?'':'Pick your city from the list.'],['first',v('first')?'':'Add your first name.'],['last',v('last')?'':'Add your last name.'],['email',/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email'))?'':'That email doesn’t look right.'],['phone',ph?'':'Check the number and the country code.'],['ig',/^[A-Za-z0-9._]{1,30}$/.test(ig)?'':ig?'That handle doesn’t look right.':$('noig').checked?'':'Put in your Instagram handle.'],['ok',$('ok').checked?'':'Tick this box to continue.']].filter(([i,t])=>F.err(i,t));
-    if(!ig&&!$('noig').checked)$('noigf').hidden=false;
+    const uk=F.split(),free=(i,w)=>uk&&!v(i)&&!(w&&$(w).checked),ask=(i,w,t)=>uk&&!v(i)&&$(w).checked?t:'';
+    const bad=[['city',F.picked?'':'Pick your city from the list.'],['first',uk||v('first')?'':'Add your first name.'],['last',uk||v('last')?'':'Add your last name.'],['email',ask('email','w-email','Add your email, or untick Email below.')||(free('email','w-email')||/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email'))?'':'That email doesn’t look right.')],['phone',ask('phone','w-text','Add your number, or untick Text below.')||(free('phone','w-text')||ph?'':'Check the number and the country code.')],['ig',ask('ig','w-dm','Add your handle, or untick Instagram DM below.')||(free('ig','w-dm')||/^[A-Za-z0-9._]{1,30}$/.test(ig)?'':ig?'That handle doesn’t look right.':$('noig').checked?'':'Put in your Instagram handle.')],['ok',F.split()||$('ok').checked?'':'Tick this box to continue.'],['age16',!F.split()||$('age16').checked?'':'Tick this if you’re 16 or older. You need to be to sign up.']].filter(([i,t])=>F.err(i,t));
+    if(!uk&&!ig&&!$('noig').checked)$('noigf').hidden=false;
     if(bad.length){$(bad[0][0]).focus();return}
     const c=F.picked,go=$('form').querySelector('.go');if(go.disabled)return;go.disabled=true;go.textContent='Dropping your pin…';$('fail').hidden=true;
-    const r=await F.save({city:c.id,first:v('first'),last:v('last'),email:v('email'),phone:ph,ig,noig:!ig,from:F.from,consent:true});go.disabled=false;go.textContent='Drop my pin';
+    const ways=uk?WAYS.filter(i=>$(i).checked).map(i=>$(i).value):[];
+    const r=await F.save({city:c.id,first:v('first'),last:v('last'),email:v('email'),phone:ph||'',ig,noig:!ig,from:F.from,...(uk?{over16:true,ways}:{consent:true})});go.disabled=false;go.textContent='Drop my pin';
     if(!r.ok){$('fail').hidden=false;return}
     F.counts[c.id]=r.n||(F.counts[c.id]||0)+1;F.mine=c.id;const n=F.counts[c.id];
-    $('cty').textContent=c.n;$('rank').replaceChildren('Thanks for putting ',F.el('b',c.n),' on my fan map.');$('fun').hidden=!r.k;$('dm').hidden=!F.DM||!ig;$('panel').classList.add('thx');if(r.k)F.quiz(r.k,c,{wait:true,now:!ig});$('panel').scrollTop=0;$('form').hidden=true;$('done').hidden=false;$('done').focus({preventScroll:true});onDone(c,n)};
+    $('cty').textContent=c.n;$('rank').replaceChildren('Thanks for putting ',F.el('b',c.n),' on my fan map.');$('fun').hidden=!r.k;$('dm').hidden=!F.DM||!ig;$('mail').hidden=!F.MAIL||(uk&&!ways.includes('Email'));$('panel').classList.add('thx');if(r.k)F.quiz(r.k,c,{wait:true,now:!ig});$('panel').scrollTop=0;$('form').hidden=true;$('done').hidden=false;$('done').focus({preventScroll:true});onDone(c,n)};
   /* One tap copies the message and opens the chat with CON in the Instagram app. Chat links only work on phones, so computers get his profile. */
   $('mail').hidden=!F.MAIL;if(F.DM){const a=$('dma');$('dm').hidden=false;a.href=F.dmLink();
     a.onclick=()=>{const ok=F.copy('Let me know when you’re in my city 🌍');
       $('dmn').textContent=(ok?'Copied. Paste it in the chat and hit send,':'Type that message in the chat and hit send,')+' then come back here.';away=1}}
-  $('again').onclick=()=>{$('form').reset();noig(false);$('noigf').hidden=true;F.picked=null;$('done').hidden=true;$('panel').classList.remove('thx','qfirst');$('form').hidden=false;$('city').focus()};
+  $('again').onclick=()=>{$('form').reset();noig(false);$('noigf').hidden=true;F.picked=null;F.swap();$('done').hidden=true;$('panel').classList.remove('thx','qfirst');$('form').hidden=false;$('city').focus()};
   $('copy').onclick=async()=>{const b=$('copy'),t=b.textContent;try{await navigator.clipboard.writeText(`I just put ${F.byId[F.mine].n} on the CON THE ARTIST map. Add your city: contheartist.com/map`);b.textContent='Copied'}catch{b.textContent='Couldn’t copy'}setTimeout(()=>b.textContent=t,1600)}};
 return F})();
