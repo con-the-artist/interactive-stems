@@ -77,13 +77,15 @@ F.quiz=(key,home,o={})=>{const fh=$('fun').querySelector('.fh'),box=$('funq'),fo
   const rest=()=>{$('funn').textContent='';$('funp').hidden=true;fh.hidden=false;box.replaceChildren(B('Answer 4 quick questions','snd',()=>up()))};
   const up=back=>{n=0;$('thx2').textContent=back?'Welcome back!':'You’re on the map!';$('panel').classList.remove('qfirst');void form.offsetWidth;$('panel').classList.add('qfirst');ask();$('panel').scrollTop=0;F.toPanel?.()};
   F.back=()=>{if(o.wait&&!given&&!$('panel').classList.contains('qfirst')&&!$('done').hidden)up(true)};
-  box.tabIndex=-1;box.setAttribute('role','group');o.wait?rest():ask()};
+  box.tabIndex=-1;box.setAttribute('role','group');o.wait&&!o.now?rest():o.now?up():ask()};
 /* They tapped through to Instagram, left this page, and are now looking at it again */
 let away=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){if(away===1)away=2}else if(away===2){away=0;F.back?.()}});
 /* The thank-you email's questionnaire link: just the questions, saved to that fan's own row by the private code in the link */
 F.quizLink=(code,home)=>{$('panel').classList.add('thx','qonly');$('form').hidden=true;$('done').hidden=false;$('fun').hidden=false;$('funp').textContent='Totally optional.';F.quiz(code,home)};
 /* The auto DM sends everyone the same link (…/map?city=questions), so ask for the email they signed up with first */
-F.quizAsk=()=>{$('panel').classList.add('thx','qonly');$('form').hidden=true;$('done').hidden=false;$('fun').hidden=false;$('funp').textContent='Totally optional.';
+F.quizAsk=()=>{$('panel').classList.add('thx','qonly');$('form').hidden=true;$('done').hidden=false;F.askEmail()};
+/* Also used on the song page, so they can answer while hand me down plays */
+F.askEmail=()=>{$('fun').hidden=false;$('funp').textContent='Totally optional.';
   const r=F.el('div',null,'row'),i=F.el('input'),s=F.el('button','Start','snd'),e=F.el('p','That email doesn’t look right.','hint');i.type='email';i.autocomplete='email';i.maxLength=120;i.placeholder='you@email.com';i.setAttribute('aria-label','The email you signed up with');e.setAttribute('role','alert');e.hidden=true;r.append(i,s);
   $('funq').replaceChildren(F.el('b','First, what email did you sign up with? So I know it’s you.','qq'),r,e);$('fun').onsubmit=x=>{x.preventDefault();const v=i.value.trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){e.hidden=false;return i.focus()}F.quiz(v)}};
 F.form=({onPick=()=>{},onDone})=>{
@@ -103,19 +105,23 @@ F.form=({onPick=()=>{},onDone})=>{
     $('cc').replaceChildren(...[...first,...all.filter(c=>!first.includes(c))].map(c=>{const o=F.el('option','+'+L.getCountryCallingCode(c)+' '+F.cname(c));o.value=c;return o}))}
   else{$('cc').hidden=true;$('cc').parentNode.style.gridTemplateColumns='1fr';$('phone').placeholder='+1 416 555 0123'}
   const tel=()=>{const v=$('phone').value.trim();if(!L){const d=v.replace(/[\s().-]/g,'');return /^\+\d{8,15}$/.test(d)?d:null}try{const p=L.parsePhoneNumber(v,$('cc').value);return p.isPossible()?p.number:null}catch{return null}};
-  for(const id of ['first','last','email','phone','ig'])$(id).addEventListener('input',()=>F.err(id));$('ok').onchange=()=>F.err('ok');$('cc').onchange=()=>F.err('phone');
+  for(const id of ['first','last','email','phone','ig'])$(id).addEventListener('input',()=>F.err(id));$('ok').onchange=()=>F.err('ok');
+  /* No handle? Ask for it once, and only then offer the way around it */
+  const noig=on=>{$('noig').checked=on;$('ig').disabled=on;if(on){$('ig').value='';F.err('ig')}};$('noig').onchange=()=>{noig($('noig').checked);if(!$('noig').checked)$('ig').focus()};$('ig').addEventListener('input',()=>{if($('ig').value)$('noigf').hidden=true});
+  $('cc').onchange=()=>F.err('phone');
   $('form').onsubmit=async e=>{e.preventDefault();if($('website').value)return;const v=id=>$(id).value.trim(),ig=v('ig').replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/^@+/,'').replace(/[/?].*$/,''),ph=tel();
-    const bad=[['city',F.picked?'':'Pick your city from the list.'],['first',v('first')?'':'Add your first name.'],['last',v('last')?'':'Add your last name.'],['email',/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email'))?'':'That email doesn’t look right.'],['phone',ph?'':'Check the number and the country code.'],['ig',/^[A-Za-z0-9._]{1,30}$/.test(ig)?'':ig?'That handle doesn’t look right.':'Add your Instagram handle.'],['ok',$('ok').checked?'':'Tick this box to continue.']].filter(([i,t])=>F.err(i,t));
+    const bad=[['city',F.picked?'':'Pick your city from the list.'],['first',v('first')?'':'Add your first name.'],['last',v('last')?'':'Add your last name.'],['email',/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email'))?'':'That email doesn’t look right.'],['phone',ph?'':'Check the number and the country code.'],['ig',/^[A-Za-z0-9._]{1,30}$/.test(ig)?'':ig?'That handle doesn’t look right.':$('noig').checked?'':'Put in your Instagram handle.'],['ok',$('ok').checked?'':'Tick this box to continue.']].filter(([i,t])=>F.err(i,t));
+    if(!ig&&!$('noig').checked)$('noigf').hidden=false;
     if(bad.length){$(bad[0][0]).focus();return}
     const c=F.picked,go=$('form').querySelector('.go');if(go.disabled)return;go.disabled=true;go.textContent='Dropping your pin…';$('fail').hidden=true;
-    const r=await F.save({city:c.id,first:v('first'),last:v('last'),email:v('email'),phone:ph,ig,consent:true});go.disabled=false;go.textContent='Drop my pin';
+    const r=await F.save({city:c.id,first:v('first'),last:v('last'),email:v('email'),phone:ph,ig,noig:!ig,consent:true});go.disabled=false;go.textContent='Drop my pin';
     if(!r.ok){$('fail').hidden=false;return}
     F.counts[c.id]=r.n||(F.counts[c.id]||0)+1;F.mine=c.id;const n=F.counts[c.id];
-    $('cty').textContent=c.n;$('rank').replaceChildren('Thanks for putting ',F.el('b',c.n),' on my fan map.');$('fun').hidden=!r.k;if(r.k)F.quiz(r.k,c,{wait:true});$('panel').classList.add('thx');$('panel').scrollTop=0;$('form').hidden=true;$('done').hidden=false;$('done').focus({preventScroll:true});onDone(c,n)};
+    $('cty').textContent=c.n;$('rank').replaceChildren('Thanks for putting ',F.el('b',c.n),' on my fan map.');$('fun').hidden=!r.k;$('dm').hidden=!F.DM||!ig;$('panel').classList.add('thx');if(r.k)F.quiz(r.k,c,{wait:true,now:!ig});$('panel').scrollTop=0;$('form').hidden=true;$('done').hidden=false;$('done').focus({preventScroll:true});onDone(c,n)};
   /* One tap copies the message and opens the chat with CON in the Instagram app. Chat links only work on phones, so computers get his profile. */
   $('mail').hidden=!F.MAIL;if(F.DM){const a=$('dma');$('dm').hidden=false;a.href=matchMedia('(pointer:coarse)').matches?'https://ig.me/m/contheartist':'https://www.instagram.com/contheartist/';
     a.onclick=()=>{const t=F.el('textarea','Let me know when you’re in my city 🌍');t.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';t.readOnly=true;document.body.append(t);t.select();t.setSelectionRange(0,99);let ok=false;try{ok=document.execCommand('copy')}catch{}t.remove();
       $('dmn').textContent=(ok?'Copied. Paste it in the chat and hit send,':'Type that message in the chat and hit send,')+' then come back here.';away=1}}
-  $('again').onclick=()=>{$('form').reset();F.picked=null;$('done').hidden=true;$('panel').classList.remove('thx','qfirst');$('form').hidden=false;$('city').focus()};
+  $('again').onclick=()=>{$('form').reset();noig(false);$('noigf').hidden=true;F.picked=null;$('done').hidden=true;$('panel').classList.remove('thx','qfirst');$('form').hidden=false;$('city').focus()};
   $('copy').onclick=async()=>{const b=$('copy'),t=b.textContent;try{await navigator.clipboard.writeText(`I just put ${F.byId[F.mine].n} on the CON THE ARTIST map. Add your city: contheartist.com/map`);b.textContent='Copied'}catch{b.textContent='Couldn’t copy'}setTimeout(()=>b.textContent=t,1600)}};
 return F})();
