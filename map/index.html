@@ -239,13 +239,15 @@ const emb=document.documentElement.classList.contains('emb');if(emb){let h0=-1;c
 FM.toPanel=()=>{if(W>560)return;const t=$('panel');emb?parent.postMessage({type:'cta-scroll',y:t.getBoundingClientRect().top+scrollY-120},'*'):t.scrollIntoView({behavior:FM.calm?'auto':'smooth',block:'start'})};
 FM.form({onPick:c=>{goal=null;press(-1);fly(c,near(c));const n=FM.counts[c.id]||0;tell(c,n?`${c.n}: ${FM.fans(n)} so far`:`${c.n}: be the first`)},onDone:(c,n)=>{totals();press(-1);tell();if(W<=560){const t=$(FM.DM?'panel':'stage');emb?parent.postMessage({type:'cta-scroll',y:t.getBoundingClientRect().top+scrollY-120},'*'):t.scrollIntoView({behavior:FM.calm?'auto':'smooth',block:FM.DM?'start':'end'})}fly(c,near(c));
 pop(c)}});
+/* Question links open the questions right away, before the map has loaded */
+{const p=(new URLSearchParams(location.search).get('city')||'').split('|'),k=p[3]||'',ok=/^[\w-]{32}$/.test(k);if(ok)FM.quizLink(k,{n:p[0],cc:p[2]});else if(p[0]==='questions')FM.quizAsk();if(ok||p[0]==='questions')setTimeout(()=>{if(innerWidth<=560)FM.toPanel()},500)}
 /* The drop-and-bounce for one fan's city */
 function pop(c){
   const end=()=>tell(c,`That’s you in ${c.n}`);if(FM.calm)return end();drop=H;setTimeout(()=>{const t0=performance.now();(function f(t){const p=Math.max(0,Math.min(1,(t-t0)/700));drop=H*(1-d3.easeBounceOut(p));ring=Math.max(0,Math.min(1,(t-t0-300)/900));draw();if(t-t0<1250)requestAnimationFrame(f);else{drop=ring=0;draw()}})(t0);end()},950)}
 /* The thank-you email links here with ?city=…, so the map opens right on that fan's dot */
 /* …and ?city=…|code is its questionnaire link. The code rides on the city because that is what the page on contheartist.com passes along */
-function toCity(){const p=(new URLSearchParams(location.search).get('city')||'').split('|'),code=p[3]||'',c=FM.byId[p.slice(0,3).join('|')],quiz=/^[\w-]{32}$/.test(code),asks=p[0]==='questions';if(FM.mine)return;if(quiz)FM.quizLink(code,c);if(asks)FM.quizAsk();if(asks&&W<=560)setTimeout(()=>FM.toPanel(),400);if(!c)return;goal=c;press(-1);fly(c,near(c));
-  if(W<=560&&quiz)setTimeout(()=>{const t=$('panel');emb?parent.postMessage({type:'cta-scroll',y:t.getBoundingClientRect().top+scrollY-120},'*'):t.scrollIntoView()},400);else if(W<=560)setTimeout(()=>{const y=$('map').getBoundingClientRect().top+scrollY;emb?parent.postMessage({type:'cta-scroll',y:y-100},'*'):scrollTo({top:y-12,behavior:FM.calm?'auto':'smooth'})},400);return quiz?null:c}
+function toCity(){const p=(new URLSearchParams(location.search).get('city')||'').split('|'),code=p[3]||'',c=FM.byId[p.slice(0,3).join('|')],quiz=/^[\w-]{32}$/.test(code);if(FM.mine||!c)return;goal=c;press(-1);fly(c,near(c));
+  if(W<=560&&!quiz)setTimeout(()=>{const y=$('map').getBoundingClientRect().top+scrollY;emb?parent.postMessage({type:'cta-scroll',y:y-100},'*'):scrollTo({top:y-12,behavior:FM.calm?'auto':'smooth'})},400);return quiz?null:c}
 /* Fans choose the look; their browser remembers it */
 const use=i=>{look=LOOKS[i];document.documentElement.style.setProperty('--sea',look.bg);[...$('looks').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));redo()};
 $('looks').append(...LOOKS.map((o,i)=>{const b=FM.el('button',o.name);b.type='button';b.onclick=()=>{use(i);try{localStorage.setItem('map-look',o.name)}catch{}};return b}));
