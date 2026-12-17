@@ -52,6 +52,7 @@ input.x:focus{outline:3px solid var(--ink);outline-offset:1px}input.x::placehold
 <div class="pick" id="pick" hidden><label class="t" for="city" id="cl">Your city</label><input class="x" id="city" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="list" aria-autocomplete="list" placeholder="Start typing…"><ul class="list" id="list" role="listbox" aria-label="Cities" hidden></ul></div><p class="err" id="ce" role="alert" hidden></p></fieldset>
 <fieldset id="nf"><legend>Want to update your name?</legend><p class="hint" id="nh"></p><div class="two"><div><label class="t" for="first">First name</label><input class="x" id="first" autocomplete="given-name" maxlength="40"></div><div><label class="t" for="last">Last name</label><input class="x" id="last" autocomplete="family-name" maxlength="40"></div></div><p class="err" id="ne" role="alert" hidden></p></fieldset>
 <fieldset id="pf"><legend>What's the right phone number?</legend><label class="t" for="phone">Mobile number, with your country code</label><input class="x" id="phone" type="tel" autocomplete="tel" placeholder="+1 416 555 0123" maxlength="24"><p class="err" id="pe" role="alert" hidden></p></fieldset>
+<fieldset id="ef"><legend>What’s the right email?</legend><p class="hint">The one you signed up with doesn’t seem to work.</p><label class="t" for="email">Email</label><input class="x" id="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" placeholder="you@email.com" maxlength="120"><p class="err" id="ee" role="alert" hidden></p></fieldset>
 <p class="err" id="fe" role="alert" hidden></p><button class="go" id="go">Save my answers</button></form>
 <a class="lk" id="map" href="https://www.contheartist.com/map" target="_top" hidden>See the fan map</a>
 <p class="love" id="love" hidden>Much love,<b>CON THE ARTIST</b></p>
@@ -89,15 +90,15 @@ async function start(){
   if(!j){say('That didn’t load','Check your connection and open the link from the email again.');return}
   if(!j.ok)return gone();fan=j;$('test').hidden=!j.test;
   const [n,r,c]=j.city.split('|');say('Quick check','Thanks for helping me get your details right.');const k=Object.values(j.ask).filter(Boolean).length;$('fh').textContent=(k===1?'1 question':k+' questions')+' so I have your info right';
-  $('cf').hidden=!j.ask.city;$('nf').hidden=!j.ask.name;$('pf').hidden=!j.ask.phone;
+  $('cf').hidden=!j.ask.city;$('nf').hidden=!j.ask.name;$('pf').hidden=!j.ask.phone;$('ef').hidden=!j.ask.email;
   if(j.ask.city){const O=[...(n?[['keep','Keep '+n+(c&&cname(c)!==n?', '+(r||cname(c)):'')]]:[]),...j.ask.city.filter(x=>x!==c).map(x=>[x,cname(x)]),['else','Somewhere else']];
     $('ops').replaceChildren(...O.map(([v,t])=>{const l=el('label',null,'op'),i=el('input');i.type='radio';i.name='where';i.value=v;i.onchange=()=>{choose(v);if(v!=='keep')ci.focus({preventScroll:true})};l.append(i,el('span',t));return l}));
     const w=O.find(o=>o[0]===want);if(w){document.querySelector(`input[name=where][value="${want}"]`).checked=true;choose(want)}}
   const nm=[j.first,j.last].filter(Boolean).join(' ');$('nh').textContent=nm?`Your name is listed as “${nm}”. Leave this empty to keep it.`:'I don’t have a name for you yet.';$('f').hidden=false;
   if(want==='name'&&j.ask.name){$('first').focus({preventScroll:true});if(emb&&innerWidth<=560)setTimeout(()=>parent.postMessage({type:'cta-scroll',y:$('nf').getBoundingClientRect().top+scrollY-140},'*'),400)}}
-$('f').onsubmit=async e=>{e.preventDefault();const first=$('first').value.trim(),last=$('last').value.trim(),ph=$('phone').value.replace(/[^\d+]/g,'');
-  const bad=[err('ce',!fan.ask.city||mode==='keep'||picked?'':mode?'Pick your city from the list.':fan.ask.name&&first||fan.ask.phone&&ph?'':'Pick one of these.'),err('ne',last&&!first?'Add your first name too.':''),err('pe',ph&&!/^\+\d{8,15}$/.test(ph)?'Start with + and your country code, like +1 416 555 0123.':fan.ask.phone&&!ph&&!mode&&!first?'Add your number.':'')];if(bad.some(Boolean))return;
-  const go=$('go');go.disabled=true;go.textContent='Saving…';err('fe');let j;try{j=await post({fix:id,city:mode==='keep'?fan.city:picked?picked.id:'',first,last,phone:ph})}catch{}
+$('f').onsubmit=async e=>{e.preventDefault();const first=$('first').value.trim(),last=$('last').value.trim(),ph=$('phone').value.replace(/[^\d+]/g,''),em=$('email').value.trim().toLowerCase(),any=first||ph||em;
+  const bad=[err('ce',!fan.ask.city||mode==='keep'||picked?'':mode?'Pick your city from the list.':any?'':'Pick one of these.'),err('ne',last&&!first?'Add your first name too.':''),err('pe',ph&&!/^\+\d{8,15}$/.test(ph)?'Start with + and your country code, like +1 416 555 0123.':fan.ask.phone&&!any&&!mode?'Add your number.':''),err('ee',em&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)?'That email doesn’t look right.':fan.ask.email&&!any&&!mode?'Add your email.':'')];if(!fan.ask.city&&!fan.ask.phone&&!fan.ask.email&&!first)bad.push(err('ne','Add your first name.'));if(bad.some(Boolean))return;
+  const go=$('go');go.disabled=true;go.textContent='Saving…';err('fe');let j;try{j=await post({fix:id,city:mode==='keep'?fan.city:picked?picked.id:'',first,last,phone:ph,email:em})}catch{}
   go.disabled=false;go.textContent='Save my answers';if(!j?.ok)return err('fe','That didn’t save. Check your connection and try again.');
   const c=mode==='keep'?fan.city.split('|')[0]:picked?.n;over('Thank you! 😊',(first?`Nice to meet you, ${first}. `:'')+(c?`Your pin is in ${c}, so you’ll hear from me when I’m playing near you.`:'Your details are up to date.'))};
 start();
