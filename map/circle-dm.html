@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join THE INNER CIRCLE | CON THE ARTIST</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#12202c;--red:#e0261d}
+*{box-sizing:border-box}
+html{background:#5fb8ea}
+body{margin:0;padding:20px 12px 28px;color:var(--ink);font:500 16px/1.45 "Plus Jakarta Sans",Avenir,"Helvetica Neue",Helvetica,Arial,sans-serif}
+main{max-width:520px;margin:0 auto;border-radius:26px;background:#fff;overflow:clip}
+.who{margin:0;padding:16px 20px 14px;text-align:center;font-size:14px;font-weight:800;letter-spacing:.04em;white-space:nowrap}
+.strip{display:flex;height:10px}.strip i{flex:1;background:#a5e07c}.strip i:nth-child(2){background:#ffb6d5}.strip i:nth-child(3){background:#ffe066}.strip i:nth-child(4){background:#c9b0fa}.strip i:nth-child(5){background:#ffc67d}.strip i:nth-child(6){background:#5cb6ea}
+.in{padding:24px 22px 26px}
+h1{margin:0 0 6px;font-size:32px;line-height:1.1;letter-spacing:-.03em;font-weight:800;text-wrap:balance}h1:focus{outline:none}
+p{margin:0}
+.test{margin:0 0 16px;padding:10px 14px;border-radius:14px;background:#ffe066;font-size:14.5px;font-weight:700}
+#f{margin:18px -8px 0;padding:18px 16px;border-radius:20px;background:#fff0ad}
+#f h2{margin:0 0 2px;font-size:19px;line-height:1.25;letter-spacing:-.02em;font-weight:800}#f .opt{margin:0;font-size:15px}
+fieldset{margin:18px 0 0;padding:0;border:0;min-width:0}
+legend{padding:0;margin:0 0 8px;font-size:17px;line-height:1.3;font-weight:800}
+#ops{display:flex;flex-wrap:wrap;gap:8px}
+.op{position:relative;display:inline-flex;align-items:center;min-height:46px;padding:6px 17px;border:1.5px solid rgba(18,32,44,.22);border-radius:999px;background:#fff;font-size:15px;font-weight:700;line-height:1.2;cursor:pointer}
+@media(hover:hover){.op:hover{border-color:var(--ink)}}.op:has(:checked){border-color:var(--ink);background:var(--ink);color:#fff}.op:has(:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
+.op input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+label.t{display:block;margin:0 0 5px;font-size:14.5px;font-weight:700}
+input.x{display:block;width:100%;height:50px;padding:0 14px;border:1.5px solid rgba(18,32,44,.3);border-radius:14px;background:#fff;color:inherit;font:inherit}
+input.x:focus{outline:3px solid var(--ink);outline-offset:1px}input.x::placeholder{color:#5b6b78}
+.pick{position:relative;margin:12px 0 0}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hint{margin:0 0 10px;font-size:14.5px}
+.list{list-style:none;margin:6px 0 0;padding:6px;border:1.5px solid rgba(18,32,44,.22);border-radius:16px;background:#fff}.list li{min-height:44px;padding:10px 12px;border-radius:11px;cursor:pointer}.list li[aria-selected=true],.list li:hover{background:#e6f1fa}.list small{color:#4d5f6d;font-size:14px}
+.err{margin:6px 0 0;color:#a3110a;font-size:14.5px;font-weight:700}
+.go,.lk{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin:20px 0 0;border:0;border-radius:999px;background:var(--red);color:#fff;font:800 17px "Plus Jakarta Sans",Avenir,Arial,sans-serif;text-decoration:none;cursor:pointer}
+.go{background:var(--ink)}.go:disabled{opacity:.6}.go:focus-visible,.lk:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.ok{display:flex;gap:11px;align-items:flex-start;font-size:14.5px;line-height:1.45;cursor:pointer}.ok input{flex:none;width:26px;height:26px;margin:0;accent-color:var(--red)}.ok small{display:block;margin:4px 0 2px;font-size:13.5px;color:#3d4f5d}.nw{white-space:nowrap}.vm{display:inline-block;min-height:32px;margin:0 12px 0 0;padding:6px 0;border:0;background:none;color:var(--ink);font:700 14.5px "Plus Jakarta Sans",Avenir,Arial,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}#okmore{display:block;margin-top:4px}
+.love{margin:26px 0 0}.love b{display:block;margin-top:2px;font-size:24px;line-height:1.2;letter-spacing:-.02em;font-weight:800;white-space:nowrap}
+.hero{display:block;width:100%;height:auto;aspect-ratio:960/380;object-fit:cover}
+.get{list-style:none;margin:16px 0 0;padding:0}.get li{display:flex;gap:12px;padding:9px 0;font-size:16px;line-height:1.4}.get span{flex:none}
+#f{margin-top:16px}#f .two{margin-top:14px}.one{margin-top:12px}.love{margin-top:24px}
+/* The 5 questions: same look as on the map page */
+#fun{margin:0 0 12px;padding:16px;border-radius:20px;background:#fff0ad}.fh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}#fun h3{margin:0 0 4px;font-size:19px;letter-spacing:-.02em;font-weight:800}#funn{flex:none;font-size:13px;font-weight:700;white-space:nowrap}#fun p{margin:0 0 12px;font-size:15px;line-height:1.45}#funq:focus{outline:none}#fun .qq{display:block;margin:0 0 8px;font-size:16px;line-height:1.3;font-weight:800}
+#fun .ch{display:flex;flex-wrap:wrap;gap:6px;max-height:347px;overflow-y:auto}.fh[hidden]{display:none}#fun .ft{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px}#fun .ch button{min-height:40px;padding:5px 11px;border:1.5px solid rgba(18,32,44,.22);border-radius:999px;background:#fff;font-size:13px;font-weight:700;line-height:1.15}@media(hover:hover){#fun .ch button:hover{border-color:var(--ink)}}#fun .ch button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}#fun .nw{white-space:nowrap}#fun .gigs{display:grid;gap:6px;max-height:338px;overflow-y:auto;margin:0 -6px 0 0;padding-right:6px}#fun .gigs button{display:flex;gap:11px;align-items:center;min-height:54px;padding:8px 12px;border:1.5px solid rgba(18,32,44,.22);border-radius:14px;background:#fff;text-align:left}#fun .gigs span{min-width:0}#fun .gigs b,#fun .gigs small{display:block;font-size:14px;line-height:1.3}#fun .gigs small{font-size:13px;font-weight:500}#fun .gigs i{flex:none;width:20px;height:20px;border:2px solid rgba(18,32,44,.45);border-radius:6px}#fun .gigs button[aria-pressed=true]{border-color:var(--ink);background:#ffe066}#fun .gigs button[aria-pressed=true] i{border-color:var(--ink);background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3.2L13 5' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3C/svg%3E") center/16px no-repeat}#fun .hint{margin:10px 0;font-size:14px;font-weight:600}#fun #funq{margin-top:12px}#fun .lk{display:block;width:auto;margin:0;padding:8px 0 4px;text-align:left;border:0;background:none;font:inherit;font-weight:800;text-decoration:underline;text-underline-offset:3px}#fun textarea{display:block;width:100%;margin:0 0 9px;padding:12px 14px;border:1.5px solid rgba(18,32,44,.22);border-radius:14px;background:#fff;font:inherit;font-size:16px;line-height:1.4;resize:vertical}#fun .snd:disabled{opacity:.4}#fun .row{display:flex;gap:8px;margin-top:9px}#fun input{flex:1;height:48px;background:#fff}#fun .snd{flex:none;height:48px;padding:0 18px;border:0;border-radius:14px;background:var(--ink);color:#fff;font-weight:700}#fun .skip{display:block;min-height:40px;margin:6px 0 -8px;padding:0 4px 0 0;border:0;background:none;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#fun{margin:20px -8px 0;padding:18px 16px}#fun h3{line-height:1.25}#fun .lab{display:block;margin:0 0 6px;font-size:14px;font-weight:700}#fun button{color:inherit;font-family:inherit;cursor:pointer}#fun .snd,#fun .ch button[aria-pressed=true]{color:#fff}#fun .snd{font-size:16px}#fun .lk{min-height:0}#fun input{min-width:0;padding:0 14px;border:1.5px solid rgba(18,32,44,.22);border-radius:14px;font:inherit}#fun button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+/* Hero: Con in the middle of the circle, rings in the map's colours */
+.rings{position:relative;height:218px;overflow:hidden;background:#5cb6ea}.rings i,.rings img{position:absolute;left:50%;top:50%;border-radius:50%;transform:translate(-50%,-50%)}
+.rings i{width:var(--d);height:var(--d);background:var(--c);animation:rip 5s ease-in-out infinite;animation-delay:var(--w)}@keyframes rip{0%,60%,100%{transform:translate(-50%,-50%)}25%{transform:translate(-50%,-50%) scale(1.045)}}
+.rings img{width:136px;height:136px;border:5px solid #fff}@media(prefers-reduced-motion:reduce){.rings i{animation:none}}
+h1{font-size:29px}.big{display:block;white-space:nowrap;font-size:clamp(23px,7.5vw,38px);margin:0 0 10px}.lead{font-size:17px;text-wrap:pretty}.get b{display:block;font-weight:800}
+.st{display:flex;gap:6px;margin:0 0 12px}.st i{flex:1;height:7px;border-radius:9px;background:rgba(18,32,44,.14)}.st i.on{background:var(--red)}
+#f{padding-bottom:18px}.box{margin:20px -8px 0;padding:18px 16px;border-radius:20px;background:#fff0ad}.box #f,.box #fun{margin:0;padding:0;background:none;border-radius:0}.box h2,.box #fun h3{margin:0 0 2px;font-size:20px;line-height:1.25;letter-spacing:-.02em;font-weight:800}.box .opt{font-size:15px}
+.one{position:relative}.ph{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px}select.x{width:100%;height:50px;padding:0 6px 0 10px;border:1.5px solid rgba(18,32,44,.3);border-radius:14px;background:#fff;color:inherit;font:inherit}
+.cl{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 5px}.cl label.t{margin:0}#loc{display:inline-flex;gap:6px;align-items:center;min-height:36px;padding:0 12px;border:1.5px solid rgba(18,32,44,.3);border-radius:999px;background:#fff;color:inherit;font:700 13.5px "Plus Jakarta Sans",Avenir,Arial,sans-serif;cursor:pointer}#loc:focus-visible,.bk:focus-visible{outline:3px solid var(--ink);outline-offset:2px}#locm{margin:6px 0 0;font-size:14.5px}
+.priv{margin:12px 4px 0;font-size:14.5px;color:#3d4f5d;text-wrap:pretty}.priv b{color:#a3110a}
+body{position:relative}.conf{position:absolute;inset:0;height:min(100%,1000px);overflow:hidden;pointer-events:none;z-index:5}.conf i{position:absolute;top:-24px;animation:fall 3s cubic-bezier(.3,.2,.6,1) both}@keyframes fall{to{transform:translate(var(--x),1040px) rotate(var(--r))}}
+.yay,.yin{display:block;text-align:center}.yay{padding:16px 8px 14px;border-radius:20px;background:#ffe066;font-size:clamp(25px,8vw,40px);white-space:nowrap}.yin{margin:16px 0 12px;font-size:clamp(17px,5.5vw,29px);white-space:nowrap}.won .yay{animation:pop .6s cubic-bezier(.2,1.6,.4,1) both}@keyframes pop{from{transform:scale(.6);opacity:0}}@media(prefers-reduced-motion:reduce){.won .yay{animation:none}}
+.nig{margin-top:10px}
+.bk{display:block;min-height:44px;margin:6px 0 -8px;padding:0;border:0;background:none;color:inherit;font:700 14.5px "Plus Jakarta Sans",Avenir,Arial,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#fun .ch{max-height:none}#s3 .ok{margin-top:14px}
+[hidden]{display:none!important}
+
+.word{margin:18px 0 0;padding:18px 10px;border-radius:20px;background:#fff0ad;text-align:center;font-size:clamp(26px,8.4vw,38px);line-height:1.1;font-weight:800;letter-spacing:-.03em;white-space:nowrap;-webkit-user-select:all;user-select:all}
+.lk.copy{margin-top:14px}.fb{display:block;width:fit-content;margin:16px auto 0;padding:8px 4px;color:inherit;font-size:15px;font-weight:700;text-underline-offset:3px}.fb:focus-visible{outline:3px solid var(--ink);outline-offset:2px}.done{margin:12px 4px 0;font-size:15.5px;font-weight:700;text-align:center}
+</style>
+</head>
+<body>
+<main>
+<p class="who">CON THE ARTIST</p>
+<div class="rings" aria-hidden="true"><i style="--d:520px;--c:#a5e07c;--w:.6s"></i><i style="--d:410px;--c:#ffb6d5;--w:.48s"></i><i style="--d:336px;--c:#ffe066;--w:.36s"></i><i style="--d:264px;--c:#c9b0fa;--w:.24s"></i><i style="--d:196px;--c:#ffc67d;--w:.12s"></i><img src="con-photo.png" width="360" height="360" alt=""></div>
+<div class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="in">
+<h1>Tap to join <span class="big">THE INNER CIRCLE 🤫</span></h1>
+<p class="lead">Copy this and paste it into my DMs. I’ll send you the link to get in.</p>
+<p class="word" id="w">INNER CIRCLE</p>
+<a class="lk copy" id="go" target="_blank" rel="noopener" href="https://www.instagram.com/contheartist/">Copy and open my DMs</a>
+<p class="done" id="d" role="status">One tap copies it and opens Instagram. Then just paste and send.</p>
+<a class="fb" id="fb" target="_blank" rel="noopener" href="https://m.me/104816202204677?text=INNER%20CIRCLE">On Facebook? Message me there</a>
+</div></main>
+<script>
+/* contheartist.com/innercircle: for links in Con's channel and stories. One tap copies INNER CIRCLE and opens the chat, where the auto DM answers it. Instagram doesn't let a link fill in the message by itself, so they paste it */
+const $=i=>document.getElementById(i);
+/* The page sits in a frame on contheartist.com, which has to be told how tall it is on phones */
+const emb=/[?&]embed=1\b/.test(location.search),to=y=>emb&&innerWidth<=560?parent.postMessage({type:'cta-scroll',y},'*'):scrollTo(0,y);
+if(emb){let h0=-1;const tell=()=>{const h=innerWidth<=560?Math.ceil(document.body.getBoundingClientRect().height):0;if(h!==h0){h0=h;parent.postMessage({type:'cta-height',h},'*')}};new ResizeObserver(tell).observe(document.body);addEventListener('resize',tell);setInterval(tell,1500)}
+
+const copy=m=>{const t=document.createElement('textarea');t.value=m;t.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';t.readOnly=true;document.body.append(t);t.select();t.setSelectionRange(0,999);let ok=false;try{ok=document.execCommand('copy')}catch{}t.remove();return ok},phone=matchMedia('(pointer:coarse)').matches;
+/* Straight into the Instagram app, never a browser login. Android gets told which app to open; on iPhone the ig.me link belongs to the app, so a tap goes there. _top, because the app can't be opened from inside the page's frame */
+if(phone){const a=$('go'),an=/Android/i.test(navigator.userAgent);a.target='_top';a.href=an?'intent://ig.me/m/contheartist#Intent;scheme=https;package=com.instagram.android;S.browser_fallback_url='+encodeURIComponent('https://ig.me/m/contheartist')+';end':'https://ig.me/m/contheartist'}else $('go').textContent='Copy and open my Instagram';
+for(const b of ['go','fb'])$(b).addEventListener('click',()=>{const ok=copy('INNER CIRCLE');$('d').textContent=ok?'Copied ✓ Now paste it in our chat and send.':'Type INNER CIRCLE in our chat and send.'});
+</script>
+</body>
+</html>
