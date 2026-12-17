@@ -20,11 +20,16 @@ F.API='https://script.google.com/macros/s/AKfycbyIPJBA17-QCovlYblhs5y7oxsTZjaQ29
 F.live=async()=>{if(F.API==='demo')return;const j=await fetch(F.API).then(r=>r.json());if(j.ok&&!F.mine&&Object.keys(j.counts).length){F.counts=j.counts;return true}};
 F.DM=true;   // the Instagram step on the thank-you screen: turn on only once the auto-reply and the song are ready
 F.MAIL=true;   // the 'email's been sent' line: turn on only once every fan gets the thank-you email
+/* Which sign-up page this is. A new page (album, free song…) loads the form with ?from=Album page, and that name follows the fan into the sheet and Green Room */
+F.from=new URLSearchParams(location.search).get('from')||'Fan map';
 F.save=async fan=>{if(F.API==='demo')return{ok:true,k:'demo'};try{const j=await fetch(F.API,{method:'POST',keepalive:true,body:JSON.stringify(fan)}).then(r=>r.json());return j}catch{return{ok:false}}};
 
 F.err=(id,t)=>{const f=$(id).closest('.f');f.querySelector('.err')?.remove();f.classList.toggle('bad',!!t);$(id).setAttribute('aria-invalid',!!t);
   if(t){const p=F.el('p',t,'err');p.id=id+'-err';f.append(p);$(id).setAttribute('aria-describedby',p.id)}else $(id).removeAttribute('aria-describedby');return !!t};
 F.pick=c=>{F.picked=c;$('city').value=c.n+', '+F.where(c);F.err('city');const cc=$('cc');if(!$('phone').value&&[...cc.options].some(o=>o.value===c.cc))cc.value=c.cc};
+/* Copies a message and gives the link that opens the chat with CON. Chat links only work on phones, so computers get his profile */
+F.copy=m=>{const t=F.el('textarea',m);t.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';t.readOnly=true;document.body.append(t);t.select();t.setSelectionRange(0,999);let ok=false;try{ok=document.execCommand('copy')}catch{}t.remove();return ok};
+F.dmLink=()=>matchMedia('(pointer:coarse)').matches?'https://ig.me/m/contheartist':'https://www.instagram.com/contheartist/';
 /* The optional questions after sign-up. One at a time; every answer saves the moment it is given. */
 F.QS=[{id:'song',q:'What’s your favourite song of mine?',pick:["SOMETHING BEAUTIFUL","SORRWHY?","DELETE YOU.","WHERE’S YOUR GIRLFRIEND","READ YOUR MIND","SO COLD","THIS IS THE SOUND","DIRTY LAUNDRY","DOG CATCHER","ONLY YOU","HAND ME DOWN","CRAZY","THE LAST SONG","SPIDER SONG","REST OF YOUR LIFE","PEACH","TEACH YOU HOW TO LOVE","BORROWED TIME","BAD GUY","BEST DAYS","ALL MY FRIENDS","ALL IN","LIFE OF THE PARTY","MONEY (on my mind)","ORDINARY (with Kaiya Gamble)"]},
  {id:'live',q:'Have you seen me live?',pick:['Yes','Not yet']},
@@ -51,31 +56,32 @@ F.GIGS={'Toronto':[['2026-12-11','The Danforth Music Hall',JF],['2026-10-20','Th
  'Timmins':[['2025-05-10','McIntyre Arena','opening for Preston Pablo']]};
 const day=d=>new Date(d+'T12:00').toLocaleDateString('en-CA',{month:'short',day:'numeric',year:'numeric'}).replace('.','');
 /* o.wait: start as one button under the Instagram step. Tapping it, or coming back from Instagram, brings the questions up on their own. Finishing or skipping goes back to the thank-you screen */
-F.quiz=(key,home,o={})=>{const fh=$('fun').querySelector('.fh'),box=$('funq'),form=$('fun'),B=(t,k,f)=>{const b=F.el('button',t,k);b.type='button';if(f)b.onclick=f;return b};let n=0,given=0,left=[],line=Promise.resolve();
-  const send=(q,answer)=>{given++;const job={ask:key,q,answer};line=line.then(async()=>{let r=await F.save(job);if(!r.ok)r=await F.save(job);if(!r.ok)left.push(job)})};
+F.quiz=(key,home,o={})=>{const fh=$('fun').querySelector('.fh'),box=$('funq'),form=$('fun'),B=(t,k,f)=>{const b=F.el('button',t,k);b.type='button';if(f)b.onclick=f;return b};let n=0,given=0,left=[],line=Promise.resolve();const ans={},got=new Map(),sid=crypto.randomUUID?.()||String(Math.random()).slice(2)+Date.now();
+  const send=(q,answer)=>{given++;if(ans[q]===answer)return;ans[q]=answer;const job={ask:key,q,answer,sid};line=line.then(async()=>{let r=await F.save(job);if(!r.ok)r=await F.save(job);if(!r.ok)left.push(job)})};
   const end=async()=>{$('funn').textContent='';$('funp').hidden=true;if(o.wait){$('panel').classList.remove('qfirst');$('thx2').textContent='You’re on the map!';$('panel').scrollTop=0;F.toPanel?.();if(!given)return rest()}fh.hidden=true;const p=F.el('p',given?'Saving…':'No worries. Thanks for being here!');p.setAttribute('role','status');p.style.margin='0';p.style.fontWeight='600';box.replaceChildren(p);if(!given)return;await line;
-    if(left.length){p.textContent='Some of that didn’t save.';box.append(B('Try again','skip',()=>{const l=left;left=[];given=0;l.forEach(j=>send(j.q,j.answer));end()}))}else p.textContent='Got it. Thank you for sharing that with me!'};
+    if(left.length){p.textContent='Some of that didn’t save.';box.append(B('Try again','skip',()=>{const l=left;left=[];given=0;l.forEach(j=>{delete ans[j.q];send(j.q,j.answer)});end()}))}else{p.textContent='Got it. Thank you for sharing that with me!';try{localStorage.setItem('cta-answered','1')}catch{}if(o.now){const a=F.el('a','Listen to hand me down','snd song');a.href='https://www.contheartist.com/thankyou-map';a.target='_blank';a.rel='noopener';box.append(F.el('p','As a thank you, here’s the unreleased acoustic version of hand me down.','hint'),a)}box.append(B('Change my answers','skip',()=>{n=0;if(o.wait)up();else{ask(true);box.focus({preventScroll:true})}}))}};
   const show=(...x)=>{box.replaceChildren(...x);box.focus({preventScroll:true});const y=form.getBoundingClientRect().top;if(y<0)form.scrollIntoView({block:'start'})};
+  const foot=(...x)=>{const f=F.el('div',null,'ft');f.append(...x.filter(Boolean));return f};
   const next=()=>{n++;n<F.QS.length?ask(true):end();box.focus({preventScroll:true})};
   const chips=(a,f)=>{const c=F.el('div',null,'ch');c.append(...a.map(v=>B(v,'',()=>f(v))));return c};
   /* Seen me live? Yes > city > the shows there, tick as many as you like, in as many cities as you like */
-  const seen=()=>{const got=new Map(),C=Object.keys(F.GIGS),mine=home&&C.find(c=>c.split(',')[0]===home.n&&(c==='London, UK'?home.cc==='GB':['CA','GB','IE'].includes(home.cc)));if(mine){C.splice(C.indexOf(mine),1);C.unshift(mine)}
+  const seen=()=>{const C=Object.keys(F.GIGS),mine=home&&C.find(c=>c.split(',')[0]===home.n&&(c==='London, UK'?home.cc==='GB':['CA','GB','IE'].includes(home.cc)));if(mine){C.splice(C.indexOf(mine),1);C.unshift(mine)}
     const done=()=>{send('live','Yes: '+[...got.values()].join('; '));next()},out=()=>{send('live',got.size?'Yes: '+[...got.values()].join('; '):'Yes');next()};
     const go=(h)=>{const b=B('','snd',done),r=()=>{b.textContent=got.size>1?`Next (${got.size} shows)`:'Next';b.disabled=!got.size};r();b.r=r;return b};
     const where=()=>{const c=chips([...C,'Somewhere else'],v=>v==='Somewhere else'?other(''):shows(v)),b=go();[...c.children].forEach(x=>{if([...got.keys()].some(k=>k.startsWith(x.textContent+'#')))x.setAttribute('aria-pressed',true)});
-      show(F.el('b',got.size?'Where else?':'Where?','qq'),c,...(got.size?[F.el('p',`${got.size} ${got.size>1?'shows':'show'} picked`,'hint'),b]:[]),B('Skip','skip',out));box.setAttribute('aria-label','Where did you see me live?')};
+      show(F.el('b',got.size?'Where else?':'Where?','qq'),c,...(got.size?[F.el('p',`${got.size} ${got.size>1?'shows':'show'} picked`,'hint'),b]:[]),foot(B('Back','skip',()=>ask(true)),B('Skip','skip',out)));box.setAttribute('aria-label','Where did you see me live?')};
     const shows=city=>{const l=F.el('div',null,'gigs'),b=go(),row=(id,top,sub,text)=>{const x=B('','',()=>{got.has(id)?got.delete(id):got.set(id,text);x.setAttribute('aria-pressed',got.has(id));b.r()});x.append(F.el('i'),F.el('span'));x.lastChild.append(F.el('b',top),F.el('small',sub));x.setAttribute('aria-pressed',got.has(id));return x};
       l.append(...F.GIGS[city].map(([d,v,w])=>row(city+'#'+d,day(d),[v,w].filter(Boolean).join(', '),`${city}, ${day(d)}, ${v}`)),row(city+'#x','A different show','I don’t see mine here',`${city}, a different show`));
       const more=F.el('p','Been to more than 1 show? Select more. ','hint');more.append(B('Pick another city','lk',where));
       show(F.el('b','Which show in '+city+'?','qq'),l,more,b,B('Back','skip',where));l.scrollTop=0};
     const other=()=>{const i=F.el('input'),r=F.el('div',null,'row'),s=F.el('button','Add','snd');i.maxLength=100;i.autocomplete='off';i.placeholder='City or venue';i.setAttribute('aria-label','Which city or venue?');form.onsubmit=e=>{e.preventDefault();const v=i.value.trim();if(!v)return i.focus();got.set('Somewhere else#'+v,v);where()};r.append(i,s);show(F.el('b','Which city or venue?','qq'),r,B('Back','skip',where));i.focus({preventScroll:true})};
     where()};
-  const ask=moved=>{const Q=F.QS[n];fh.hidden=false;$('funp').hidden=!!moved;$('funn').textContent=`${n+1} of ${F.QS.length}`;box.setAttribute('aria-label',Q.q);form.onsubmit=e=>e.preventDefault();const out=[F.el('b',Q.q,'qq')];
-    if(Q.pick)out.push(chips(Q.pick,v=>{if(Q.id==='live'&&v==='Yes')return seen();send(Q.id,v);next()}));
-    else{const i=F.el('textarea'),s=F.el('button','Send','snd');i.maxLength=800;i.rows=4;i.placeholder=Q.ph;i.setAttribute('aria-label',Q.q);form.onsubmit=e=>{e.preventDefault();const v=i.value.trim();if(!v)return i.focus();send(Q.id,v);next()};out.push(i,s)}
-    const foot=F.el('div',null,'ft');foot.append(B(n<F.QS.length-1?'Skip this one':'No thanks','skip',next));if(o.wait&&n<F.QS.length-1)foot.append(B('Skip them all','skip',end));out.push(foot);box.replaceChildren(...out)};
-  const rest=()=>{$('funn').textContent='';$('funp').hidden=true;fh.hidden=false;box.replaceChildren(B('Answer 4 quick questions','snd',()=>up()))};
-  const up=back=>{n=0;$('thx2').textContent=back?'Welcome back!':'You’re on the map!';$('panel').classList.remove('qfirst');void form.offsetWidth;$('panel').classList.add('qfirst');ask();$('panel').scrollTop=0;F.toPanel?.()};
+  const ask=moved=>{const Q=F.QS[n];fh.hidden=false;$('funp').hidden=!!moved&&!o.now;$('funn').textContent=`${n+1} of ${F.QS.length}`;box.setAttribute('aria-label',Q.q);form.onsubmit=e=>e.preventDefault();const out=[F.el('b',Q.q,'qq')];
+    if(Q.pick){const was=ans[Q.id]||'',c=chips(Q.pick,v=>{if(Q.id==='live'){if(v==='Yes')return seen();got.clear()}send(Q.id,v);next()});[...c.children].forEach(x=>{if(x.textContent===was||Q.id==='live'&&x.textContent==='Yes'&&was.startsWith('Yes'))x.setAttribute('aria-pressed',true)});out.push(c)}
+    else{const i=F.el('textarea'),s=F.el('button','','snd'),r=()=>{s.textContent=i.value.trim()?'Send':'Skip and send'};i.value=ans[Q.id]||'';r();i.oninput=r;i.maxLength=800;i.rows=4;i.placeholder=Q.ph;i.setAttribute('aria-label',Q.q);form.onsubmit=e=>{e.preventDefault();const v=i.value.trim();if(v)send(Q.id,v);next()};out.push(i,s)}
+    const last=n===F.QS.length-1;out.push(foot(n&&B('Back','skip',()=>{n--;ask(true);box.focus({preventScroll:true})}),!last&&B(ans[Q.id]?'Keep my answer':'Skip this one','skip',next),!last&&o.wait&&B('Skip them all','skip',end)));box.replaceChildren(...out)};
+  const rest=()=>{$('funn').textContent='';$('funp').hidden=!o.now;fh.hidden=false;box.replaceChildren(B('Answer 4 quick questions','snd',()=>up()))};
+  const up=back=>{n=0;$('thx2').textContent=back?'Welcome back!':'You’re on the map!';if(o.now)$('funp').textContent='Answer these and you’ll get the unreleased acoustic version of hand me down.';$('panel').classList.remove('qfirst');void form.offsetWidth;$('panel').classList.add('qfirst');ask();$('panel').scrollTop=0;F.toPanel?.()};
   F.back=()=>{if(o.wait&&!given&&!$('panel').classList.contains('qfirst')&&!$('done').hidden)up(true)};
   box.tabIndex=-1;box.setAttribute('role','group');o.wait&&!o.now?rest():o.now?up():ask()};
 /* They tapped through to Instagram, left this page, and are now looking at it again */
@@ -114,13 +120,13 @@ F.form=({onPick=()=>{},onDone})=>{
     if(!ig&&!$('noig').checked)$('noigf').hidden=false;
     if(bad.length){$(bad[0][0]).focus();return}
     const c=F.picked,go=$('form').querySelector('.go');if(go.disabled)return;go.disabled=true;go.textContent='Dropping your pin…';$('fail').hidden=true;
-    const r=await F.save({city:c.id,first:v('first'),last:v('last'),email:v('email'),phone:ph,ig,noig:!ig,consent:true});go.disabled=false;go.textContent='Drop my pin';
+    const r=await F.save({city:c.id,first:v('first'),last:v('last'),email:v('email'),phone:ph,ig,noig:!ig,from:F.from,consent:true});go.disabled=false;go.textContent='Drop my pin';
     if(!r.ok){$('fail').hidden=false;return}
     F.counts[c.id]=r.n||(F.counts[c.id]||0)+1;F.mine=c.id;const n=F.counts[c.id];
     $('cty').textContent=c.n;$('rank').replaceChildren('Thanks for putting ',F.el('b',c.n),' on my fan map.');$('fun').hidden=!r.k;$('dm').hidden=!F.DM||!ig;$('panel').classList.add('thx');if(r.k)F.quiz(r.k,c,{wait:true,now:!ig});$('panel').scrollTop=0;$('form').hidden=true;$('done').hidden=false;$('done').focus({preventScroll:true});onDone(c,n)};
   /* One tap copies the message and opens the chat with CON in the Instagram app. Chat links only work on phones, so computers get his profile. */
-  $('mail').hidden=!F.MAIL;if(F.DM){const a=$('dma');$('dm').hidden=false;a.href=matchMedia('(pointer:coarse)').matches?'https://ig.me/m/contheartist':'https://www.instagram.com/contheartist/';
-    a.onclick=()=>{const t=F.el('textarea','Let me know when you’re in my city 🌍');t.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';t.readOnly=true;document.body.append(t);t.select();t.setSelectionRange(0,99);let ok=false;try{ok=document.execCommand('copy')}catch{}t.remove();
+  $('mail').hidden=!F.MAIL;if(F.DM){const a=$('dma');$('dm').hidden=false;a.href=F.dmLink();
+    a.onclick=()=>{const ok=F.copy('Let me know when you’re in my city 🌍');
       $('dmn').textContent=(ok?'Copied. Paste it in the chat and hit send,':'Type that message in the chat and hit send,')+' then come back here.';away=1}}
   $('again').onclick=()=>{$('form').reset();noig(false);$('noigf').hidden=true;F.picked=null;$('done').hidden=true;$('panel').classList.remove('thx','qfirst');$('form').hidden=false;$('city').focus()};
   $('copy').onclick=async()=>{const b=$('copy'),t=b.textContent;try{await navigator.clipboard.writeText(`I just put ${F.byId[F.mine].n} on the CON THE ARTIST map. Add your city: contheartist.com/map`);b.textContent='Copied'}catch{b.textContent='Couldn’t copy'}setTimeout(()=>b.textContent=t,1600)}};

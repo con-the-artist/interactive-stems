@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<script>(()=>{let t=false;addEventListener('input',()=>t=true,true);fetch('ver.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(n=>{n=n.trim();if(/^[0-9a-f]{10}$/.test(n)&&n!=='bbd37d1d07'&&!t&&!document.querySelector('.thx')&&!location.search.includes('r='+n))location.replace(location.pathname+(location.search?location.search+'&':'?')+'r='+n)}).catch(()=>{})})()</script><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Thank you for being on the map</title>
+<script>(()=>{let t=false;addEventListener('input',()=>t=true,true);fetch('ver.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(n=>{n=n.trim();if(/^[0-9a-f]{10}$/.test(n)&&n!=='6ec6b3b8a2'&&!t&&!document.querySelector('.thx')&&!location.search.includes('r='+n))location.replace(location.pathname+(location.search?location.search+'&':'?')+'r='+n)}).catch(()=>{})})()</script><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Thank you for being on the map</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#12202c;--red:#e0261d;color-scheme:light}*{box-sizing:border-box;min-width:0}
@@ -38,9 +38,10 @@ p{margin:0 0 14px}.nw{white-space:nowrap}
 <form id="fun" hidden novalidate><div class="fh"><h3 id="funh">4 questions so <span class="nw">CON THE ARTIST</span> can get to know you better</h3><span id="funn"></span></div><p id="funp">Totally optional.</p><div id="funq"></div></form><a class="btn o" href="https://www.contheartist.com/map" target="_top">See the map</a></div>
 <p class="love">Much love,<b>CON THE ARTIST</b></p></div>
 <div class="strip" aria-hidden="true"><i style="background:#a5e07c"></i><i style="background:#ffb6d5"></i><i style="background:#ffe066"></i><i style="background:#c9b0fa"></i><i style="background:#ffc67d"></i><i style="background:#5cb6ea"></i></div></div></main>
-<script src="../map/core.js?v=17"></script>
+<script src="../map/core.js?v=18"></script>
 <script>
 /* The questions open right here, so the song never stops */
+try{if(localStorage.getItem('cta-answered'))document.getElementById('ask').hidden=true}catch{}
 document.getElementById('askb').onclick=()=>{document.getElementById('ask').hidden=true;FM.askEmail();document.querySelector('#funq input').focus({preventScroll:true})};
 const S=[{"t":"hand me down","d":244,"f":"https://www.dropbox.com/scl/fi/zsfqwjsqw8j8izyxkwqbg/HMD-Acoustic-_Mix01.mp3?rlkey=ng4kd2mtxvv2r17fn7pbe31nn&raw=1","p":[0.39,0.42,0.36,0.56,0.57,0.65,0.8,0.78,0.78,0.81,0.75,0.63,0.9,0.77,0.81,0.93,0.97,1.0,0.95,0.91,0.94,0.67,0.95,0.95,0.76,0.72,0.54,0.9,0.84,0.84,0.78,0.89,0.84,0.78,0.85,0.93,0.91,0.93,1.0,0.89,0.88,0.8,0.91,0.93,0.81,0.97,0.98,0.58,0.6,0.57,0.61,0.64,0.65,0.32,0.07,0.07]}],au=new Audio();au.preload='none';let on=-1;
 const fmt=t=>(t/60|0)+':'+String(t%60|0).padStart(2,'0'),box=document.getElementById('songs');
