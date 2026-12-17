@@ -20,7 +20,7 @@ F.API='https://script.google.com/macros/s/AKfycbyIPJBA17-QCovlYblhs5y7oxsTZjaQ29
 F.live=async()=>{if(F.API==='demo')return;const j=await fetch(F.API).then(r=>r.json());if(j.ok&&!F.mine&&Object.keys(j.counts).length){F.counts=j.counts;return true}};
 F.DM=true;   // the Instagram step on the thank-you screen: turn on only once the auto-reply and the song are ready
 F.MAIL=true;   // the 'email's been sent' line: turn on only once every fan gets the thank-you email
-F.save=async fan=>{if(F.API==='demo')return{ok:true};try{const j=await fetch(F.API,{method:'POST',body:JSON.stringify(fan)}).then(r=>r.json());return j}catch{return{ok:false}}};
+F.save=async fan=>{if(F.API==='demo')return{ok:true,k:'demo'};try{const j=await fetch(F.API,{method:'POST',body:JSON.stringify(fan)}).then(r=>r.json());return j}catch{return{ok:false}}};
 
 F.err=(id,t)=>{const f=$(id).closest('.f');f.querySelector('.err')?.remove();f.classList.toggle('bad',!!t);$(id).setAttribute('aria-invalid',!!t);
   if(t){const p=F.el('p',t,'err');p.id=id+'-err';f.append(p);$(id).setAttribute('aria-describedby',p.id)}else $(id).removeAttribute('aria-describedby');return !!t};
@@ -50,11 +50,14 @@ F.form=({onPick=()=>{},onDone})=>{
     const r=await F.save({city:c.id,first:v('first'),last:v('last'),email:v('email'),phone:ph,ig,consent:true});go.disabled=false;go.textContent='Drop my pin';
     if(!r.ok){$('fail').hidden=false;return}
     F.counts[c.id]=r.n||(F.counts[c.id]||0)+1;F.mine=c.id;const n=F.counts[c.id];
-    $('cty').textContent=c.n;$('rank').replaceChildren('Thanks for putting ',F.el('b',c.n),' on my fan map.');$('panel').classList.add('thx');$('panel').scrollTop=0;$('form').hidden=true;$('done').hidden=false;$('done').focus({preventScroll:true});onDone(c,n)};
+    $('cty').textContent=c.n;$('rank').replaceChildren('Thanks for putting ',F.el('b',c.n),' on my fan map.');F.key=r.k;$('fun').hidden=!r.k;$('fun').classList.remove('ok2');$('fun').reset();$('funmsg').hidden=true;$('panel').classList.add('thx');$('panel').scrollTop=0;$('form').hidden=true;$('done').hidden=false;$('done').focus({preventScroll:true});onDone(c,n)};
   /* One tap copies the message and opens the chat with CON in the Instagram app. Chat links only work on phones, so computers get his profile. */
   $('mail').hidden=!F.MAIL;if(F.DM){const a=$('dma');$('dm').hidden=false;a.href=matchMedia('(pointer:coarse)').matches?'https://ig.me/m/contheartist':'https://www.instagram.com/contheartist/';
     a.onclick=()=>{const t=F.el('textarea','Let me know when you’re in my city 🌍');t.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';t.readOnly=true;document.body.append(t);t.select();t.setSelectionRange(0,99);let ok=false;try{ok=document.execCommand('copy')}catch{}t.remove();
       $('dmn').textContent=ok?'Copied. Paste it in the chat and hit send.':'Type that message in the chat and hit send.'}}
+  /* The optional question: saved next to their sign-up in the sheet */
+  $('fun').onsubmit=async e=>{e.preventDefault();const a=$('ans').value.trim(),b=$('fun').querySelector('button'),m=$('funmsg');if(b.disabled)return;if(!a){$('ans').focus();return}b.disabled=true;b.textContent='Sending…';m.hidden=true;
+    const r=await F.save({ask:F.key,answer:a});b.disabled=false;b.textContent='Send';m.textContent=r.ok?'Got it. Thank you for sharing that with me!':'That didn’t send. Please try again.';m.hidden=false;$('fun').classList.toggle('ok2',r.ok)};
   $('again').onclick=()=>{$('form').reset();F.picked=null;$('done').hidden=true;$('panel').classList.remove('thx');$('form').hidden=false;$('city').focus()};
   $('copy').onclick=async()=>{const b=$('copy'),t=b.textContent;try{await navigator.clipboard.writeText(`I just put ${F.byId[F.mine].n} on the CON THE ARTIST map. Add your city: contheartist.com/map`);b.textContent='Copied'}catch{b.textContent='Couldn’t copy'}setTimeout(()=>b.textContent=t,1600)}};
 return F})();
