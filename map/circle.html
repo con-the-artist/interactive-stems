@@ -54,6 +54,7 @@ h1{font-size:29px}.big{display:block;white-space:nowrap;font-size:clamp(23px,7.5
 #f{padding-bottom:18px}.box{margin:20px -8px 0;padding:18px 16px;border-radius:20px;background:#fff0ad}.box #f,.box #fun{margin:0;padding:0;background:none;border-radius:0}.box h2,.box #fun h3{margin:0 0 2px;font-size:20px;line-height:1.25;letter-spacing:-.02em;font-weight:800}.box .opt{font-size:15px}
 .one{position:relative}.ph{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px}select.x{width:100%;height:50px;padding:0 6px 0 10px;border:1.5px solid rgba(18,32,44,.3);border-radius:14px;background:#fff;color:inherit;font:inherit}
 .cl{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 5px}.cl label.t{margin:0}#loc{display:inline-flex;gap:6px;align-items:center;min-height:36px;padding:0 12px;border:1.5px solid rgba(18,32,44,.3);border-radius:999px;background:#fff;color:inherit;font:700 13.5px "Plus Jakarta Sans",Avenir,Arial,sans-serif;cursor:pointer}#loc:focus-visible,.bk:focus-visible{outline:3px solid var(--ink);outline-offset:2px}#locm{margin:6px 0 0;font-size:14.5px}
+.priv{margin:12px 4px 0;font-size:14.5px;color:#3d4f5d;text-wrap:pretty}.priv b{color:#a3110a}
 .bk{display:block;min-height:44px;margin:6px 0 -8px;padding:0;border:0;background:none;color:inherit;font:700 14.5px "Plus Jakarta Sans",Avenir,Arial,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 #fun .ch{max-height:none}#s3 .ok{margin-top:14px}
 [hidden]{display:none!important}
@@ -80,6 +81,7 @@ h1{font-size:29px}.big{display:block;white-space:nowrap;font-size:clamp(23px,7.5
 <fieldset id="okf"><label class="ok" for="ok"><input type="checkbox" id="ok" aria-describedby="oke"><span>Yes, I’m 16 or older and <span class="nw">CON THE ARTIST</span> can text, email or DM me about shows, music and more. Unsubscribe any time.<small>You don’t have to agree to texts to buy anything. Reply STOP any time to opt out.</small><span class="nw"><button type="button" class="vm" id="vm" aria-expanded="false" aria-controls="okmore">View more</button> <a class="vm" href="https://www.contheartist.com/privacy" target="_blank" rel="noopener">Privacy</a></span><span id="okmore" hidden>Only CON and his team will message me. He may use Laylo, a fan messaging service, to send me text messages and store my info. He may also use my info to show me ads for his music and shows. Message and data rates may apply. Reach us at hello@contheartist.com or 80 Atlantic Ave, Toronto, ON M6K 1X9.</span></span></label><p class="err" id="oke" role="alert" hidden></p></fieldset>
 <p class="err" id="fe" role="alert" hidden></p><button class="go" id="go">I’m in 🤫</button><button type="button" class="bk" id="bk">Back</button></form></div>
 <a class="lk" id="map" href="https://www.contheartist.com/map" target="_top" hidden>See yourself on the fan map</a>
+<p class="priv" id="priv" hidden><b>Don’t worry, your info stays private.</b> Only your city shows on the map. You’ll know that dot includes you, but nobody else can see who’s there.</p>
 <p class="love" id="love" hidden>Much love,<b>CON THE ARTIST</b></p>
 </div></main>
 <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.11.4/bundle/libphonenumber-min.js"></script>
@@ -120,7 +122,7 @@ $('s3').onsubmit=async e=>{e.preventDefault();if(err('oke',$('ok').checked?'':'T
   const b=$('go'),t=b.textContent;if(b.disabled)return;b.disabled=true;b.textContent='Letting you in…';err('fe');const j=await FM.save({...me,circle:true,consent:true,answers:ans});b.disabled=false;b.textContent=t;if(!j?.ok)return err('fe','That didn’t save. Check your connection and try again.');
   try{localStorage.setItem('cta-answered','1')}catch{}
   $('h').textContent=j.again?'You’re already in 🤫':'It’s official 🤫';$('p').textContent=j.again?'You’re part of THE INNER CIRCLE, '+me.first+'. Your info is up to date.':'Welcome to the crew, '+me.first+'. I just sent you an email with the first thing to try. Check your junk folder too. Keep it between us for now.';
-  $('map').href='https://www.contheartist.com/map?city='+encodeURIComponent(me.city);$('box').hidden=$('get').hidden=true;$('map').hidden=$('love').hidden=false;$('h').focus({preventScroll:true});to(0)};
+  $('map').href='https://www.contheartist.com/map?city='+encodeURIComponent(me.city);$('box').hidden=$('get').hidden=true;$('map').hidden=$('priv').hidden=$('love').hidden=false;$('h').focus({preventScroll:true});to(0)};
 </script>
 </body>
 </html>
