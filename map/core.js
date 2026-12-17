@@ -50,10 +50,10 @@ F.GIGS={'Toronto':[['2026-12-11','The Danforth Music Hall',JF],['2026-10-20','Th
  'Oro-Medonte':[['2025-06-29','Burl’s Creek','All Your Friends Fest']],
  'Timmins':[['2025-05-10','McIntyre Arena','opening for Preston Pablo']]};
 const day=d=>new Date(d+'T12:00').toLocaleDateString('en-CA',{month:'short',day:'numeric',year:'numeric'}).replace('.','');
-/* o.first: the questions come before the rest of the thank-you screen, with a way to skip them all. o.done: what to do when they finish or skip */
+/* o.wait: start as one button under the Instagram step. Tapping it, or coming back from Instagram, brings the questions up on their own. Finishing or skipping goes back to the thank-you screen */
 F.quiz=(key,home,o={})=>{const fh=$('fun').querySelector('.fh'),box=$('funq'),form=$('fun'),B=(t,k,f)=>{const b=F.el('button',t,k);b.type='button';if(f)b.onclick=f;return b};let n=0,given=0,left=[],line=Promise.resolve();
   const send=(q,answer)=>{given++;const job={ask:key,q,answer};line=line.then(async()=>{let r=await F.save(job);if(!r.ok)r=await F.save(job);if(!r.ok)left.push(job)})};
-  const end=async()=>{$('funn').textContent='';$('funp').hidden=true;fh.hidden=true;o.done?.();o.done=null;const skip=o.first;o.first=false;if(skip&&!given)return box.replaceChildren(F.el('b','Got a minute after all?','qq'),B('Answer 4 quick questions','snd',()=>{n=0;ask()}));const p=F.el('p',given?'Saving…':'No worries. Thanks for being here!');p.setAttribute('role','status');p.style.margin='0';p.style.fontWeight='600';box.replaceChildren(p);if(!given)return;await line;
+  const end=async()=>{$('funn').textContent='';$('funp').hidden=true;if(o.wait){$('panel').classList.remove('qfirst');$('thx2').textContent='You’re on the map!';$('panel').scrollTop=0;F.toPanel?.();if(!given)return rest()}fh.hidden=true;const p=F.el('p',given?'Saving…':'No worries. Thanks for being here!');p.setAttribute('role','status');p.style.margin='0';p.style.fontWeight='600';box.replaceChildren(p);if(!given)return;await line;
     if(left.length){p.textContent='Some of that didn’t save.';box.append(B('Try again','skip',()=>{const l=left;left=[];given=0;l.forEach(j=>send(j.q,j.answer));end()}))}else p.textContent='Got it. Thank you for sharing that with me!'};
   const show=(...x)=>{box.replaceChildren(...x);box.focus({preventScroll:true});const y=form.getBoundingClientRect().top;if(y<0)form.scrollIntoView({block:'start'})};
   const next=()=>{n++;n<F.QS.length?ask(true):end();box.focus({preventScroll:true})};
@@ -73,10 +73,19 @@ F.quiz=(key,home,o={})=>{const fh=$('fun').querySelector('.fh'),box=$('funq'),fo
   const ask=moved=>{const Q=F.QS[n];fh.hidden=false;$('funp').hidden=!!moved;$('funn').textContent=`${n+1} of ${F.QS.length}`;box.setAttribute('aria-label',Q.q);form.onsubmit=e=>e.preventDefault();const out=[F.el('b',Q.q,'qq')];
     if(Q.pick)out.push(chips(Q.pick,v=>{if(Q.id==='live'&&v==='Yes')return seen();send(Q.id,v);next()}));
     else{const i=F.el('textarea'),s=F.el('button','Send','snd');i.maxLength=800;i.rows=4;i.placeholder=Q.ph;i.setAttribute('aria-label',Q.q);form.onsubmit=e=>{e.preventDefault();const v=i.value.trim();if(!v)return i.focus();send(Q.id,v);next()};out.push(i,s)}
-    const foot=F.el('div',null,'ft');foot.append(B(n<F.QS.length-1?'Skip this one':'No thanks','skip',next));if(o.first&&n<F.QS.length-1)foot.append(B('Skip to my song','skip',end));out.push(foot);box.replaceChildren(...out)};
-  box.tabIndex=-1;box.setAttribute('role','group');ask()};
+    const foot=F.el('div',null,'ft');foot.append(B(n<F.QS.length-1?'Skip this one':'No thanks','skip',next));if(o.wait&&n<F.QS.length-1)foot.append(B('Skip them all','skip',end));out.push(foot);box.replaceChildren(...out)};
+  const rest=()=>{$('funn').textContent='';$('funp').hidden=true;fh.hidden=false;box.replaceChildren(B('Answer 4 quick questions','snd',()=>up()))};
+  const up=back=>{n=0;$('thx2').textContent=back?'Welcome back!':'You’re on the map!';$('panel').classList.remove('qfirst');void form.offsetWidth;$('panel').classList.add('qfirst');ask();$('panel').scrollTop=0;F.toPanel?.()};
+  F.back=()=>{if(o.wait&&!given&&!$('panel').classList.contains('qfirst')&&!$('done').hidden)up(true)};
+  box.tabIndex=-1;box.setAttribute('role','group');o.wait?rest():ask()};
+/* They tapped through to Instagram, left this page, and are now looking at it again */
+let away=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){if(away===1)away=2}else if(away===2){away=0;F.back?.()}});
 /* The thank-you email's questionnaire link: just the questions, saved to that fan's own row by the private code in the link */
 F.quizLink=(code,home)=>{$('panel').classList.add('thx','qonly');$('form').hidden=true;$('done').hidden=false;$('fun').hidden=false;$('funp').textContent='Totally optional.';F.quiz(code,home)};
+/* The auto DM sends everyone the same link (…/map?city=questions), so ask for the email they signed up with first */
+F.quizAsk=()=>{$('panel').classList.add('thx','qonly');$('form').hidden=true;$('done').hidden=false;$('fun').hidden=false;$('funp').textContent='Totally optional.';
+  const r=F.el('div',null,'row'),i=F.el('input'),s=F.el('button','Start','snd'),e=F.el('p','That email doesn’t look right.','hint');i.type='email';i.autocomplete='email';i.maxLength=120;i.placeholder='you@email.com';i.setAttribute('aria-label','The email you signed up with');e.setAttribute('role','alert');e.hidden=true;r.append(i,s);
+  $('funq').replaceChildren(F.el('b','First, what email did you sign up with? So I know it’s you.','qq'),r,e);$('fun').onsubmit=x=>{x.preventDefault();const v=i.value.trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){e.hidden=false;return i.focus()}F.quiz(v)}};
 F.form=({onPick=()=>{},onDone})=>{
   const ci=$('city'),list=$('list');let opts=[],at=-1;
   const shut=()=>{list.hidden=true;ci.setAttribute('aria-expanded','false');ci.removeAttribute('aria-activedescendant');at=-1};
@@ -102,11 +111,11 @@ F.form=({onPick=()=>{},onDone})=>{
     const r=await F.save({city:c.id,first:v('first'),last:v('last'),email:v('email'),phone:ph,ig,consent:true});go.disabled=false;go.textContent='Drop my pin';
     if(!r.ok){$('fail').hidden=false;return}
     F.counts[c.id]=r.n||(F.counts[c.id]||0)+1;F.mine=c.id;const n=F.counts[c.id];
-    $('cty').textContent=c.n;$('rank').replaceChildren('Thanks for putting ',F.el('b',c.n),' on my fan map.');$('fun').hidden=!r.k;if(r.k){$('panel').classList.add('qfirst');F.quiz(r.k,c,{first:true,done:()=>{$('panel').classList.remove('qfirst');$('panel').scrollTop=0;F.toPanel?.()}})}$('panel').classList.add('thx');$('panel').scrollTop=0;$('form').hidden=true;$('done').hidden=false;$('done').focus({preventScroll:true});onDone(c,n)};
+    $('cty').textContent=c.n;$('rank').replaceChildren('Thanks for putting ',F.el('b',c.n),' on my fan map.');$('fun').hidden=!r.k;if(r.k)F.quiz(r.k,c,{wait:true});$('panel').classList.add('thx');$('panel').scrollTop=0;$('form').hidden=true;$('done').hidden=false;$('done').focus({preventScroll:true});onDone(c,n)};
   /* One tap copies the message and opens the chat with CON in the Instagram app. Chat links only work on phones, so computers get his profile. */
   $('mail').hidden=!F.MAIL;if(F.DM){const a=$('dma');$('dm').hidden=false;a.href=matchMedia('(pointer:coarse)').matches?'https://ig.me/m/contheartist':'https://www.instagram.com/contheartist/';
     a.onclick=()=>{const t=F.el('textarea','Let me know when you’re in my city 🌍');t.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';t.readOnly=true;document.body.append(t);t.select();t.setSelectionRange(0,99);let ok=false;try{ok=document.execCommand('copy')}catch{}t.remove();
-      $('dmn').textContent=ok?'Copied. Paste it in the chat and hit send.':'Type that message in the chat and hit send.'}}
+      $('dmn').textContent=(ok?'Copied. Paste it in the chat and hit send,':'Type that message in the chat and hit send,')+' then come back here.';away=1}}
   $('again').onclick=()=>{$('form').reset();F.picked=null;$('done').hidden=true;$('panel').classList.remove('thx','qfirst');$('form').hidden=false;$('city').focus()};
   $('copy').onclick=async()=>{const b=$('copy'),t=b.textContent;try{await navigator.clipboard.writeText(`I just put ${F.byId[F.mine].n} on the CON THE ARTIST map. Add your city: contheartist.com/map`);b.textContent='Copied'}catch{b.textContent='Couldn’t copy'}setTimeout(()=>b.textContent=t,1600)}};
 return F})();
