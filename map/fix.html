@@ -93,7 +93,7 @@ async function start(){
   if(j.ask.city){const O=[...(n?[['keep','Keep '+n+(c&&cname(c)!==n?', '+(r||cname(c)):'')]]:[]),...j.ask.city.filter(x=>x!==c).map(x=>[x,cname(x)]),['else','Somewhere else']];
     $('ops').replaceChildren(...O.map(([v,t])=>{const l=el('label',null,'op'),i=el('input');i.type='radio';i.name='where';i.value=v;i.onchange=()=>{choose(v);if(v!=='keep')ci.focus({preventScroll:true})};l.append(i,el('span',t));return l}));
     const w=O.find(o=>o[0]===want);if(w){document.querySelector(`input[name=where][value="${want}"]`).checked=true;choose(want)}}
-  const nm=[j.first,j.last].filter(Boolean).join(' ');$('nh').textContent=nm?`You’re down as “${nm}”. Leave this empty to keep it.`:'I don’t have a name for you yet.';$('f').hidden=false;
+  const nm=[j.first,j.last].filter(Boolean).join(' ');$('nh').textContent=nm?`Your name is listed as “${nm}”. Leave this empty to keep it.`:'I don’t have a name for you yet.';$('f').hidden=false;
   if(want==='name'&&j.ask.name){$('first').focus({preventScroll:true});if(emb&&innerWidth<=560)setTimeout(()=>parent.postMessage({type:'cta-scroll',y:$('nf').getBoundingClientRect().top+scrollY-140},'*'),400)}}
 $('f').onsubmit=async e=>{e.preventDefault();const first=$('first').value.trim(),last=$('last').value.trim(),ph=$('phone').value.replace(/[^\d+]/g,'');
   const bad=[err('ce',!fan.ask.city||mode==='keep'||picked?'':mode?'Pick your city from the list.':fan.ask.name&&first||fan.ask.phone&&ph?'':'Pick one of these.'),err('ne',last&&!first?'Add your first name too.':''),err('pe',ph&&!/^\+\d{8,15}$/.test(ph)?'Start with + and your country code, like +1 416 555 0123.':fan.ask.phone&&!ph&&!mode&&!first?'Add your number.':'')];if(bad.some(Boolean))return;
