@@ -99,10 +99,15 @@ label{margin-bottom:4px;font-weight:700;font-size:14px}
  #shows{max-height:none;overflow:visible;margin:0 0 8px;padding:0}#shows button{min-height:58px;border-bottom:1px solid #e3ebf2;border-radius:0}.dt{width:60px;font-size:13.5px}.c b{font-size:15.5px}.c small{font-size:13.5px}
  #map:has(#show:not([hidden])) .crumb{display:none}
  #show{left:8px;right:8px;bottom:8px;width:auto;border-radius:17px}#show h3{font-size:20px}.sb{margin-bottom:8px}.tix{margin:8px 0 0}.sn{margin-bottom:-6px}}
+/* Fans who already signed up on this browser get the map to themselves, with one tap to bring the form back */
+#tuck{position:fixed;z-index:5;right:24px;top:24px;display:flex;align-items:center;gap:12px;max-width:calc(100% - 48px);padding:8px 8px 8px 18px;border-radius:999px;font-weight:700;font-size:14.5px;text-align:left}#tuck span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#tuck b{flex:none;padding:10px 16px;border-radius:999px;background:var(--red);color:#fff;font-weight:800}#tuck:hover b{background:#c81e16}
+#untuck{position:absolute;right:16px;top:12px;padding:6px 10px;border:0;border-radius:999px;background:rgba(18,32,44,.08);font-size:13px;font-weight:700}#untuck:hover{background:rgba(18,32,44,.16)}.thx #untuck{display:none}
+#tuck .sm{display:none}@media(max-width:560px){#tuck .lg{display:none}#tuck .sm{display:inline}#tuck{position:static;width:calc(100% - 28px);max-width:none;margin:12px 14px 0;justify-content:space-between}}
 </style>
 </head>
 <body>
-<section class="panel g" id="panel" aria-label="Sign up"><span class="nw">CON THE ARTIST</span><h1>Where in the world are you?</h1><p class="circ" id="circ" hidden><b>THE INNER CIRCLE 🤫</b>You’re one of the first to try this. Drop your pin, then tell me what you think.</p><p class="lead">Drop your pin so I know where to play next.</p><p class="only">Only your city shows on the map. Your name and info stay private.</p>
+<button type="button" class="g" id="tuck" aria-controls="panel" aria-expanded="false" hidden><span id="tuckt">📍 You’re on the map</span><b>Update my info</b></button>
+<section class="panel g" id="panel" aria-label="Sign up"><button type="button" id="untuck" aria-controls="panel" hidden>Hide</button><span class="nw">CON THE ARTIST</span><h1>Where in the world are you?</h1><p class="circ" id="circ" hidden><b>THE INNER CIRCLE 🤫</b>You’re one of the first to try this. Drop your pin, then tell me what you think.</p><p class="lead">Drop your pin so I know where to play next.</p><p class="only">Only your city shows on the map. Your name and info stay private.</p>
 <form id="form" novalidate autocomplete="on">
 <div class="f" id="cityf"><label for="city">Your city</label><button type="button" class="vm" id="loc"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 0v3M8 13v3M0 8h3M13 8h3" stroke="currentColor" stroke-width="1.8"/></svg><span>Use my location</span></button><input id="city" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="list" aria-autocomplete="list" placeholder="Start typing…"><ul class="list" id="list" role="listbox" hidden></ul><p id="locm" role="status" hidden></p></div>
 <div id="rest"><div class="two"><div class="f"><label for="first">First name</label><input id="first" name="given-name" autocapitalize="words" autocomplete="given-name" maxlength="40"></div><div class="f"><label for="last">Last name</label><input id="last" name="family-name" autocapitalize="words" autocomplete="family-name" maxlength="40"></div></div>
@@ -133,8 +138,16 @@ label{margin-bottom:4px;font-weight:700;font-size:14px}
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.11.4/bundle/libphonenumber-min.js"></script>
-<script src="core.js?v=29"></script>
+<script src="core.js?v=30"></script>
 <script src="looks.js?v=2"></script>
+<script>
+/* Signed up before on this browser? Fold the form away so the map shows. Anyone without that note always gets the form, and links with ?city= (emails, questions, Inner Circle) never fold it */
+{const $=id=>document.getElementById(id),panel=$('panel'),pill=$('tuck'),hide=$('untuck');let s=null;try{s=JSON.parse(localStorage.getItem('cta-signed')||'null')}catch{}
+ const fold=on=>{panel.hidden=on;pill.hidden=!on;pill.setAttribute('aria-expanded',!on);hide.hidden=on||!s};
+ if(s&&s.c){const n=document.createElement('span');n.className='lg';n.textContent='📍 You’re on the map in '+s.c;const m=document.createElement('span');m.className='sm';m.textContent='📍 On the map in '+s.c;$('tuckt').replaceChildren(n,m)}
+ if(s&&!new URLSearchParams(location.search).get('city'))fold(true);
+ pill.onclick=()=>{fold(false);$('city').focus({preventScroll:true})};hide.onclick=()=>{fold(true);pill.focus()}}
+</script>
 <script>
 {
 const {$}=FM,cv=$('cv'),g=cv.getContext('2d');
