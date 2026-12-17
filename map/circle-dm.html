@@ -84,7 +84,7 @@ body{position:relative}.conf{position:absolute;inset:0;height:min(100%,1000px);o
 const $=i=>document.getElementById(i);
 /* The page sits in a frame on contheartist.com, which has to be told how tall it is on phones */
 const emb=/[?&]embed=1\b/.test(location.search),to=y=>emb&&innerWidth<=560?parent.postMessage({type:'cta-scroll',y},'*'):scrollTo(0,y);
-if(emb){let h0=-1;const tell=()=>{const h=innerWidth<=560?Math.ceil(document.body.getBoundingClientRect().height):0;if(h!==h0){h0=h;parent.postMessage({type:'cta-height',h},'*')}};new ResizeObserver(tell).observe(document.body);addEventListener('resize',tell);setInterval(tell,1500)}
+if(emb){let h0=-1;const tell=()=>{const h=Math.ceil(document.querySelector('main').getBoundingClientRect().bottom+scrollY+40);if(h!==h0){h0=h;parent.postMessage({type:'cta-height',h},'*')}};new ResizeObserver(tell).observe(document.body);addEventListener('resize',tell);setInterval(tell,1500)}
 
 const copy=m=>{const t=document.createElement('textarea');t.value=m;t.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';t.readOnly=true;document.body.append(t);t.select();t.setSelectionRange(0,999);let ok=false;try{ok=document.execCommand('copy')}catch{}t.remove();return ok},phone=matchMedia('(pointer:coarse)').matches;
 /* Straight into the Instagram app, never a browser login. Android gets told which app to open; on iPhone the ig.me link belongs to the app, so a tap goes there. _top, because the app can't be opened from inside the page's frame */
