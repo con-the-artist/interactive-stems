@@ -62,7 +62,7 @@ body{position:relative}.conf{position:absolute;inset:0;height:min(100%,1000px);o
 .bk{display:block;min-height:44px;margin:6px 0 -8px;padding:0;border:0;background:none;color:inherit;font:700 14.5px "Plus Jakarta Sans",Avenir,Arial,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 #fun .ch{max-height:none}#s3 .ok{margin-top:14px}
 [hidden]{display:none!important}
-</style>
+.opt{font-weight:500;opacity:.75}</style>
 </head>
 <body>
 <main>
@@ -74,7 +74,7 @@ body{position:relative}.conf{position:absolute;inset:0;height:min(100%,1000px);o
 <ul class="get" id="get"><li><span aria-hidden="true">👀</span><div><b>You go first</b>New features reach you before anyone else sees them.</div></li><li><span aria-hidden="true">💌</span><div><b>You hear from me first</b>I’ll email or DM you when there’s something new to try.</div></li><li><span aria-hidden="true">💬</span><div><b>You help me make it better</b>Tell me what you love and what you’d change.</div></li></ul>
 <div class="box" id="box"><div class="st" id="st" role="img" aria-label="Step 1 of 3"><i></i><i></i><i></i></div>
 <form id="f" novalidate><h2 id="h1s" tabindex="-1">First, your info</h2><p class="opt">So I know who’s in and how to reach you.</p>
-<div class="two"><div><label class="t" for="first">First name</label><input class="x" id="first" name="given-name" autocomplete="given-name" maxlength="40"></div><div><label class="t" for="last">Last name</label><input class="x" id="last" name="family-name" autocomplete="family-name" maxlength="40"></div></div><p class="err" id="ne" role="alert" hidden></p>
+<div class="two"><div><label class="t" for="first">First name</label><input class="x" id="first" name="given-name" autocomplete="given-name" maxlength="40"></div><div><label class="t" for="last">Last name <span class="opt">(optional)</span></label><input class="x" id="last" name="family-name" autocomplete="family-name" maxlength="40"></div></div><p class="err" id="ne" role="alert" hidden></p>
 <div class="one"><label class="t" for="email">Email</label><input class="x" id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" placeholder="you@email.com" maxlength="120"><p class="err" id="ee" role="alert" hidden></p></div>
 <div class="one"><label class="t" for="phone">Mobile number</label><div class="ph" id="phr"><select class="x" id="cc" aria-label="Country code"></select><input class="x" id="phone" name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="24"></div><p class="err" id="pe" role="alert" hidden></p></div>
 <div class="one"><label class="t" for="ig">Instagram</label><input class="x" id="ig" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="@yourhandle" maxlength="60"><p class="err" id="ie" role="alert" hidden></p><label class="ok nig" id="nigf" hidden><input type="checkbox" id="noig"><span>I don’t have Instagram, or I don’t want to give it</span></label></div>
@@ -89,7 +89,7 @@ body{position:relative}.conf{position:absolute;inset:0;height:min(100%,1000px);o
 <p class="love" id="love" hidden>Much love,<b>CON THE ARTIST</b></p>
 </div></main>
 <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.11.4/bundle/libphonenumber-min.js"></script>
-<script src="core.js?v=32"></script>
+<script src="core.js?v=33"></script>
 <script>
 /* contheartist.com/innercircle-signup: the link in the auto DM that fans get when they ask to be part of the inner circle.
    1 their info, 2 the same 5 questions as on the map, 3 the tick box. Nothing is sent until the last button; then it all goes to Con's private fan sheet and they get the welcome email */
@@ -120,7 +120,7 @@ for(const [i,e] of [['first','ne'],['last','ne'],['email','ee'],['phone','pe'],[
 $('noig').onchange=()=>{const on=$('noig').checked;$('ig').disabled=on;if(on){$('ig').value='';err('ie')}else $('ig').focus()};
 /* 1 to 2 */
 $('f').onsubmit=e=>{e.preventDefault();const email=v('email').toLowerCase(),ig=v('ig').replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/^@+/,'').replace(/[/?#].*$/,''),phone=tel(),noig=$('noig').checked&&!ig;if(!ig)$('nigf').hidden=false;
-  const bad=[['first',err('ne',v('first')&&v('last')?'':'Add your first and last name.')],['email',err('ee',/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)?'':email?'That email doesn’t look right.':'Add your email.')],['phone',err('pe',phone?'':v('phone')?'Check the number and the country code.':'Add your mobile number.')],['ig',err('ie',noig||/^[A-Za-z0-9._]{1,30}$/.test(ig)?'':ig?'That Instagram name doesn’t look right.':'Add your Instagram name.')],['city',err('ce',picked?'':'Pick your city from the list.')]].find(x=>x[1]);if(bad)return $(bad[0]).focus();
+  const bad=[['first',err('ne',v('first')?'':'Add your first name.')],['email',err('ee',/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)?'':email?'That email doesn’t look right.':'Add your email.')],['phone',err('pe',phone?'':v('phone')?'Check the number and the country code.':'Add your mobile number.')],['ig',err('ie',noig||/^[A-Za-z0-9._]{1,30}$/.test(ig)?'':ig?'That Instagram name doesn’t look right.':'Add your Instagram name.')],['city',err('ce',picked?'':'Pick your city from the list.')]].find(x=>x[1]);if(bad)return $(bad[0]).focus();
   me={first:v('first'),last:v('last'),email,phone,ig,noig,city:picked.id};go(2,$('funq'));if(!quiz){quiz=true;FM.quiz('',picked,{must:true,back:()=>go(1),done:a=>{ans={...a};$('sum').textContent='Last thing, '+me.first+'. Tick the box and you’re part of the crew.';go(3)}})}};
 /* Confetti in the map's colours when they get in */
 const party=()=>{document.querySelector('main').classList.add('won');if(FM.calm)return;const b=FM.el('div',null,'conf');b.setAttribute('aria-hidden','true');const C=['#e0261d','#12202c','#fff','#ffe066','#a5e07c','#ff7fb4','#c9b0fa'];for(let i=0;i<110;i++){const x=FM.el('i');x.style.cssText=`left:${Math.random()*100}%;background:${C[i%7]};width:${7+Math.random()*7}px;height:${9+Math.random()*9}px;animation-delay:${Math.random()*1.6}s;animation-duration:${2.4+Math.random()*2}s;--x:${Math.random()*120-60}px;--r:${360+Math.random()*900}deg${i%3?'':';border-radius:50%'}`;b.append(x)}document.body.append(b);setTimeout(()=>b.remove(),7000)};
