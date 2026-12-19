@@ -144,7 +144,7 @@ F.form=({onPick=()=>{},onDone})=>{
     if(bad.length){$(bad[0][0]).focus();return}
     const c=F.picked,go=$('form').querySelector('.go');if(go.disabled)return;go.disabled=true;go.textContent='Dropping your pin…';$('fail').hidden=true;
     const ways=uk?WAYS.filter(i=>$(i).checked).map(i=>$(i).value):[];
-    const r=await F.save({city:c.id,first:v('first'),last:v('last'),email:v('email'),phone:ph||'',ig,noig:!ig,from:F.from,...(uk?{over16:true,ways}:{consent:true})});go.disabled=false;go.textContent='Drop my pin';
+    const r=await F.save({city:c.id,first:v('first'),last:v('last'),email:v('email'),phone:ph||'',ig,noig:!ig,from:F.from,...($('trk')?{track:$('trk').checked}:{}),...(uk?{over16:true,ways}:{consent:true})});go.disabled=false;go.textContent='Drop my pin';
     if(!r.ok){$('fail').hidden=false;return}try{localStorage.setItem('cta-signed',JSON.stringify({c:c.n,t:Date.now()}))}catch{}
     F.counts[c.id]=r.n||(F.counts[c.id]||0)+1;F.mine=c.id;const n=F.counts[c.id];
     $('cty').textContent=c.n;$('rank').replaceChildren('Thanks for putting ',F.el('b',c.n),' on my fan map.',...(F.from==='Inner Circle'?[' Now tell me what you think, just reply to my email.']:[]));$('fun').hidden=!r.k;$('dm').hidden=!F.DM;$('mail').replaceChildren(...(r.again?[F.el('b','Looks like you’ve signed up already,'),' but we’ve gone ahead and updated your information 😊']:[MAILED]));$('mail').hidden=!r.again&&(!F.MAIL||(uk&&!ways.includes('Email')));$('panel').classList.add('thx');if(r.k)F.quiz(r.k,c,{wait:true,gift:!ig});$('panel').scrollTop=0;$('form').hidden=true;$('done').hidden=false;$('done').focus({preventScroll:true});onDone(c,n)};
