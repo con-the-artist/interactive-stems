@@ -88,7 +88,7 @@ body{position:relative}.conf{position:absolute;inset:0;height:min(100%,1000px);o
 <p class="love" id="love" hidden>Much love,<b>CON THE ARTIST</b></p>
 </div></main>
 <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.11.4/bundle/libphonenumber-min.js"></script>
-<script src="core.js?v=30"></script>
+<script src="core.js?v=31"></script>
 <script>
 /* contheartist.com/innercircle-signup: the link in the auto DM that fans get when they ask to be part of the inner circle.
    1 their info, 2 the same 5 questions as on the map, 3 the tick box. Nothing is sent until the last button; then it all goes to Con's private fan sheet and they get the welcome email */
@@ -106,7 +106,7 @@ const shut=()=>{list.hidden=true;ci.setAttribute('aria-expanded','false');ci.rem
 ci.oninput=()=>{picked=null;say('');const q=FM.fold(ci.value);if(q.length<2)return shut();if(!FM.cities.length)FM.load().then(()=>ci.value&&ci.oninput()).catch(()=>{});opts=[];const more=[];for(const c of FM.cities){if(c.f.startsWith(q)){opts.push(c);if(opts.length>5)break}else if(more.length<5&&c.full.startsWith(q))more.push(c)}opts=[...opts,...more].slice(0,5);
   list.replaceChildren(...(opts.length?opts.map((c,i)=>{const li=FM.el('li',c.n+' ');li.id='o'+i;li.setAttribute('role','option');li.append(FM.el('small',FM.where(c)));li.onpointerdown=e=>e.preventDefault();li.onclick=()=>take(c);return li}):[FM.el('li',FM.cities.length?'Can’t find it. Try the nearest bigger city.':'Still loading cities…')]));list.hidden=false;ci.setAttribute('aria-expanded','true');mark(opts.length?0:-1)};
 ci.onkeydown=e=>{if(list.hidden||!opts.length)return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();mark((at+(e.key==='ArrowDown'?1:-1)+opts.length)%opts.length)}else if(e.key==='Enter'){e.preventDefault();take(opts[at])}else if(e.key==='Escape')shut()};
-ci.onblur=()=>{if(!picked&&!list.hidden&&opts[at]&&FM.fold(ci.value)===opts[at].f)take(opts[at]);else shut()};
+ci.onblur=()=>{if(picked||list.hidden||!opts.length)return shut();const q=FM.fold(ci.value),hit=opts.filter(c=>c.f===q||(q.length>c.f.length&&c.full.startsWith(q)));if(hit.length===1)take(hit[0]);else if(!hit.length)shut()};addEventListener('focusin',e=>{if(e.target!==ci)shut()});
 /* Use my location: the spot stays on their phone, only the city goes in the box */
 const rad=Math.PI/180,near=(la,lo)=>{let b=null,s=1/0;FM.cities.forEach((c,i)=>{const h=Math.sin((c.la-la)*rad/2)**2+Math.cos(la*rad)*Math.cos(c.la*rad)*Math.sin((c.lo-lo)*rad/2)**2,d=12742*Math.asin(Math.min(1,Math.sqrt(h))),w=(d+1)*(i+30)**.55;if(d<150&&w<s){s=w;b=c}});return b},loc=$('loc'),lw=loc.querySelector('span');loc.hidden=!navigator.geolocation;
 loc.onclick=()=>{say('');if(!FM.cities.length)return say('Still loading cities. Try again in a second.');loc.disabled=true;lw.textContent='Finding you…';const idle=()=>{loc.disabled=false;lw.textContent='Use my location'};navigator.geolocation.getCurrentPosition(p=>{idle();const c=near(p.coords.latitude,p.coords.longitude);if(c){take(c);say('Not right? Just type your city.')}else say('Couldn’t find a city near you. Type it in instead.')},()=>{idle();say('No problem, just type your city.');ci.focus()},{timeout:10000,maximumAge:600000})};

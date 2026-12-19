@@ -117,7 +117,7 @@ F.form=({onPick=()=>{},onDone})=>{
     opts=[...opts,...more].slice(0,5);
     list.replaceChildren(...(opts.length?opts.map((c,i)=>{const li=F.el('li',c.n+' ');li.id='o'+i;li.setAttribute('role','option');li.append(F.el('small',F.where(c)));li.onpointerdown=e=>e.preventDefault();li.onclick=()=>choose(c);return li}):[F.el('li',F.cities.length?'Can’t find it. Try the nearest bigger city.':'Still loading cities…')]));
     list.hidden=false;ci.setAttribute('aria-expanded','true');mark(opts.length?0:-1)};
-  ci.onblur=()=>{if(!F.picked&&!list.hidden&&opts[at]&&F.fold(ci.value)===opts[at].f)choose(opts[at]);else shut()};
+  ci.onblur=()=>{if(F.picked||list.hidden||!opts.length)return shut();const q=F.fold(ci.value),hit=opts.filter(c=>c.f===q||(q.length>c.f.length&&c.full.startsWith(q)));if(hit.length===1)choose(hit[0]);else if(!hit.length)shut()};addEventListener('focusin',e=>{if(e.target!==ci)shut()});
   ci.onkeydown=e=>{e.stopPropagation();if(list.hidden||!opts.length)return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();mark((at+(e.key==='ArrowDown'?1:-1)+opts.length)%opts.length)}else if(e.key==='Enter'){e.preventDefault();choose(opts[at])}else if(e.key==='Escape')shut()};
   /* Use my location: the spot stays on their phone. Only the city it lands on goes in the box, and they can still type over it.
      Bigger cities reach further, so someone downtown gets Vancouver and not West End. The list is in order of size */
