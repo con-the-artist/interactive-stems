@@ -23,7 +23,7 @@ F.MAIL=true;   // the 'email's been sent' line: turn on only once every fan gets
 /* Which sign-up page this is. A new page (album, free song…) loads the form with ?from=Album page, and that name follows the fan into the sheet and Green Room */
 /* ?city=circlemap is the link in THE INNER CIRCLE's welcome email */
 const Qs=new URLSearchParams(location.search);F.from=Qs.get('from')||(Qs.get('city')==='circlemap'?'Inner Circle':'Fan map');
-F.save=async fan=>{if(F.API==='demo')return{ok:true,k:'demo'};try{const j=await fetch(F.API,{method:'POST',keepalive:true,body:JSON.stringify(fan)}).then(r=>r.json());return j}catch{return{ok:false}}};
+F.save=async fan=>{if(F.API==='demo')return{ok:true,k:'demo'};try{const hp=document.querySelector('input[name=website]');if(hp&&hp.value)fan.website=hp.value;const j=await fetch(F.API,{method:'POST',keepalive:true,body:JSON.stringify(fan)}).then(r=>r.json());return j}catch{return{ok:false}}};
 
 F.err=(id,t)=>{const f=$(id).closest('.f');f.querySelector('.err')?.remove();f.classList.toggle('bad',!!t);$(id).setAttribute('aria-invalid',!!t);
   if(t){const p=F.el('p',t,'err');p.id=id+'-err';f.append(p);$(id).setAttribute('aria-describedby',p.id)}else $(id).removeAttribute('aria-describedby');return !!t};
