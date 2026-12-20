@@ -31,16 +31,18 @@ a{color:inherit;font-weight:700}
 <a id="a" href="https://www.contheartist.com/map" hidden>Back to the fan map</a>
 </main>
 <script>
-const API='https://script.google.com/macros/s/AKfycbyIPJBA17-QCovlYblhs5y7oxsTZjaQ29msgaIuXXeAoIWXY2P4P2Gi7TOibrHeV1mtfg/exec',$=i=>document.getElementById(i),code=location.hash.slice(1),IC=/[?&]leave=circle\b/.test(location.search);   // the same page also handles leaving THE INNER CIRCLE
+const API='https://script.google.com/macros/s/AKfycbyIPJBA17-QCovlYblhs5y7oxsTZjaQ29msgaIuXXeAoIWXY2P4P2Gi7TOibrHeV1mtfg/exec',$=i=>document.getElementById(i),code=location.hash.slice(1),IC=/[?&]leave=circle\b/.test(location.search),TR=/[?&]stop=track\b/.test(location.search);   // ?stop=track turns off link tracking only   // the same page also handles leaving THE INNER CIRCLE
 const say=(h,p,btn)=>{$('h').textContent=h;$('p').textContent=p;$('b').hidden=!btn;$('a').hidden=!!btn;$('h').focus({preventScroll:true})};
 if(IC){document.title='Leave THE INNER CIRCLE | CON THE ARTIST';$('h').textContent='Leave THE INNER CIRCLE?';$('p').textContent='No hard feelings. You’ll still be on my mailing list and on the fan map.';$('b').textContent='Leave';$('a').href='https://www.contheartist.com/innercircle-signup';$('a').textContent='Changed your mind? Join again'}
+if(TR){document.title='Stop link tracking | CON THE ARTIST';$('h').textContent='Stop link tracking?';$('p').textContent='I’ll stop seeing which links you tap in my emails. You’ll still get my emails.';$('b').textContent='Stop tracking';$('a').href='https://www.contheartist.com';$('a').textContent='Back to contheartist.com'}
 const bad=()=>say("This link isn't working","Open the link from your latest email, or reply to that email and I'll take you off myself.");
 if(!/^[\w-]{32}$/.test(code))bad();
 $('b').onclick=async()=>{
   $('b').disabled=true;$('b').textContent='One second…';
   try{
-    const j=await fetch(API,{method:'POST',body:JSON.stringify(IC?{leave:code}:{unsub:code})}).then(r=>r.json());
-    if(j.ok&&IC)say("You've left THE INNER CIRCLE","Thanks for being part of it. You're still on my mailing list, so you'll keep hearing from me.");
+    const j=await fetch(API,{method:'POST',body:JSON.stringify(TR?{notrack:code}:IC?{leave:code}:{unsub:code})}).then(r=>r.json());
+    if(j.ok&&TR)say("Link tracking is off","I won’t see which links you tap from now on. You’ll still get my emails.");
+    else if(j.ok&&IC)say("You've left THE INNER CIRCLE","Thanks for being part of it. You're still on my mailing list, so you'll keep hearing from me.");
     else if(j.ok)say("You're unsubscribed","You won't get any more emails from hello@contheartist.com.");
     else if(j.bad)bad();else throw 0;
   }catch{$('b').disabled=false;$('b').textContent='Try again';$('p').textContent="That didn't go through, so nothing changed. Check your connection and try again."}
