@@ -12,12 +12,14 @@ F.el=(t,x,k)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(k
 const get=f=>fetch(f).then(r=>{if(!r.ok)throw new Error(f);return r.json()});F.get=get;
 F.load=async()=>{const [cs,ct]=await Promise.all([get('cities.json'),get('counts.json')]);
   F.cities=cs.map(([n,r,cc,la,lo])=>({id:n+'|'+r+'|'+cc,n,r,cc,la,lo,x:F.px(lo),y:F.py(la),f:F.fold(n),full:F.fold(n+' '+r+' '+F.cname(cc))}));
-  for(const c of F.cities)F.byId[c.id]=c;F.counts={...ct}};
+  for(const c of F.cities){F.byId[c.id]=c;const rk=c.r+'|'+c.cc;if(!F.bigR[rk])F.bigR[rk]=c.id;if(!F.bigC[c.cc])F.bigC[c.cc]=c.id}F.counts=F.roll(ct)};
+/* Towns with fewer than 3 fans come back as '*|Region|CC' and count toward that province or state, shown on its biggest city, so nobody can be picked out */
+F.bigR={};F.bigC={};F.roll=ct=>{const o={};for(const [k,n] of Object.entries(ct||{})){let id=k;if(k[0]==='*'){const p=k.split('|');id=F.bigR[p[1]+'|'+p[2]]||F.bigC[p[2]];if(!id)continue}o[id]=(o[id]||0)+n}return o};
 F.top=()=>Object.entries(F.counts).filter(([id,n])=>n&&F.byId[id]).sort((a,b)=>b[1]-a[1]).map(([id,n])=>({c:F.byId[id],n}));
 F.total=()=>Object.values(F.counts).reduce((a,b)=>a+b,0);
 /* Sign-ups go to Con's private Google Sheet. The only thing that comes back is how many fans each city has. */
 F.API='https://script.google.com/macros/s/AKfycbyIPJBA17-QCovlYblhs5y7oxsTZjaQ29msgaIuXXeAoIWXY2P4P2Gi7TOibrHeV1mtfg/exec';
-F.live=async()=>{if(F.API==='demo')return;const j=await fetch(F.API).then(r=>r.json());if(j.ok&&!F.mine&&Object.keys(j.counts).length){F.counts=j.counts;return true}};
+F.live=async()=>{if(F.API==='demo')return;const j=await fetch(F.API).then(r=>r.json());if(j.ok&&!F.mine&&Object.keys(j.counts).length){F.counts=F.roll(j.counts);return true}};
 F.DM=true;   // the Instagram step on the thank-you screen: turn on only once the auto-reply and the song are ready
 F.MAIL=true;   // the 'email's been sent' line: turn on only once every fan gets the thank-you email
 /* Which sign-up page this is. A new page (album, free song…) loads the form with ?from=Album page, and that name follows the fan into the sheet and Green Room */
