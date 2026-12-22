@@ -1,0 +1,11 @@
+{"settings":{"name":"CON THE ARTIST","bio":"💿 debut album out now · 🎸 acoustic version coming soon"},
+"links":[
+{"id":"album","title":"THIS IS A BREAKUP ALBUM","url":"https://lnk.to/BREAKUPALBUM","image":"album.jpg","style":"big"},
+{"id":"acoustic","title":"PRE-SAVE ACOUSTIC EP","url":"https://lnk.to/acousticbreakup","image":"acoustic.jpg","style":"row"},
+{"id":"map","title":"📍 Where should I tour next?","url":"https://www.contheartist.com/map","image":"map.jpg","style":"row"},
+{"id":"friends","title":"💬 Get closer: join CON & FRIENDS","url":"https://www.instagram.com/channel/AbZ1HrQCHca3BIph/","image":"friends.jpg","style":"row"},
+{"id":"arcade","title":"🕹️ ARCADE","url":"https://www.contheartist.com/playground","image":"arcade.jpg","style":"row"},
+{"id":"fanwall","title":"📸 Post to fan wall","url":"https://www.contheartist.com/fan-wall","image":"fanwall.jpg","style":"row"},
+{"id":"tour","title":"🎟️ See me live: spring tour tickets","url":"https://www.contheartist.com/tour","image":"tour.jpg","style":"big"},
+{"id":"website","title":"WEBSITE","url":"https://www.contheartist.com","image":"","style":"row"},
+{"id":"message","title":"Message me!","url":"https://ig.me/m/contheartist","image":"message.jpg","style":"row"}]}
