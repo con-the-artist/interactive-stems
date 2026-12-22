@@ -45,11 +45,11 @@ const css=`#cta-link{position:fixed;inset:0;z-index:2147483000;overflow-y:auto;-
 #cta-link .t{position:absolute;top:14px;right:14px;display:flex;gap:6px}#cta-link .t a,#cta-link .t button{display:grid;place-items:center;height:40px;min-width:40px;border-radius:16px;color:#000;background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(16px) brightness(1.4);backdrop-filter:blur(16px) brightness(1.4);font:500 14px/1 Figtree,Arial,sans-serif}#cta-link .t a{padding:0 16px}
 #cta-link h1{position:relative;margin-top:-85px;padding:5px 0;font:400 min(40px,10vw)/48px "Gasoek One",Impact,sans-serif;white-space:nowrap;color:#090d16}
 #cta-link .b{padding:0 32px;font-size:16px;line-height:24px;text-wrap:balance}
-#cta-link .s{display:flex;justify-content:center;margin:7px 0 32px}#cta-link .s a{display:grid;place-items:center;width:48px;height:48px;transition:transform .15s}#cta-link .t a,#cta-link .t button,#cta-link .g button{transition:transform .15s}#cta-link .s svg{width:29px;height:29px;fill:currentColor}
+#cta-link .s{display:flex;justify-content:center;margin:7px 0 32px}#cta-link .s a{display:grid;place-items:center;width:48px;height:48px;transition:transform .22s cubic-bezier(.34,1.56,.64,1)}#cta-link .t a,#cta-link .t button,#cta-link .g button{transition:transform .15s}#cta-link .s svg{width:29px;height:29px;fill:currentColor}
 #cta-link .g{display:flex;justify-content:center;gap:8px;margin:-14px 0 24px}#cta-link .g[hidden]{display:none}#cta-link .g button{min-height:40px;padding:0 22px;border-radius:999px;background:rgba(255,255,255,.5);font-size:14px}#cta-link .g button[aria-pressed=true]{background:#090d16;color:#e5f3ff}
 #cta-link ul{list-style:none;padding:0 14px;display:grid;gap:14px}
 #cta-link li{position:relative;border-radius:8px;background:#e5f3ff;color:#000;box-shadow:.3px .5px .7px rgba(17,17,17,.02),.9px 1.8px 2.5px -.6px rgba(17,17,17,.027),2px 4px 5.5px -1.2px rgba(17,17,17,.03),4.6px 9.3px 12.8px -1.7px rgba(17,17,17,.035);transition:transform .075s,box-shadow .075s}
-#cta-link li:active{transform:scale(.985)}@media(hover:hover){#cta-link li:hover{transform:scale(1.02)}#cta-link .s a:hover{transform:scale(1.075)}#cta-link .t a:hover,#cta-link .t button:hover,#cta-link .g button:hover{transform:scale(1.05)}}
+#cta-link li:active{transform:scale(.985)}@media(hover:hover){#cta-link li:hover{transform:scale(1.02)}#cta-link .s a:hover{transform:translateY(-3px) scale(1.3)}#cta-link .s a:active{transform:scale(1.1)}#cta-link .t a:hover,#cta-link .t button:hover,#cta-link .g button:hover{transform:scale(1.05)}}
 #cta-link li a{display:flex;align-items:center;justify-content:center;min-height:64px;padding:12px 64px;font-size:14px;line-height:16.8px;letter-spacing:-.2px}#cta-link li span{overflow-wrap:anywhere;letter-spacing:-.2px}
 #cta-link li img{position:absolute;left:8px;top:8px;width:48px;height:48px;border-radius:4px;object-fit:cover}
 #cta-link li.big a{display:block;padding:14px 14px 0}#cta-link li.big img{position:static;display:block;width:100%;height:auto;aspect-ratio:334/190}#cta-link li.big span{display:grid;place-items:center;min-height:64px;padding:12px 32px}
@@ -57,7 +57,7 @@ const css=`#cta-link{position:fixed;inset:0;z-index:2147483000;overflow-y:auto;-
 #cta-link :focus-visible{outline:3px solid #090d16;outline-offset:2px}#cta-link .p{margin:56px 24px 0;font:400 12px/18px Figtree,Arial,sans-serif}#cta-link .p a{display:inline-block;padding:13px 6px}#cta-link .p a:hover{text-decoration:underline}
 html.cta-link-on,html.cta-link-on body{overflow:hidden!important}
 @media(min-width:640px){#cta-link{background:#6992b4;padding-top:40px}#cta-link .w,#cta-link .hw{border-radius:24px 24px 0 0}#cta-link ul{padding:0 28px}}
-@media(prefers-reduced-motion:reduce){#cta-link *{transition:none!important;animation:none!important}#cta-link li:hover,#cta-link li:active,#cta-link .s a:hover,#cta-link .t a:hover,#cta-link .t button:hover,#cta-link .g button:hover{transform:none}}`;
+@media(prefers-reduced-motion:reduce){#cta-link *{transition:none!important;animation:none!important}#cta-link li:hover,#cta-link li:active,#cta-link .s a:hover,#cta-link .s a:active,#cta-link .t a:hover,#cta-link .t button:hover,#cta-link .g button:hover{transform:none}}`;
 const E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const okUrl=u=>/^https:\/\//i.test(u||'');
 const img=v=>okUrl(v)?v:/^[\w-]+\.(jpe?g|png|webp|gif)$/i.test(v||'')?BASE+v:'';
