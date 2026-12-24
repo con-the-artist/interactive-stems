@@ -15,6 +15,7 @@
   var PRESAVE = 'https://lnk.to/acousticbreakup';
   var CD = 'https://r6ayyk-9d.myshopify.com/products/this-is-a-breakup-album-cd';
   var CDPIC = 'https://cdn.shopify.com/s/files/1/0826/4479/5644/files/file_eaa93ec9-f348-4f6d-9326-f8d6303da091.jpg?width=900';
+  var HERE = 'https://con-the-artist.github.io/interactive-stems/merry-christmas/';
   var ART = 'https://con-the-artist.github.io/interactive-stems/link/art/';
   var OUT = Date.now() >= Date.parse('2027-01-22T00:00:00-05:00'); /* EP release day, Toronto */
 
@@ -25,6 +26,11 @@
     '#xm .xm-hero .ct-hand{font-size:clamp(38px,5vw,60px);margin-top:28px;transform:rotate(-3deg)}',
     '#xm .xm-snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.85;animation:xm-fall linear infinite}',
     '@keyframes xm-fall{to{transform:translate(var(--dx),var(--fall))}}',
+    '#xm .xm-video{text-align:center;padding-top:72px;padding-bottom:72px}',
+    '#xm .xm-video h2{font-size:clamp(36px,6vw,78px)!important;color:var(--ct-red)}',
+    '#xm .xm-frame{position:relative;width:min(400px,86%);margin:76px auto 0;background:#fff;padding:14px;box-shadow:0 24px 50px rgba(20,40,120,.18)}',
+    '#xm .xm-frame video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#141414}',
+    '#xm .xm-frame .xm-bow{width:150px;left:50%;top:-56px;margin-left:-75px;z-index:1}',
     '#xm .xm-note{max-width:680px;margin:0 auto;text-align:center;font-size:20px;line-height:1.6;color:#333}',
     '#xm .xm-note p+p{margin-top:18px}',
     '#xm .xm-gift{position:relative;max-width:760px;margin:64px auto 0;background:var(--ct-red);color:#fff;padding:44px 40px 32px;box-shadow:0 24px 50px rgba(20,40,120,.18)}',
@@ -70,7 +76,7 @@
     '#xm .xm-shop h2{font-size:clamp(36px,4.8vw,66px)!important;line-height:.9!important;margin-top:14px}',
     '#xm .xm-say{margin:24px 0 28px;max-width:520px;font-size:18px;line-height:1.55}',
     '#xm .xm-all{display:inline-block;margin-left:26px;padding:14px 0;font-weight:700;text-decoration:underline!important;text-underline-offset:4px}',
-    '@media (max-width:700px){#xm .ct-sec{padding:64px 22px}#xm .xm-hero{padding:88px 22px 88px}#xm .xm-gift{padding:44px 22px 24px}#xm .xm-play{width:64px;height:64px}#xm .xm-top{gap:16px}#xm .xm-note{font-size:18px}#xm .xm-ep{gap:40px;padding-top:64px}#xm .xm-merch{padding:150px 22px 72px}#xm .xm-merch .ct-in{gap:44px}#xm .xm-cd{flex-basis:100%}#xm .xm-shop{flex-basis:100%}#xm .xm-gift .xm-bow{width:88px;left:-14px;top:-34px}#xm .xm-cd .xm-bow{width:130px;top:-48px;margin-left:-65px}#xm .ct-btn{display:block;text-align:center}#xm .xm-all{display:block;margin:8px 0 0;text-align:center}}',
+    '@media (max-width:700px){#xm .ct-sec{padding:64px 22px}#xm .xm-hero{padding:88px 22px 88px}#xm .xm-video{padding-top:52px;padding-bottom:56px}#xm .xm-gift{padding:44px 22px 24px}#xm .xm-play{width:64px;height:64px}#xm .xm-top{gap:16px}#xm .xm-note{font-size:18px}#xm .xm-ep{gap:40px;padding-top:64px}#xm .xm-merch{padding:150px 22px 72px}#xm .xm-merch .ct-in{gap:44px}#xm .xm-cd{flex-basis:100%}#xm .xm-shop{flex-basis:100%}#xm .xm-gift .xm-bow{width:88px;left:-14px;top:-34px}#xm .xm-cd .xm-bow{width:130px;top:-48px;margin-left:-65px}#xm .ct-btn{display:block;text-align:center}#xm .xm-all{display:block;margin:8px 0 0;text-align:center}}',
     '@media (prefers-reduced-motion:reduce){#xm .xm-snow{display:none}#xm .xm-lights i{animation:none!important}}'
   ].join('\n');
 
@@ -92,7 +98,8 @@
   var html =
     '<header class="ct-sky xm-hero">' + snow() + LIGHTS +
       '<p class="ct-lbl" style="font-weight:700">A note from Con the Artist</p><h1 class="ct-air">Merry<br>Christmas</h1><p class="ct-hand">thank you for being a fan this year!!!</p>' + drift('#F7F6F2') + '</header>' +
-    '<section class="ct-sec"><div class="xm-note"><p>Thank you for listening, coming to shows, sending messages and singing along this year. It means so much to me.</p><p>As a thank you, here are two songs from my acoustic EP: <strong>Hand Me Down</strong> and <strong>Delete You</strong>.' + (OUT ? '' : ' They aren\u2019t out yet, so you get to hear them early.') + '</p></div>' +
+    '<section class="ct-sec xm-video"><h2 class="ct-air">Special video from CON</h2><div class="xm-frame">' + BOW + '<video controls playsinline preload="none" width="864" height="1536" poster="' + HERE + 'video.jpg" src="' + HERE + 'video.mp4" aria-label="Special video from CON"></video></div></section>' +
+    '<section class="ct-sec" style="padding-top:0"><div class="xm-note"><p>Thank you for listening, coming to shows, sending messages and singing along this year. It means so much to me.</p><p>As a thank you, here are two songs from my acoustic EP: <strong>Hand Me Down</strong> and <strong>Delete You</strong>.' + (OUT ? '' : ' They aren\u2019t out yet, so you get to hear them early.') + '</p></div>' +
       '<div class="xm-gift" role="group" aria-label="Song player">' + BOW + '<span class="ct-hand xm-tag">to: you, from: Con</span><div class="xm-top"><button type="button" class="xm-play" aria-label="Play Hand Me Down (Acoustic)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button><p class="xm-song"><b>' + SONGS[0].t + '</b><span>acoustic version \u00b7 CON THE ARTIST</span></p></div>' +
       '<div class="xm-wave" tabindex="0" role="slider" aria-label="Song position" aria-valuemin="0" aria-valuemax="' + SONGS[0].secs + '" aria-valuenow="0" aria-valuetext="0:00"><canvas></canvas></div><div class="xm-times"><span>0:00</span><span>4:04</span></div><div class="xm-list" role="group" aria-label="Songs">' + SONGS.map(function (g, i) { return '<button type="button" data-i="' + i + '"><span>' + g.t + '</span><span>' + (g.secs / 60 | 0) + ':' + ('0' + g.secs % 60).slice(-2) + '</span></button>'; }).join('') + '</div><p class="xm-err" role="status" hidden>The song didn\u2019t load. Please refresh the page and try again.</p><audio preload="metadata"></audio></div></section>' +
     '<section class="ct-sec" style="padding-top:0"><div class="ct-in xm-ep"><div class="xm-cover"><img src="' + ART + 'ep.jpg" width="480" height="480" alt="Cover of this is the acoustic version of a breakup album"><span class="ct-tape" style="top:-18px;left:32%"></span></div>' +
@@ -151,6 +158,9 @@
       if (d) { au.currentTime = Math.min(dur(), Math.max(0, au.currentTime + d)); e.preventDefault(); }
       else if (e.key === ' ' || e.key === 'Enter') { btn.click(); e.preventDefault(); }
     });
+    /* the video and the songs never play at the same time */
+    var vid = $('video');
+    vid.addEventListener('play', function () { au.pause(); }); au.addEventListener('play', function () { vid.pause(); });
     window.addEventListener('resize', draw); load(0);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
