@@ -24,7 +24,7 @@
   var css = [
     '#xm{background:var(--ct-paper);overflow:hidden}',
     '#xm .xm-hero{padding:104px 48px 136px;text-align:center}',
-    '#xm .xm-hero h1{font-size:clamp(50px,13vw,190px)!important;color:#fff;margin:18px 0 0}',
+    '#xm .xm-hero h1{font-size:clamp(40px,13vw,190px)!important;color:#fff;margin:18px 0 0}',
     '#xm .xm-hero .ct-hand{font-size:clamp(38px,5vw,60px);margin-top:28px;transform:rotate(-3deg)}',
     '#xm .xm-snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.85;animation:xm-fall linear infinite}',
     '@keyframes xm-fall{to{transform:translate(var(--dx),var(--fall))}}',
