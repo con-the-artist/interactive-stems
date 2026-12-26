@@ -132,7 +132,7 @@ F.form=({onPick=()=>{},onDone})=>{
   ci.addEventListener('input',()=>say(''));
   const L=window.libphonenumber;
   if(L){const first=['CA','US','GB','IE','ZA','AU','NZ'],all=L.getCountries().sort((a,b)=>F.cname(a).localeCompare(F.cname(b)));
-    $('cc').replaceChildren(...[...first,...all.filter(c=>!first.includes(c))].map(c=>{const o=F.el('option','+'+L.getCountryCallingCode(c)+' '+F.cname(c));o.value=c;return o}))}
+    $('cc').replaceChildren(...[...first,...all].map(c=>{const o=F.el('option','+'+L.getCountryCallingCode(c)+' '+F.cname(c));o.value=c;return o}))}
   else{$('cc').hidden=true;$('cc').parentNode.style.gridTemplateColumns='1fr';$('phone').placeholder='+1 416 555 0123'}
   const tel=()=>{const v=$('phone').value.trim();if(!L){const d=v.replace(/[\s().-]/g,'');return /^\+\d{8,15}$/.test(d)?d:null}try{const p=L.parsePhoneNumber(v,$('cc').value);return p.isPossible()?p.number:null}catch{return null}};
   for(const id of ['first','last','email','phone','ig'])$(id).addEventListener('input',()=>F.err(id));$('ok').onchange=()=>F.err('ok');$('age16').onchange=()=>F.err('age16');for(const [w,i] of [['w-email','email'],['w-text','phone'],['w-dm','ig']])$(w).onchange=()=>{F.err(i);F.opt()};
